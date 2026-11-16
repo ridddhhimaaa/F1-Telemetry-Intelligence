@@ -286,6 +286,47 @@ PROCESSED_RACE_LAPS_COMPAT_SCHEMA = StructType([
     StructField("IsCompleteLap", BooleanType(), True),
 ])
 
+# 7. Analytics Dataset: speed_trap schema (Milestone 7.3.3b)
+SPEED_TRAP_SCHEMA = StructType([
+    StructField("Driver", StringType(), True),
+    StructField("Team", StringType(), True),
+    StructField("LapNumber", LongType(), True),
+    StructField("TrapDistance_m", DoubleType(), True),
+    StructField("MaxSpeed_kmh", DoubleType(), True),
+    StructField("Gear", LongType(), True),
+    StructField("DRS", LongType(), True),
+    StructField("Throttle_Pct", DoubleType(), True),
+])
+
+# 8. Analytics Dataset: head_to_head_spatial schema (Milestone 7.3.3c)
+HEAD_TO_HEAD_SPATIAL_SCHEMA = StructType([
+    StructField("DistanceSlice_m", DoubleType(), True),
+    StructField("Driver1_Speed_kmh", DoubleType(), True),
+    StructField("Driver2_Speed_kmh", DoubleType(), True),
+    StructField("Delta_Speed_kmh", DoubleType(), True),
+    StructField("Driver1_Throttle_Pct", DoubleType(), True),
+    StructField("Driver2_Throttle_Pct", DoubleType(), True),
+    StructField("Delta_Throttle_Pct", DoubleType(), True),
+    StructField("Driver1_Accel_Long", DoubleType(), True),
+    StructField("Driver2_Accel_Long", DoubleType(), True),
+    StructField("Delta_Accel_Long", DoubleType(), True),
+])
+
+# 9. Analytics Dataset: lap_ranking schema (Milestone 7.3.3d)
+LAP_RANKING_SCHEMA = StructType([
+    StructField("Driver", StringType(), True),
+    StructField("Team", StringType(), True),
+    StructField("LapNumber", LongType(), True),
+    StructField("LapTime_s", DoubleType(), True),
+    StructField("LapClassification", StringType(), True),
+    StructField("Session_Lap_Rank", LongType(), True),
+    StructField("Team_Lap_Rank", LongType(), True),
+    StructField("Driver_Personal_Best_Order", LongType(), True),
+    StructField("Deficit_to_Fastest_s", DoubleType(), True),
+    StructField("Pct_Deficit_to_Fastest", DoubleType(), True),
+])
+
+
 
 def validate_dataframe_schema(
     df: Any,
