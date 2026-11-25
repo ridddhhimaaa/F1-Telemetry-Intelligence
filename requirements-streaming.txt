@@ -1,0 +1,14 @@
+# ==============================================================================
+# F1 Telemetry Intelligence: Phase 8 Streaming Dependencies
+# ==============================================================================
+
+# Python Kafka Client (Python 3.14 on Windows)
+confluent-kafka==2.16.2
+
+# ------------------------------------------------------------------------------
+# Apache Spark Streaming Connector (JVM Package Dependency)
+# Note: This is an Apache Spark Maven coordinate, not a pip package.
+# Used by Spark Structured Streaming (Phase 8.2+):
+#   org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.9
+# Compatible with: PySpark 3.5.9, Scala 2.12.18, OpenJDK 21.0.11
+# ------------------------------------------------------------------------------

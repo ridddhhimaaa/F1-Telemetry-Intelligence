@@ -1,6 +1,6 @@
 F1 Telemetry Intelligence - PostgreSQL Query Execution Log
 Dialect: postgresql
-Timestamp: 2026-11-12 14:52:42
+Timestamp: 2026-11-24 20:25:57
 ================================================================================
 
 
@@ -9,7 +9,7 @@ SCRIPT: 05_basic_analysis.sql
 ================================================================================
 
 --- Query 1: -- ========================================================= ---
-Rows: 58 | Execution Time: 0.0514s
+Rows: 58 | Execution Time: 0.0630s
   driver_id   lap_classification  completed_laps
 0       ALB  COMPLETE_FLYING_LAP               2
 1       ALO  COMPLETE_FLYING_LAP               2
@@ -24,8 +24,8 @@ Rows: 58 | Execution Time: 0.0514s
 ... (48 more rows)
 
 
---- Query 2: -- Query 2: Clean Flying Laps ranking by lap time (WHERE, OR ---
-Rows: 38 | Execution Time: 0.0028s
+--- Query 2: -- Query 2: Clean Flying Laps ranking by lap time with LIMIT ---
+Rows: 10 | Execution Time: 0.0023s
   driver_id  lap_number  lap_time_s  speed_mean_kmh  speed_max_kmh  full_throttle_pct
 0       SAI           4      88.995          211.49          309.0              50.94
 1       NOR           4      89.010          210.62          306.0              51.08
@@ -37,43 +37,42 @@ Rows: 38 | Execution Time: 0.0028s
 7       GAS           4      89.406          210.81          326.0              52.10
 8       COL           5      89.411          212.08          313.0              49.49
 9       ALO           4      89.434          211.61          333.0              56.87
-... (28 more rows)
 
 
 --- Query 3: -- Query 3: Driver average flying lap pace with HAVING filte ---
-Rows: 19 | Execution Time: 0.0029s
-  driver_id  flying_laps_count  avg_lap_time_s  avg_speed_kmh  top_speed_kmh
-0       NOR                  2          89.057         209.83          307.0
-1       SAI                  2          89.123         210.85          310.0
-2       GAS                  2          89.509         210.32          326.0
-3       LEC                  2          89.513         210.83          335.0
-4       MAG                  2          89.621         210.71          337.0
-5       RUS                  2          89.642         210.36          332.0
-6       HUL                  2          89.658         211.33          337.0
-7       VER                  2          89.659         210.65          335.0
-8       HAM                  2          89.700         210.06          333.0
-9       ALO                  2          89.759         210.36          333.0
+Rows: 19 | Execution Time: 0.0147s
+  driver_id  flying_laps_count  avg_lap_time_s  best_lap_time_s  avg_speed_kmh  top_speed_kmh
+0       NOR                  2          89.057           89.010         209.83          307.0
+1       SAI                  2          89.123           88.995         210.85          310.0
+2       GAS                  2          89.509           89.406         210.32          326.0
+3       LEC                  2          89.513           89.273         210.83          335.0
+4       MAG                  2          89.621           89.202         210.71          337.0
+5       RUS                  2          89.642           89.488         210.36          332.0
+6       HUL                  2          89.658           89.348         211.33          337.0
+7       VER                  2          89.659           89.504         210.65          335.0
+8       HAM                  2          89.700           89.666         210.06          333.0
+9       ALO                  2          89.759           89.434         210.36          333.0
 ... (9 more rows)
 
 
 --- Query 4: -- Query 4: Categorizing cornering speeds using CASE WHEN ---
-Rows: 36 | Execution Time: 0.0077s
-   corner_id turn_direction  avg_apex_speed_kmh  min_radius_m corner_severity_class
-0          1           LEFT              143.49          10.0   MEDIUM_SPEED_CORNER
-1          2           LEFT              221.30          29.9    HIGH_SPEED_SWEEPER
-2          2          RIGHT               99.81          27.4  SLOW_HAIRPIN_CHICANE
-3          3           LEFT              217.47          44.5    HIGH_SPEED_SWEEPER
-4          3          RIGHT              234.12          27.7    HIGH_SPEED_SWEEPER
-5          4           LEFT               97.53          10.0  SLOW_HAIRPIN_CHICANE
-6          4          RIGHT              228.63          36.2    HIGH_SPEED_SWEEPER
-7          5          RIGHT              270.67          10.0    HIGH_SPEED_SWEEPER
-8          5           LEFT               78.76          10.0  SLOW_HAIRPIN_CHICANE
-9          6          RIGHT               83.22          10.0  SLOW_HAIRPIN_CHICANE
+Rows: 36 | Execution Time: 0.0093s
+   corner_id turn_direction  traversals_count  avg_apex_speed_kmh  min_radius_m corner_severity_class
+0          1           LEFT                96              143.49          10.0   MEDIUM_SPEED_CORNER
+1          2           LEFT                94              221.30          29.9    HIGH_SPEED_SWEEPER
+2          2          RIGHT                 2               99.81          27.4  SLOW_HAIRPIN_CHICANE
+3          3           LEFT                 7              217.47          44.5    HIGH_SPEED_SWEEPER
+4          3          RIGHT                89              234.12          27.7    HIGH_SPEED_SWEEPER
+5          4           LEFT                67               97.53          10.0  SLOW_HAIRPIN_CHICANE
+6          4          RIGHT                29              228.63          36.2    HIGH_SPEED_SWEEPER
+7          5          RIGHT                 3              270.67          10.0    HIGH_SPEED_SWEEPER
+8          5           LEFT                93               78.76          10.0  SLOW_HAIRPIN_CHICANE
+9          6          RIGHT                56               83.22          10.0  SLOW_HAIRPIN_CHICANE
 ... (26 more rows)
 
 
---- Query 5: -- Query 5: Telemetry dynamic regime distribution with NULL  ---
-Rows: 7 | Execution Time: 0.0241s
+--- Query 5: -- Query 5: Telemetry dynamic regime distribution with NULL- ---
+Rows: 7 | Execution Time: 0.0282s
           dynamics_regime  sample_count  share_percentage  avg_speed_kmh  avg_accel_mps2
 0      AERO_LIMITED_ACCEL         13006             49.32         258.84            3.96
 1          MEDIUM_BRAKING          5270             19.98         159.37           -7.91
@@ -84,12 +83,38 @@ Rows: 7 | Execution Time: 0.0241s
 6                COASTING           143              0.54         104.76           -0.22
 
 
+--- Query 6: -- Query 6: Nullability & Boundary Value Handling ---
+Rows: 15 | Execution Time: 0.0032s
+  driver_id  lap_number lap_classification  safe_lap_time nonzero_min_speed timing_status
+0       ALB           1          START_LAP        101.190              None     TIMED_LAP
+1       ALO           1          START_LAP         96.166              None     TIMED_LAP
+2       BOT           1          START_LAP        100.183              None     TIMED_LAP
+3       COL           1          START_LAP        102.506              None     TIMED_LAP
+4       DOO           1          START_LAP        101.564              None     TIMED_LAP
+5       GAS           1          START_LAP         93.984              None     TIMED_LAP
+6       HAM           1          START_LAP         99.884              None     TIMED_LAP
+7       HUL           1          START_LAP         95.498              None     TIMED_LAP
+8       LAW           1          START_LAP         99.017              None     TIMED_LAP
+9       LEC           1          START_LAP         97.644              None     TIMED_LAP
+... (5 more rows)
+
+
+--- Query 7: -- Query 7: Paginated Driver Speed Trap Rankings ---
+Rows: 5 | Execution Time: 0.0017s
+  driver_id  lap_number  speed_max_kmh  speed_mean_kmh  full_throttle_pct
+0       VER           5          335.0          211.30              51.25
+1       HAM           5          333.0          210.24              52.29
+2       ALO           4          333.0          211.61              56.87
+3       LEC           5          332.0          210.15              53.11
+4       RUS           5          332.0          209.46              53.33
+
+
 ================================================================================
 SCRIPT: 06_joins_and_aggregations.sql
 ================================================================================
 
 --- Query 1: -- ========================================================= ---
-Rows: 38 | Execution Time: 0.0051s
+Rows: 15 | Execution Time: 0.0041s
   driver_id       driver_name          team  lap_number  lap_time_s  speed_mean_kmh  speed_max_kmh  full_throttle_pct  braking_duration_s
 0       SAI      Carlos Sainz       Ferrari           4      88.995          211.49          309.0              50.94              15.500
 1       NOR      Lando Norris       McLaren           4      89.010          210.62          306.0              51.08              12.716
@@ -101,54 +126,179 @@ Rows: 38 | Execution Time: 0.0051s
 7       GAS      Pierre Gasly        Alpine           4      89.406          210.81          326.0              52.10              12.939
 8       COL  Franco Colapinto      Williams           5      89.411          212.08          313.0              49.49              14.664
 9       ALO   Fernando Alonso  Aston Martin           4      89.434          211.61          333.0              56.87              17.214
-... (28 more rows)
+... (5 more rows)
 
 
---- Query 2: -- Query 2: Team Performance Aggregation across all clean fl ---
-Rows: 10 | Execution Time: 0.0034s
-              team  active_drivers  total_flying_laps  team_avg_lap_time_s  team_best_lap_time_s  team_avg_speed_kmh  team_top_speed_kmh  team_avg_wot_pct
-0          Ferrari               2                  4               89.318                88.995              210.84               335.0              52.5
-1          McLaren               2                  4               95.301                89.010              198.67               316.0              46.5
-2     Haas F1 Team               2                  4               89.640                89.202              211.02               337.0              52.9
-3           Alpine               2                  4               89.918                89.406              208.74               329.0              54.2
-4         Williams               2                  4               96.247                89.411              197.29               336.0              42.7
-5     Aston Martin               2                  4               89.813                89.434              210.47               333.0              54.7
-6         Mercedes               2                  4               89.671                89.488              210.21               333.0              52.2
-7  Red Bull Racing               1                  2               89.659                89.504              210.65               335.0              51.9
-8               RB               2                  4               90.016                89.738              208.56               318.0              52.9
-9      Kick Sauber               2                  4               90.212                89.944              207.73               331.0              53.3
+--- Query 2: -- Query 2: LEFT JOIN: Driver Roster vs Active Session Parti ---
+Rows: 21 | Execution Time: 0.0026s
+  driver_id       driver_name          team  driver_number  total_laps_recorded  clean_flying_laps  fastest_lap_s participation_status
+0       ALB   Alexander Albon      Williams             23                    5                  2         90.060   ACTIVE_PARTICIPANT
+1       ALO   Fernando Alonso  Aston Martin             14                    5                  2         89.434   ACTIVE_PARTICIPANT
+2       BOT   Valtteri Bottas   Kick Sauber             77                    5                  2         89.944   ACTIVE_PARTICIPANT
+3       COL  Franco Colapinto      Williams             43                    5                  2         89.411   ACTIVE_PARTICIPANT
+4       DOO       Jack Doohan        Alpine             61                    5                  2         90.198   ACTIVE_PARTICIPANT
+5       GAS      Pierre Gasly        Alpine             10                    5                  2         89.406   ACTIVE_PARTICIPANT
+6       HAM    Lewis Hamilton      Mercedes             44                    5                  2         89.666   ACTIVE_PARTICIPANT
+7       HUL   Nico Hulkenberg  Haas F1 Team             27                    5                  2         89.348   ACTIVE_PARTICIPANT
+8       LAW       Liam Lawson            RB             30                    5                  2         89.738   ACTIVE_PARTICIPANT
+9       LEC   Charles Leclerc       Ferrari             16                    5                  2         89.273   ACTIVE_PARTICIPANT
+... (11 more rows)
 
 
---- Query 3: -- Query 3: Sector Breakdown JOIN with Driver Metadata ---
-Rows: 57 | Execution Time: 0.0058s
-   sector          team driver_id  avg_sector_duration_s  avg_speed_kmh  max_speed_kmh  avg_full_throttle_pct
-0       1      Mercedes       RUS                 17.878         240.76         293.00                   82.4
-1       1  Haas F1 Team       MAG                 17.890         239.14         294.00                   80.5
-2       1  Haas F1 Team       HUL                 17.912         238.72         291.41                   74.4
-3       1        Alpine       DOO                 17.941         237.20         289.00                   79.1
-4       1        Alpine       GAS                 17.948         239.11         289.00                   76.4
-5       1      Mercedes       HAM                 17.966         238.21         289.37                   69.7
-6       1            RB       TSU                 17.970         236.30         289.00                   75.7
-7       1       Ferrari       LEC                 17.993         238.61         291.37                   72.7
-8       1  Aston Martin       STR                 18.033         237.60         288.00                   69.0
-9       1   Kick Sauber       ZHO                 18.053         238.22         288.00                   74.8
+--- Query 3: -- Query 3: FULL OUTER JOIN: Driver Lap 4 vs Lap 5 Clean Fly ---
+Rows: 19 | Execution Time: 0.0030s
+  driver_id  lap4_time_s  lap5_time_s  lap5_minus_lap4_delta_s      cohort_presence
+0       ALB       90.060       90.369                    0.309  BOTH_LAPS_AVAILABLE
+1       ALO       89.434       90.084                    0.650  BOTH_LAPS_AVAILABLE
+2       BOT       89.944       90.474                    0.530  BOTH_LAPS_AVAILABLE
+3       COL      115.146       89.411                  -25.735  BOTH_LAPS_AVAILABLE
+4       DOO       90.198       90.457                    0.259  BOTH_LAPS_AVAILABLE
+5       GAS       89.406       89.611                    0.205  BOTH_LAPS_AVAILABLE
+6       HAM       89.666       89.733                    0.067  BOTH_LAPS_AVAILABLE
+7       HUL       89.348       89.968                    0.620  BOTH_LAPS_AVAILABLE
+8       LAW       89.738       89.869                    0.131  BOTH_LAPS_AVAILABLE
+9       LEC       89.273       89.753                    0.480  BOTH_LAPS_AVAILABLE
+... (9 more rows)
+
+
+--- Query 4: -- Query 4: Self Join: Consecutive Lap Evolution and Pace De ---
+Rows: 19 | Execution Time: 0.0028s
+  driver_id  prev_lap  prev_lap_time_s  curr_lap  curr_lap_time_s  pace_delta_s  avg_speed_delta_kmh
+0       ALB         4           90.060         5           90.369         0.309                -2.10
+1       ALO         4           89.434         5           90.084         0.650                -2.51
+2       BOT         4           89.944         5           90.474         0.530                -2.13
+3       COL         4          115.146         5           89.411       -25.735                48.66
+4       DOO         4           90.198         5           90.457         0.259                -2.38
+5       GAS         4           89.406         5           89.611         0.205                -0.99
+6       HAM         4           89.666         5           89.733         0.067                 0.37
+7       HUL         4           89.348         5           89.968         0.620                -3.93
+8       LAW         4           89.738         5           89.869         0.131                 0.69
+9       LEC         4           89.273         5           89.753         0.480                -1.36
+... (9 more rows)
+
+
+--- Query 5: -- Query 5: Complex Multi-Table Join across Relational Hiera ---
+Rows: 20 | Execution Time: 0.0087s
+           team driver_id  lap_number  sector  sector_duration_s  corner_id  apex_speed_kmh  min_radius_m
+0        Alpine       DOO           5       2             38.199          5           59.00          10.0
+1        Alpine       DOO           4       2             37.960          5           62.00          10.0
+2        Alpine       DOO           5       2             38.199          9          260.60          84.9
+3        Alpine       DOO           4       2             37.960          9           95.38          15.2
+4        Alpine       GAS           5       2             38.244          5           70.00          10.0
+5        Alpine       GAS           4       2             37.904          5          103.00          17.8
+6        Alpine       GAS           5       2             38.244          9          256.56          87.0
+7        Alpine       GAS           4       2             37.904          9          257.30          95.8
+8  Aston Martin       ALO           5       2             37.964          5           72.00          10.0
+9  Aston Martin       ALO           4       2             37.757          5           63.76          10.0
+... (10 more rows)
+
+
+--- Query 6: -- --------------------------------------------------------- ---
+Rows: 19 | Execution Time: 0.0028s
+  driver_id             team  clean_flying_laps_count  min_lap_duration_s  avg_lap_duration_s  max_lap_duration_s  avg_speed_kmh  peak_speed_kmh
+0       SAI          Ferrari                        2              88.995              89.123              89.250         210.85           310.0
+1       NOR          McLaren                        2              89.010              89.057              89.104         209.83           307.0
+2       MAG     Haas F1 Team                        2              89.202              89.621              90.040         210.71           337.0
+3       LEC          Ferrari                        2              89.273              89.513              89.753         210.83           335.0
+4       HUL     Haas F1 Team                        2              89.348              89.658              89.968         211.33           337.0
+5       GAS           Alpine                        2              89.406              89.509              89.611         210.32           326.0
+6       COL         Williams                        2              89.411             102.279             115.146         187.75           313.0
+7       ALO     Aston Martin                        2              89.434              89.759              90.084         210.36           333.0
+8       RUS         Mercedes                        2              89.488              89.642              89.796         210.36           332.0
+9       VER  Red Bull Racing                        2              89.504              89.659              89.813         210.65           335.0
+... (9 more rows)
+
+
+--- Query 7: -- Query 7: Sector Performance Aggregation by Driver and Tea ---
+Rows: 57 | Execution Time: 0.0046s
+   sector          team driver_id  clean_sector_samples  best_sector_time_s  avg_sector_time_s  avg_sector_speed_kmh  max_sector_speed_kmh
+0       1  Haas F1 Team       MAG                     2              17.738             17.890                239.14                294.00
+1       1      Mercedes       RUS                     2              17.800             17.878                240.76                293.00
+2       1      Mercedes       HAM                     2              17.821             17.966                238.21                289.37
+3       1  Haas F1 Team       HUL                     2              17.866             17.912                238.72                291.41
+4       1            RB       TSU                     2              17.868             17.970                236.30                289.00
+5       1        Alpine       DOO                     2              17.869             17.941                237.20                289.00
+6       1       Ferrari       LEC                     2              17.879             17.993                238.61                291.37
+7       1        Alpine       GAS                     2              17.911             17.948                239.11                289.00
+8       1  Aston Martin       STR                     2              17.998             18.033                237.60                288.00
+9       1  Aston Martin       ALO                     2              18.045             18.111                237.58                287.00
 ... (47 more rows)
 
 
---- Query 4: -- Query 4: Telemetry and Corner Kinematics JOIN for Minimum ---
-Rows: 35 | Execution Time: 0.0024s
-   corner_id turn_direction  avg_entry_speed_kmh  avg_apex_speed_kmh  avg_exit_speed_kmh  avg_speed_loss_kmh  avg_exit_accel_kmh  min_radius_m
-0          1           LEFT               192.67              150.09              146.37               42.58                1.31          10.0
-1          2           LEFT               231.18              234.75              239.04                0.07                4.37          29.9
-2          2          RIGHT                88.30               99.81              113.04                0.00               13.24          27.4
-3          3          RIGHT               256.81              257.59              259.63                0.56                2.32          27.7
-4          3           LEFT               225.75              232.80              236.42                0.00                3.62          46.5
-5          4           LEFT               183.10               99.50              130.59               83.59               31.54          13.6
-6          4          RIGHT               256.76              257.02              258.61                0.40                2.05          38.4
-7          5          RIGHT               247.00              247.00              250.00                0.00                3.00          62.0
-8          5           LEFT               161.40               81.37               97.60               80.27               17.01          10.0
-9          6          RIGHT                83.16               96.12              111.57                0.00               15.46          10.0
+--- Query 8: -- Query 8: Corner Performance Aggregation across the Circui ---
+Rows: 35 | Execution Time: 0.0034s
+   corner_id turn_direction  total_corner_traversals  avg_entry_speed_kmh  avg_apex_speed_kmh  max_apex_speed_kmh  avg_exit_speed_kmh  avg_speed_loss_kmh  min_turn_radius_m
+0          1           LEFT                       38               192.67              150.09              170.00              146.37               42.58               10.0
+1          2           LEFT                       36               231.18              234.75              245.00              239.04                0.07               29.9
+2          2          RIGHT                        2                88.30               99.81              108.61              113.04                0.00               27.4
+3          3          RIGHT                       33               256.81              257.59              265.00              259.63                0.56               27.7
+4          3           LEFT                        5               225.75              232.80              243.00              236.42                0.00               46.5
+5          4           LEFT                       24               183.10               99.50              109.20              130.59               83.59               13.6
+6          4          RIGHT                       14               256.76              257.02              265.00              258.61                0.40               38.4
+7          5          RIGHT                        2               247.00              247.00              259.00              250.00                0.00               62.0
+8          5           LEFT                       36               161.40               81.37              128.00               97.60               80.27               10.0
+9          6          RIGHT                       20                83.16               96.12              103.52              111.57                0.00               10.0
 ... (25 more rows)
+
+
+--- Query 9: -- Query 9: Braking Statistics Aggregation by Driver ---
+Rows: 19 | Execution Time: 0.0047s
+  driver_id          team  avg_braking_duration_s  avg_braking_pct  avg_braking_events_per_lap  mean_peak_decel_g  max_peak_decel_g
+0       LEC       Ferrari                   18.56            20.73                         9.0               5.72              6.75
+1       STR  Aston Martin                   14.26            15.87                         7.0               5.48              5.62
+2       ALO  Aston Martin                   17.50            19.49                         8.0               5.31              6.27
+3       COL      Williams                   19.73            18.97                         7.0               5.21              5.85
+4       DOO        Alpine                   16.61            18.40                         7.0               4.99              5.86
+5       HUL  Haas F1 Team                   16.19            18.06                         6.5               4.98              5.60
+6       GAS        Alpine                   13.29            14.85                         6.0               4.89              4.93
+7       RUS      Mercedes                   15.85            17.68                         7.5               4.77              5.02
+8       MAG  Haas F1 Team                   15.63            17.43                         7.0               4.74              4.90
+9       BOT   Kick Sauber                   16.67            18.48                         8.0               4.64              5.46
+... (9 more rows)
+
+
+--- Query 10: -- Query 10: Throttle Statistics Aggregation by Driver ---
+Rows: 19 | Execution Time: 0.0023s
+  driver_id          team  avg_full_throttle_pct  avg_mean_throttle_pct  avg_throttle_transitions_per_lap  mean_peak_accel_g
+0       BOT   Kick Sauber                  55.92                  69.57                              17.5               1.86
+1       ALO  Aston Martin                  55.68                  67.23                              16.0               1.86
+2       DOO        Alpine                  54.75                  68.43                              16.0               1.89
+3       TSU            RB                  54.20                  68.58                              14.0               1.66
+4       LEC       Ferrari                  53.77                  66.97                              17.5               1.95
+5       GAS        Alpine                  53.74                  69.54                              15.5               1.63
+6       STR  Aston Martin                  53.70                  66.79                              17.0               1.92
+7       MAG  Haas F1 Team                  53.40                  65.84                              14.5               2.48
+8       RUS      Mercedes                  53.12                  66.52                              16.0               3.11
+9       HUL  Haas F1 Team                  52.37                  66.25                              18.5               2.30
+... (9 more rows)
+
+
+--- Query 11: -- Query 11: DRS Usage & Speed Impact Aggregation ---
+Rows: 19 | Execution Time: 0.0196s
+  driver_id  drs_active_samples  total_clean_samples  drs_active_share_pct avg_speed_drs_on_kmh  avg_speed_drs_off_kmh drs_speed_premium_kmh
+0       BOT                   0                 1375                   0.0                 None                 207.73                  None
+1       ALB                   0                 1377                   0.0                 None                 206.84                  None
+2       SAI                   0                 1355                   0.0                 None                 210.86                  None
+3       LEC                   0                 1365                   0.0                 None                 210.84                  None
+4       TSU                   0                 1380                   0.0                 None                 207.45                  None
+5       HUL                   0                 1367                   0.0                 None                 211.35                  None
+6       NOR                   0                 1353                   0.0                 None                 209.84                  None
+7       VER                   0                 1367                   0.0                 None                 210.64                  None
+8       ZHO                   0                 1377                   0.0                 None                 207.75                  None
+9       HAM                   0                 1367                   0.0                 None                 210.05                  None
+... (9 more rows)
+
+
+--- Query 12: -- Query 12: Driver-Level Comparisons (Head-to-Head Benchmar ---
+Rows: 7 | Execution Time: 0.0033s
+  driver_id             team  best_lap_s  avg_speed_kmh  top_speed_kmh  wot_pct  braking_time_s  avg_apex_speed_kmh  gear_shifts_per_lap
+0       SAI          Ferrari      88.995         210.85          310.0     51.3           15.72              171.50                 39.5
+1       NOR          McLaren      89.010         209.83          307.0     50.4           12.84              171.62                 44.0
+2       LEC          Ferrari      89.273         210.83          335.0     53.8           18.56              173.73                 44.0
+3       RUS         Mercedes      89.488         210.36          332.0     53.1           15.85              168.40                 42.5
+4       VER  Red Bull Racing      89.504         210.65          335.0     51.9           14.56              170.58                 38.5
+5       HAM         Mercedes      89.666         210.06          333.0     51.4           18.24              166.87                 41.0
+6       PIA          McLaren      92.201         187.51          316.0     42.5           19.55              164.25                 40.0
 
 
 ================================================================================
@@ -156,7 +306,71 @@ SCRIPT: 07_cte_analysis.sql
 ================================================================================
 
 --- Query 1: -- ========================================================= ---
-Rows: 19 | Execution Time: 0.0031s
+Rows: 18 | Execution Time: 0.0044s
+  driver_id  personal_best_lap_s  session_record_s  gap_to_session_record_s  session_mean_lap_s
+0       SAI               88.995            88.995                    0.000              91.049
+1       NOR               89.010            88.995                    0.015              91.049
+2       MAG               89.202            88.995                    0.207              91.049
+3       LEC               89.273            88.995                    0.278              91.049
+4       HUL               89.348            88.995                    0.353              91.049
+5       GAS               89.406            88.995                    0.411              91.049
+6       COL               89.411            88.995                    0.416              91.049
+7       ALO               89.434            88.995                    0.439              91.049
+8       RUS               89.488            88.995                    0.493              91.049
+9       VER               89.504            88.995                    0.509              91.049
+... (8 more rows)
+
+
+--- Query 2: -- Query 2: Correlated Subquery: Extracting Each Driver's Fa ---
+Rows: 19 | Execution Time: 0.0029s
+  driver_id  lap_number  lap_time_s  speed_mean_kmh  speed_max_kmh  full_throttle_pct
+0       SAI           4      88.995          211.49          309.0              50.94
+1       NOR           4      89.010          210.62          306.0              51.08
+2       MAG           4      89.202          212.64          337.0              54.43
+3       LEC           4      89.273          211.51          335.0              54.43
+4       HUL           4      89.348          213.29          337.0              52.82
+5       GAS           4      89.406          210.81          326.0              52.10
+6       COL           5      89.411          212.08          313.0              49.49
+7       ALO           4      89.434          211.61          333.0              56.87
+8       RUS           4      89.488          211.26          327.0              52.91
+9       VER           4      89.504          209.99          318.0              52.62
+... (9 more rows)
+
+
+--- Query 3: -- Query 3: Nested Query (Derived Table in FROM Clause) ---
+Rows: 30 | Execution Time: 0.0040s
+              team  sector  driver_count  team_avg_best_sector_s  team_absolute_best_sector_s
+0     Haas F1 Team       1             2                  17.802                       17.738
+1         Mercedes       1             2                  17.811                       17.800
+2               RB       1             2                  17.997                       17.868
+3           Alpine       1             2                  17.890                       17.869
+4          Ferrari       1             2                  17.984                       17.879
+5     Aston Martin       1             2                  18.022                       17.998
+6      Kick Sauber       1             2                  18.055                       18.050
+7         Williams       1             2                  18.119                       18.075
+8  Red Bull Racing       1             1                  18.084                       18.084
+9          McLaren       1             2                  18.333                       18.207
+... (20 more rows)
+
+
+--- Query 4: -- Query 4: Single CTE: Driver Baseline Consistency Analysis ---
+Rows: 19 | Execution Time: 0.0041s
+  driver_id  clean_laps  min_time_s  max_time_s  pace_spread_s  pace_stddev_s
+0       HAM           2      89.666      89.733          0.067          0.047
+1       NOR           2      89.010      89.104          0.094          0.066
+2       LAW           2      89.738      89.869          0.131          0.093
+3       GAS           2      89.406      89.611          0.205          0.145
+4       TSU           2      90.115      90.343          0.228          0.161
+5       SAI           2      88.995      89.250          0.255          0.180
+6       DOO           2      90.198      90.457          0.259          0.183
+7       VER           2      89.504      89.813          0.309          0.218
+8       RUS           2      89.488      89.796          0.308          0.218
+9       ALB           2      90.060      90.369          0.309          0.218
+... (9 more rows)
+
+
+--- Query 5: -- Query 5: Chained Multiple CTEs: Session Benchmark Delta & ---
+Rows: 19 | Execution Time: 0.0032s
   driver_id             team  best_lap_time_s  delta_to_benchmark_s  deficit_pct  top_speed_kmh  avg_wot_pct
 0       SAI          Ferrari           88.995                 0.000         0.00          310.0         51.3
 1       NOR          McLaren           89.010                 0.015         0.02          307.0         50.4
@@ -171,16 +385,16 @@ Rows: 19 | Execution Time: 0.0031s
 ... (9 more rows)
 
 
---- Query 2: -- Query 2: Sector-by-Sector Dominance Analysis using CTEs ---
-Rows: 3 | Execution Time: 0.0037s
+--- Query 6: -- Query 6: Multi-CTE Sector-by-Sector Theoretical Best Lap  ---
+Rows: 3 | Execution Time: 0.0035s
    sector driver_id  lap_number  sector_duration_s  best_sector_time_s  gap_to_best_s
 0       1       MAG           4             17.738              17.738            0.0
 1       2       LEC           5             37.256              37.256            0.0
 2       3       NOR           5             32.366              32.366            0.0
 
 
---- Query 3: -- Query 3: Multi-CTE Braking Intensity & Deceleration Energ ---
-Rows: 19 | Execution Time: 0.0025s
+--- Query 7: -- Query 7: Multi-CTE Deceleration Energy Audit vs Fleet Ben ---
+Rows: 19 | Execution Time: 0.0030s
   driver_id          team  avg_braking_time_s  avg_peak_decel_g  max_decel_g  decel_g_vs_fleet
 0       LEC       Ferrari               18.56              5.72         6.75              1.09
 1       STR  Aston Martin               14.26              5.48         5.62              0.85
@@ -200,7 +414,7 @@ SCRIPT: 08_window_functions.sql
 ================================================================================
 
 --- Query 1: -- ========================================================= ---
-Rows: 38 | Execution Time: 0.0042s
+Rows: 38 | Execution Time: 0.0043s
   driver_id          team  lap_number  lap_time_s   lap_classification  session_lap_rank  team_lap_rank  driver_personal_best_order
 0       SAI       Ferrari           4      88.995  COMPLETE_FLYING_LAP                 1              1                           1
 1       NOR       McLaren           4      89.010  COMPLETE_FLYING_LAP                 2              1                           1
@@ -216,7 +430,7 @@ Rows: 38 | Execution Time: 0.0042s
 
 
 --- Query 2: -- --------------------------------------------------------- ---
-Rows: 50 | Execution Time: 0.0213s
+Rows: 30 | Execution Time: 0.0648s
   driver_id  lap_number  telemetry_id  distance_m   speed_kmh  prev_speed_kmh  next_speed_kmh  delta_v_kmh  accel_longitudinal_mps2  throttle_pct  is_braking
 0       VER           4         69469    0.904998  222.222222             NaN      223.000000          NaN                   8.0445         100.0           0
 1       VER           4         69470    2.656667  223.000000      222.222222      225.499999         0.78                   6.8805         100.0           0
@@ -228,11 +442,11 @@ Rows: 50 | Execution Time: 0.0213s
 7       VER           4         69476   54.734444  240.000000      236.088889      241.860000         3.91                   5.6570         100.0           0
 8       VER           4         69477   63.079327  241.860000      240.000000      243.000000         1.86                   4.5295         100.0           0
 9       VER           4         69478   68.234444  243.000000      241.860000      247.371429         1.14                   4.4539         100.0           0
-... (40 more rows)
+... (20 more rows)
 
 
 --- Query 3: -- --------------------------------------------------------- ---
-Rows: 50 | Execution Time: 0.0163s
+Rows: 30 | Execution Time: 0.0177s
   driver_id  lap_number  telemetry_id  distance_m  raw_speed_kmh  moving_avg_speed_kmh  raw_accel_long  moving_avg_accel_long
 0       VER           4         69469    0.904998     222.222222                223.57          8.0445                  7.005
 1       VER           4         69470    2.656667     223.000000                224.43          6.8805                  6.603
@@ -244,27 +458,27 @@ Rows: 50 | Execution Time: 0.0163s
 7       VER           4         69476   54.734444     240.000000                238.61          5.6570                  5.422
 8       VER           4         69477   63.079327     241.860000                241.66          4.5295                  5.345
 9       VER           4         69478   68.234444     243.000000                244.25          4.4539                  5.163
-... (40 more rows)
+... (20 more rows)
 
 
 --- Query 4: -- --------------------------------------------------------- ---
-Rows: 50 | Execution Time: 0.0018s
-  driver_id  lap_number  distance_m   speed_kmh  running_max_speed_kmh  running_min_speed_kmh  drs
-0       HAM           4    0.147768  220.600000             220.600000                  220.6    0
-1       HAM           4    1.142222  221.000000             221.000000                  220.6    0
-2       HAM           4   14.050898  226.828571             226.828571                  220.6    0
-3       HAM           4   18.953333  229.000000             229.000000                  220.6    0
-4       HAM           4   25.735442  231.340000             231.340000                  220.6    0
-5       HAM           4   40.321553  236.290000             236.290000                  220.6    0
-6       HAM           4   45.397778  238.000000             238.000000                  220.6    0
-7       HAM           4   57.818183  241.083332             241.083332                  220.6    0
-8       HAM           4   61.531111  242.000000             242.000000                  220.6    0
-9       HAM           4   67.289081  243.062499             243.062499                  220.6    0
-... (40 more rows)
+Rows: 30 | Execution Time: 0.0034s
+  driver_id  lap_number  distance_m   speed_kmh  running_max_speed_kmh  running_min_speed_kmh  running_wot_time_s  drs
+0       HAM           4    0.147768  220.600000             220.600000                  220.6                0.05    0
+1       HAM           4    1.142222  221.000000             221.000000                  220.6                0.10    0
+2       HAM           4   14.050898  226.828571             226.828571                  220.6                0.15    0
+3       HAM           4   18.953333  229.000000             229.000000                  220.6                0.20    0
+4       HAM           4   25.735442  231.340000             231.340000                  220.6                0.25    0
+5       HAM           4   40.321553  236.290000             236.290000                  220.6                0.30    0
+6       HAM           4   45.397778  238.000000             238.000000                  220.6                0.35    0
+7       HAM           4   57.818183  241.083332             241.083332                  220.6                0.40    0
+8       HAM           4   61.531111  242.000000             242.000000                  220.6                0.45    0
+9       HAM           4   67.289081  243.062499             243.062499                  220.6                0.50    0
+... (20 more rows)
 
 
 --- Query 5: -- --------------------------------------------------------- ---
-Rows: 590 | Execution Time: 0.0049s
+Rows: 35 | Execution Time: 0.0045s
    corner_id driver_id  apex_speed_kmh  apex_speed_quartile  apex_speed_percentile
 0          1       RUS          170.00                    1                  1.000
 1          1       GAS          166.47                    1                  0.974
@@ -276,7 +490,23 @@ Rows: 590 | Execution Time: 0.0049s
 7          1       NOR          161.00                    1                  0.816
 8          1       HUL          160.90                    1                  0.789
 9          1       VER          160.00                    1                  0.763
-... (580 more rows)
+... (25 more rows)
+
+
+--- Query 6: -- --------------------------------------------------------- ---
+Rows: 30 | Execution Time: 0.0020s
+   sector driver_id  lap_number  sector_duration_s  speed_mean_kmh  sector_session_rank  driver_sector_rank
+0       1       MAG           4             17.738          241.26                    1                   1
+1       1       RUS           4             17.800          241.87                    2                   1
+2       1       HAM           4             17.821          238.10                    3                   1
+3       1       HUL           5             17.866          237.99                    4                   1
+4       1       TSU           4             17.868          238.48                    5                   1
+5       1       DOO           5             17.869          237.58                    6                   1
+6       1       LEC           4             17.879          240.33                    7                   1
+7       1       GAS           4             17.911          240.64                    8                   1
+8       1       RUS           5             17.956          239.64                    9                   2
+9       1       HUL           4             17.958          239.44                   10                   2
+... (20 more rows)
 
 
 ================================================================================
@@ -284,7 +514,7 @@ SCRIPT: 09_advanced_telemetry_analysis.sql
 ================================================================================
 
 --- Query 1: -- ========================================================= ---
-Rows: 19 | Execution Time: 0.0520s
+Rows: 19 | Execution Time: 0.0609s
   driver_id             team  lap_number  trap_distance_m  max_speed_kmh  gear  drs  throttle_pct
 0       HUL     Haas F1 Team           4           2401.5          337.0     8    1    100.000000
 1       MAG     Haas F1 Team           4           2399.0          337.0     8    1     99.000000
@@ -316,7 +546,7 @@ Rows: 85 | Execution Time: 0.0050s
 
 
 --- Query 3: -- --------------------------------------------------------- ---
-Rows: 57 | Execution Time: 0.0046s
+Rows: 57 | Execution Time: 0.0041s
    sector driver_id          team  personal_best_sector_time  benchmark_sector_time  deficit_seconds  avg_speed_kmh  max_speed_kmh  avg_wot_pct
 0       1       MAG  Haas F1 Team                     17.738                 17.738            0.000         239.14         294.00        80.45
 1       1       RUS      Mercedes                     17.800                 17.738            0.062         240.76         293.00        82.35
@@ -332,7 +562,7 @@ Rows: 57 | Execution Time: 0.0046s
 
 
 --- Query 4: -- --------------------------------------------------------- ---
-Rows: 40 | Execution Time: 0.0083s
+Rows: 40 | Execution Time: 0.0101s
    distance_slice_m  ver_speed_kmh  ham_speed_kmh  delta_speed_kmh  ver_throttle_pct  ham_throttle_pct  ver_accel_long  ham_accel_long
 0               0.0         235.08         236.15            -1.07             100.0             100.0            5.79            5.88
 1             100.0         260.45         261.47            -1.01             100.0             100.0            3.26            4.01
@@ -347,24 +577,35 @@ Rows: 40 | Execution Time: 0.0083s
 ... (30 more rows)
 
 
+--- Query 5: -- --------------------------------------------------------- ---
+Rows: 6 | Execution Time: 0.0033s
+  driver_id  initial_braking_distance_m  entry_speed_kmh  apex_minimum_speed_kmh  speed_scrubbed_kmh  peak_deceleration_g  mean_combined_g
+0       LEC                      1902.3            321.4                   295.0                26.4                -0.09             0.31
+1       NOR                      1906.4            301.2                   286.0                15.2                 0.00             0.16
+2       SAI                      1901.0            303.0                   286.0                17.0                 0.01             0.18
+3       HAM                      1902.2            319.0                   293.0                26.0                 0.01             0.27
+4       PIA                      1904.9            310.0                   280.0                30.0                 0.02             0.21
+5       VER                      1902.3            319.0                   287.0                32.0                 0.03             0.25
+
+
 ================================================================================
 SCRIPT: 10_data_quality_checks.sql
 ================================================================================
 
 --- Query 1: -- ========================================================= ---
-Rows: 1 | Execution Time: 0.0551s
+Rows: 1 | Execution Time: 0.0595s
    total_telemetry_rows  null_driver_id  null_lap_number  null_distance  null_speed_kmh  null_throttle_pct  null_is_braking  null_gear  null_accel_long  null_curvature
 0                 72476               0                0              0               0                  0                0          0                0               0
 
 
 --- Query 2: -- --------------------------------------------------------- ---
-Rows: 1 | Execution Time: 0.0469s
-   total_violations  negative_speed_count  excessive_speed_count  invalid_throttle_count  invalid_brake_count  extreme_g_count
-0             72476                     0                      0                       0                    0                6
+Rows: 1 | Execution Time: 0.0525s
+   total_samples_checked  negative_speed_count  excessive_speed_count  invalid_throttle_count  invalid_brake_count  extreme_g_count
+0                  72476                     0                      0                       0                    0                6
 
 
 --- Query 3: -- --------------------------------------------------------- ---
-Rows: 8 | Execution Time: 0.0247s
+Rows: 8 | Execution Time: 0.0253s
    gear  occurrence_count  pct_of_total
 0     1              2353          3.25
 1     2              6495          8.96
@@ -377,44 +618,124 @@ Rows: 8 | Execution Time: 0.0247s
 
 
 --- Query 4: -- --------------------------------------------------------- ---
-Rows: 5 | Execution Time: 0.0066s
+Rows: 6 | Execution Time: 0.0093s
            table_name  row_count  expected_count
-0             drivers         21              19
-1                laps         96              96
-2             sectors        288             288
-3             corners       1469            1469
-4  telemetry_features      72476           72476
+0               races          1               1
+1             drivers         21              21
+2                laps         96              96
+3             sectors        288             288
+4             corners       1469            1469
+5  telemetry_features      72476           72476
 
 
 --- Query 5: -- --------------------------------------------------------- ---
-Rows: 1 | Execution Time: 0.0018s
-   orphan_laps_driver
-0                   0
+Rows: 4 | Execution Time: 0.0525s
+        relationship  orphan_count
+0    laps -> drivers             0
+1    sectors -> laps             0
+2    corners -> laps             0
+3  telemetry -> laps             0
 
 
---- Query 6: -- B. Sectors without matching Lap ---
-Rows: 1 | Execution Time: 0.0014s
-   orphan_sectors_lap
-0                   0
-
-
---- Query 7: -- C. Corners without matching Lap ---
-Rows: 1 | Execution Time: 0.0013s
-   orphan_corners_lap
-0                   0
-
-
---- Query 8: -- D. Telemetry rows without matching Lap ---
-Rows: 1 | Execution Time: 0.0505s
-   orphan_telemetry_lap
-0                     0
-
-
---- Query 9: -- --------------------------------------------------------- ---
-Rows: 4 | Execution Time: 0.0017s
+--- Query 6: -- --------------------------------------------------------- ---
+Rows: 4 | Execution Time: 0.0023s
     lap_classification  lap_count  unique_drivers  min_lap_time  avg_lap_time  max_lap_time
 0  COMPLETE_FLYING_LAP         38              19        88.995        91.049       115.146
 1     VSC_AFFECTED_LAP         38              19        94.821       108.035       130.710
 2            START_LAP         19              19        91.142        98.301       103.757
 3       DNF_OR_RETIRED          1               1        91.412        91.412        91.412
+
+
+--- Query 7: -- --------------------------------------------------------- ---
+Rows: 5 | Execution Time: 0.0091s
+           table_name  duplicate_pk_count
+0             drivers                   0
+1                laps                   0
+2             sectors                   0
+3             corners                   0
+4  telemetry_features                   0
+
+
+--- Query 8: -- --------------------------------------------------------- ---
+Rows: 1 | Execution Time: 0.0017s
+          race_id            event_name        circuit_name  year  round_number  circuit_length_m                  status
+0  2024_abu_dhabi  Abu Dhabi Grand Prix  Yas Marina Circuit  2024            24            5281.0  CANONICAL_STANDARDIZED
+
+
+================================================================================
+SCRIPT: 11_performance_optimization.sql
+================================================================================
+
+--- Query 1: -- ========================================================= ---
+Rows: 5 | Execution Time: 0.0033s
+                                                                                                                                                         QUERY PLAN
+0              Index Scan using idx_telemetry_driver_lap_dist on telemetry_features  (cost=0.29..69.46 rows=35 width=40) (actual time=0.024..0.052 rows=39 loops=1)
+1    Index Cond: (((driver_id)::text = 'VER'::text) AND (lap_number = 4) AND (distance_m >= '1800'::double precision) AND (distance_m <= '2200'::double precision))
+2                                                                                                                                             Buffers: shared hit=6
+3                                                                                                                                           Planning Time: 0.157 ms
+4                                                                                                                                          Execution Time: 0.071 ms
+
+
+--- Query 2: -- --------------------------------------------------------- ---
+Rows: 16 | Execution Time: 0.0164s
+                                                                                                                                     QUERY PLAN
+0                                                   Sort  (cost=4471.50..4471.55 rows=20 width=76) (actual time=13.880..13.882 rows=19 loops=1)
+1                                                                                          Sort Key: (round((max(speed_kmh))::numeric, 2)) DESC
+2                                                                                                          Sort Method: quicksort  Memory: 26kB
+3                                                                                                                      Buffers: shared hit=1370
+4                                      ->  HashAggregate  (cost=4470.61..4471.06 rows=20 width=76) (actual time=13.815..13.861 rows=19 loops=1)
+5                                                                                                                          Group Key: driver_id
+6                                                                                                                Batches: 1  Memory Usage: 24kB
+7                                                                                                                      Buffers: shared hit=1370
+8          ->  Bitmap Heap Scan on telemetry_features  (cost=230.27..4207.79 rows=26282 width=12) (actual time=1.000..5.554 rows=26371 loops=1)
+9                                                                      Recheck Cond: ((lap_classification)::text = 'COMPLETE_FLYING_LAP'::text)
+... (6 more rows)
+
+
+--- Query 3: -- --------------------------------------------------------- ---
+Rows: 13 | Execution Time: 0.0025s
+                                                                                                                                                QUERY PLAN
+0                                                                  Sort  (cost=203.74..203.79 rows=20 width=32) (actual time=0.514..0.516 rows=38 loops=1)
+1                                                                                                                                      Sort Key: speed_kmh
+2                                                                                                                     Sort Method: quicksort  Memory: 27kB
+3                                                                                                                            Buffers: shared hit=95 read=2
+4    ->  Index Scan using idx_telemetry_corner_apex on telemetry_features  (cost=0.29..203.31 rows=20 width=32) (actual time=0.378..0.493 rows=38 loops=1)
+5                                                                                                   Index Cond: ((corner_id = 5) AND (is_corner_apex = 1))
+6                                                                                       Filter: ((lap_classification)::text = 'COMPLETE_FLYING_LAP'::text)
+7                                                                                                                               Rows Removed by Filter: 58
+8                                                                                                                            Buffers: shared hit=95 read=2
+9                                                                                                                                                Planning:
+... (3 more rows)
+
+
+--- Query 4: -- --------------------------------------------------------- ---
+Rows: 32 | Execution Time: 0.0032s
+                                                                                                 QUERY PLAN
+0                     Sort  (cost=26.58..26.65 rows=30 width=77) (actual time=0.383..0.387 rows=30 loops=1)
+1                                       Sort Key: s.sector, (round((min(s.sector_duration_s))::numeric, 3))
+2                                                                      Sort Method: quicksort  Memory: 26kB
+3                                                                                    Buffers: shared hit=17
+4        ->  HashAggregate  (cost=25.17..25.84 rows=30 width=77) (actual time=0.289..0.353 rows=30 loops=1)
+5                                                                               Group Key: d.team, s.sector
+6                                                                            Batches: 1  Memory Usage: 24kB
+7                                                                                    Buffers: shared hit=17
+8          ->  Hash Join  (cost=10.24..24.03 rows=114 width=21) (actual time=0.112..0.233 rows=114 loops=1)
+9                                                    Hash Cond: ((s.driver_id)::text = (d.driver_id)::text)
+... (22 more rows)
+
+
+--- Query 5: -- --------------------------------------------------------- ---
+Rows: 26 | Execution Time: 0.0024s
+                                                                                                QUERY PLAN
+0               WindowAgg  (cost=12.55..13.21 rows=38 width=41) (actual time=0.185..0.207 rows=38 loops=1)
+1                                                                                    Buffers: shared hit=8
+2                ->  Sort  (cost=12.55..12.64 rows=38 width=33) (actual time=0.183..0.186 rows=38 loops=1)
+3                                                                                   Sort Key: l.lap_time_s
+4                                                                     Sort Method: quicksort  Memory: 27kB
+5                                                                                    Buffers: shared hit=8
+6           ->  WindowAgg  (cost=10.79..11.55 rows=38 width=33) (actual time=0.126..0.162 rows=38 loops=1)
+7                                                                                    Buffers: shared hit=8
+8                ->  Sort  (cost=10.79..10.89 rows=38 width=25) (actual time=0.122..0.126 rows=38 loops=1)
+9                                                                           Sort Key: d.team, l.lap_time_s
+... (16 more rows)
 

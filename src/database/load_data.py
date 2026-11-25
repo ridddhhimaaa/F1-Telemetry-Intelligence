@@ -41,32 +41,75 @@ def initialize_schema(engine):
     logger.info("Database schema initialized successfully.")
 
 
+CANONICAL_REFERENCE_DRIVERS = [
+    {"driver_id": "VER", "driver_name": "Max Verstappen", "team": "Red Bull Racing", "driver_number": 1},
+    {"driver_id": "NOR", "driver_name": "Lando Norris", "team": "McLaren", "driver_number": 4},
+    {"driver_id": "LEC", "driver_name": "Charles Leclerc", "team": "Ferrari", "driver_number": 16},
+    {"driver_id": "PIA", "driver_name": "Oscar Piastri", "team": "McLaren", "driver_number": 81},
+    {"driver_id": "SAI", "driver_name": "Carlos Sainz", "team": "Ferrari", "driver_number": 55},
+    {"driver_id": "RUS", "driver_name": "George Russell", "team": "Mercedes", "driver_number": 63},
+    {"driver_id": "HAM", "driver_name": "Lewis Hamilton", "team": "Mercedes", "driver_number": 44},
+    {"driver_id": "GAS", "driver_name": "Pierre Gasly", "team": "Alpine", "driver_number": 10},
+    {"driver_id": "ALB", "driver_name": "Alexander Albon", "team": "Williams", "driver_number": 23},
+    {"driver_id": "TSU", "driver_name": "Yuki Tsunoda", "team": "RB", "driver_number": 22},
+    {"driver_id": "HUL", "driver_name": "Nico Hulkenberg", "team": "Haas", "driver_number": 27},
+    {"driver_id": "MAG", "driver_name": "Kevin Magnussen", "team": "Haas", "driver_number": 20},
+    {"driver_id": "ALO", "driver_name": "Fernando Alonso", "team": "Aston Martin", "driver_number": 14},
+    {"driver_id": "STR", "driver_name": "Lance Stroll", "team": "Aston Martin", "driver_number": 18},
+    {"driver_id": "OCO", "driver_name": "Esteban Ocon", "team": "Alpine", "driver_number": 31},
+    {"driver_id": "ZHO", "driver_name": "Guanyu Zhou", "team": "Kick Sauber", "driver_number": 24},
+    {"driver_id": "BOT", "driver_name": "Valtteri Bottas", "team": "Kick Sauber", "driver_number": 77},
+    {"driver_id": "LAW", "driver_name": "Liam Lawson", "team": "RB", "driver_number": 30},
+    {"driver_id": "COL", "driver_name": "Franco Colapinto", "team": "Williams", "driver_number": 43},
+    {"driver_id": "DOO", "driver_name": "Jack Doohan", "team": "Alpine", "driver_number": 61},
+    {"driver_id": "PER", "driver_name": "Sergio Perez", "team": "Red Bull Racing", "driver_number": 11},
+]
+
+
+def load_canonical_driver_catalog() -> pd.DataFrame:
+    """
+    Load and parse the canonical 21-driver reference catalog from sql/04_data_loading.sql.
+    Ensures all 21 reference drivers (including reserve/inactive drivers like OCO) are retained.
+    """
+    sql_path = PROJECT_ROOT / "sql" / "04_data_loading.sql"
+    if sql_path.exists():
+        with open(sql_path, "r", encoding="utf-8") as f:
+            content = f.read()
+        import re
+        pattern = r"\(\s*'([A-Z0-9]{3})'\s*,\s*'([^']+)'\s*,\s*'([^']+)'\s*,\s*(\d+)\s*\)"
+        matches = re.findall(pattern, content)
+        if matches:
+            return pd.DataFrame([
+                {
+                    "driver_id": m[0],
+                    "driver_name": m[1],
+                    "team": m[2],
+                    "driver_number": int(m[3]),
+                }
+                for m in matches
+            ])
+    return pd.DataFrame(CANONICAL_REFERENCE_DRIVERS)
+
+
 def load_drivers_and_races(engine):
     """Load metadata reference tables: drivers and races."""
-    # Drivers table
+    # Load canonical reference catalog containing all 21 drivers
+    driver_df = load_canonical_driver_catalog()
+
+    # If session raw laps parquet exists, augment with any new session-specific driver records
     if RAW_LAPS_PATH.exists():
         raw_laps = pd.read_parquet(RAW_LAPS_PATH)
-        driver_df = raw_laps[["Driver", "Team", "DriverNumber"]].drop_duplicates().copy()
-        driver_df.rename(columns={
+        session_drivers = raw_laps[["Driver", "Team", "DriverNumber"]].drop_duplicates().copy()
+        session_drivers.rename(columns={
             "Driver": "driver_id",
             "Team": "team",
             "DriverNumber": "driver_number",
         }, inplace=True)
-        driver_df["driver_name"] = driver_df["driver_id"]
-    else:
-        # Fallback driver codes
-        driver_df = pd.DataFrame([
-            {"driver_id": "VER", "driver_name": "Max Verstappen", "team": "Red Bull Racing", "driver_number": 1},
-            {"driver_id": "HAM", "driver_name": "Lewis Hamilton", "team": "Mercedes", "driver_number": 44},
-            {"driver_id": "LEC", "driver_name": "Charles Leclerc", "team": "Ferrari", "driver_number": 16},
-            {"driver_id": "NOR", "driver_name": "Lando Norris", "team": "McLaren", "driver_number": 4},
-        ])
-    
-    # Filter only drivers present in lap features to avoid orphan reference issues
-    laps_path = FEATURES_DIR / "lap_features.parquet"
-    if laps_path.exists():
-        active_drivers = set(pd.read_parquet(laps_path)["Driver"].unique())
-        driver_df = driver_df[driver_df["driver_id"].isin(active_drivers)].drop_duplicates(subset=["driver_id"])
+        session_drivers["driver_name"] = session_drivers["driver_id"]
+        existing_ids = set(driver_df["driver_id"])
+        new_drivers = session_drivers[~session_drivers["driver_id"].isin(existing_ids)]
+        if not new_drivers.empty:
+            driver_df = pd.concat([driver_df, new_drivers], ignore_index=True)
 
     # Race table (canonical identifier: 2024_abu_dhabi)
     race_df = pd.DataFrame([{
@@ -328,7 +371,7 @@ def load_all_features_to_db(engine=None):
         tel_cnt = conn.execute(text("SELECT COUNT(*) FROM telemetry_features;")).scalar()
     
     logger.info(f"--- Ingestion Verification ---")
-    logger.info(f"Drivers count: {drivers_cnt} (expected 19)")
+    logger.info(f"Drivers count: {drivers_cnt} (expected 21)")
     logger.info(f"Laps count: {laps_cnt} (expected 96)")
     logger.info(f"Sectors count: {sectors_cnt} (expected 288)")
     logger.info(f"Corners count: {corners_cnt} (expected 1469)")

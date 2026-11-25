@@ -1,2 +1,6 @@
-orphan_corners_lap
-0
+table_name,duplicate_pk_count
+drivers,0
+laps,0
+sectors,0
+corners,0
+telemetry_features,0

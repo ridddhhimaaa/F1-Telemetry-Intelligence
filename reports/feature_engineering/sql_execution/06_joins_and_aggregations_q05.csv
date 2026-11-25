@@ -1,0 +1,21 @@
+team,driver_id,lap_number,sector,sector_duration_s,corner_id,apex_speed_kmh,min_radius_m
+Alpine,DOO,5,2,38.199,5,59.0,10.0
+Alpine,DOO,4,2,37.96,5,62.0,10.0
+Alpine,DOO,5,2,38.199,9,260.6,84.9
+Alpine,DOO,4,2,37.96,9,95.38,15.2
+Alpine,GAS,5,2,38.244,5,70.0,10.0
+Alpine,GAS,4,2,37.904,5,103.0,17.8
+Alpine,GAS,5,2,38.244,9,256.56,87.0
+Alpine,GAS,4,2,37.904,9,257.3,95.8
+Aston Martin,ALO,5,2,37.964,5,72.0,10.0
+Aston Martin,ALO,4,2,37.757,5,63.76,10.0
+Aston Martin,ALO,4,2,37.757,9,250.0,92.5
+Aston Martin,ALO,5,2,37.964,9,266.0,69.2
+Aston Martin,STR,5,2,38.364,5,102.0,23.2
+Aston Martin,STR,4,2,37.999,5,100.45,17.0
+Aston Martin,STR,4,2,37.999,9,199.56,33.7
+Aston Martin,STR,5,2,38.364,9,265.0,132.9
+Ferrari,LEC,4,2,38.104,5,76.6,10.0
+Ferrari,LEC,5,2,37.256,5,97.0,17.9
+Ferrari,LEC,4,2,38.104,9,257.4,89.0
+Ferrari,LEC,5,2,37.256,9,97.94,13.1

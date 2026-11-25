@@ -1,31 +1,51 @@
 script,query_index,query_header,row_count,execution_time_s,output_file
-05_basic_analysis.sql,1,-- =========================================================,58,0.0514,05_basic_analysis_q01.csv
-05_basic_analysis.sql,2,"-- Query 2: Clean Flying Laps ranking by lap time (WHERE, OR",38,0.0028,05_basic_analysis_q02.csv
-05_basic_analysis.sql,3,-- Query 3: Driver average flying lap pace with HAVING filte,19,0.0029,05_basic_analysis_q03.csv
-05_basic_analysis.sql,4,-- Query 4: Categorizing cornering speeds using CASE WHEN,36,0.0077,05_basic_analysis_q04.csv
-05_basic_analysis.sql,5,-- Query 5: Telemetry dynamic regime distribution with NULL ,7,0.0241,05_basic_analysis_q05.csv
-06_joins_and_aggregations.sql,1,-- =========================================================,38,0.0051,06_joins_and_aggregations_q01.csv
-06_joins_and_aggregations.sql,2,-- Query 2: Team Performance Aggregation across all clean fl,10,0.0034,06_joins_and_aggregations_q02.csv
-06_joins_and_aggregations.sql,3,-- Query 3: Sector Breakdown JOIN with Driver Metadata,57,0.0058,06_joins_and_aggregations_q03.csv
-06_joins_and_aggregations.sql,4,-- Query 4: Telemetry and Corner Kinematics JOIN for Minimum,35,0.0024,06_joins_and_aggregations_q04.csv
-07_cte_analysis.sql,1,-- =========================================================,19,0.0031,07_cte_analysis_q01.csv
-07_cte_analysis.sql,2,-- Query 2: Sector-by-Sector Dominance Analysis using CTEs,3,0.0037,07_cte_analysis_q02.csv
-07_cte_analysis.sql,3,-- Query 3: Multi-CTE Braking Intensity & Deceleration Energ,19,0.0025,07_cte_analysis_q03.csv
-08_window_functions.sql,1,-- =========================================================,38,0.0042,08_window_functions_q01.csv
-08_window_functions.sql,2,-- ---------------------------------------------------------,50,0.0213,08_window_functions_q02.csv
-08_window_functions.sql,3,-- ---------------------------------------------------------,50,0.0163,08_window_functions_q03.csv
-08_window_functions.sql,4,-- ---------------------------------------------------------,50,0.0018,08_window_functions_q04.csv
-08_window_functions.sql,5,-- ---------------------------------------------------------,590,0.0049,08_window_functions_q05.csv
-09_advanced_telemetry_analysis.sql,1,-- =========================================================,19,0.052,09_advanced_telemetry_analysis_q01.csv
+05_basic_analysis.sql,1,-- =========================================================,58,0.063,05_basic_analysis_q01.csv
+05_basic_analysis.sql,2,-- Query 2: Clean Flying Laps ranking by lap time with LIMIT,10,0.0023,05_basic_analysis_q02.csv
+05_basic_analysis.sql,3,-- Query 3: Driver average flying lap pace with HAVING filte,19,0.0147,05_basic_analysis_q03.csv
+05_basic_analysis.sql,4,-- Query 4: Categorizing cornering speeds using CASE WHEN,36,0.0093,05_basic_analysis_q04.csv
+05_basic_analysis.sql,5,-- Query 5: Telemetry dynamic regime distribution with NULL-,7,0.0282,05_basic_analysis_q05.csv
+05_basic_analysis.sql,6,-- Query 6: Nullability & Boundary Value Handling,15,0.0032,05_basic_analysis_q06.csv
+05_basic_analysis.sql,7,-- Query 7: Paginated Driver Speed Trap Rankings,5,0.0017,05_basic_analysis_q07.csv
+06_joins_and_aggregations.sql,1,-- =========================================================,15,0.0041,06_joins_and_aggregations_q01.csv
+06_joins_and_aggregations.sql,2,-- Query 2: LEFT JOIN: Driver Roster vs Active Session Parti,21,0.0026,06_joins_and_aggregations_q02.csv
+06_joins_and_aggregations.sql,3,-- Query 3: FULL OUTER JOIN: Driver Lap 4 vs Lap 5 Clean Fly,19,0.003,06_joins_and_aggregations_q03.csv
+06_joins_and_aggregations.sql,4,-- Query 4: Self Join: Consecutive Lap Evolution and Pace De,19,0.0028,06_joins_and_aggregations_q04.csv
+06_joins_and_aggregations.sql,5,-- Query 5: Complex Multi-Table Join across Relational Hiera,20,0.0087,06_joins_and_aggregations_q05.csv
+06_joins_and_aggregations.sql,6,-- ---------------------------------------------------------,19,0.0028,06_joins_and_aggregations_q06.csv
+06_joins_and_aggregations.sql,7,-- Query 7: Sector Performance Aggregation by Driver and Tea,57,0.0046,06_joins_and_aggregations_q07.csv
+06_joins_and_aggregations.sql,8,-- Query 8: Corner Performance Aggregation across the Circui,35,0.0034,06_joins_and_aggregations_q08.csv
+06_joins_and_aggregations.sql,9,-- Query 9: Braking Statistics Aggregation by Driver,19,0.0047,06_joins_and_aggregations_q09.csv
+06_joins_and_aggregations.sql,10,-- Query 10: Throttle Statistics Aggregation by Driver,19,0.0023,06_joins_and_aggregations_q10.csv
+06_joins_and_aggregations.sql,11,-- Query 11: DRS Usage & Speed Impact Aggregation,19,0.0196,06_joins_and_aggregations_q11.csv
+06_joins_and_aggregations.sql,12,-- Query 12: Driver-Level Comparisons (Head-to-Head Benchmar,7,0.0033,06_joins_and_aggregations_q12.csv
+07_cte_analysis.sql,1,-- =========================================================,18,0.0044,07_cte_analysis_q01.csv
+07_cte_analysis.sql,2,-- Query 2: Correlated Subquery: Extracting Each Driver's Fa,19,0.0029,07_cte_analysis_q02.csv
+07_cte_analysis.sql,3,-- Query 3: Nested Query (Derived Table in FROM Clause),30,0.004,07_cte_analysis_q03.csv
+07_cte_analysis.sql,4,-- Query 4: Single CTE: Driver Baseline Consistency Analysis,19,0.0041,07_cte_analysis_q04.csv
+07_cte_analysis.sql,5,-- Query 5: Chained Multiple CTEs: Session Benchmark Delta &,19,0.0032,07_cte_analysis_q05.csv
+07_cte_analysis.sql,6,-- Query 6: Multi-CTE Sector-by-Sector Theoretical Best Lap ,3,0.0035,07_cte_analysis_q06.csv
+07_cte_analysis.sql,7,-- Query 7: Multi-CTE Deceleration Energy Audit vs Fleet Ben,19,0.003,07_cte_analysis_q07.csv
+08_window_functions.sql,1,-- =========================================================,38,0.0043,08_window_functions_q01.csv
+08_window_functions.sql,2,-- ---------------------------------------------------------,30,0.0648,08_window_functions_q02.csv
+08_window_functions.sql,3,-- ---------------------------------------------------------,30,0.0177,08_window_functions_q03.csv
+08_window_functions.sql,4,-- ---------------------------------------------------------,30,0.0034,08_window_functions_q04.csv
+08_window_functions.sql,5,-- ---------------------------------------------------------,35,0.0045,08_window_functions_q05.csv
+08_window_functions.sql,6,-- ---------------------------------------------------------,30,0.002,08_window_functions_q06.csv
+09_advanced_telemetry_analysis.sql,1,-- =========================================================,19,0.0609,09_advanced_telemetry_analysis_q01.csv
 09_advanced_telemetry_analysis.sql,2,-- ---------------------------------------------------------,85,0.005,09_advanced_telemetry_analysis_q02.csv
-09_advanced_telemetry_analysis.sql,3,-- ---------------------------------------------------------,57,0.0046,09_advanced_telemetry_analysis_q03.csv
-09_advanced_telemetry_analysis.sql,4,-- ---------------------------------------------------------,40,0.0083,09_advanced_telemetry_analysis_q04.csv
-10_data_quality_checks.sql,1,-- =========================================================,1,0.0551,10_data_quality_checks_q01.csv
-10_data_quality_checks.sql,2,-- ---------------------------------------------------------,1,0.0469,10_data_quality_checks_q02.csv
-10_data_quality_checks.sql,3,-- ---------------------------------------------------------,8,0.0247,10_data_quality_checks_q03.csv
-10_data_quality_checks.sql,4,-- ---------------------------------------------------------,5,0.0066,10_data_quality_checks_q04.csv
-10_data_quality_checks.sql,5,-- ---------------------------------------------------------,1,0.0018,10_data_quality_checks_q05.csv
-10_data_quality_checks.sql,6,-- B. Sectors without matching Lap,1,0.0014,10_data_quality_checks_q06.csv
-10_data_quality_checks.sql,7,-- C. Corners without matching Lap,1,0.0013,10_data_quality_checks_q07.csv
-10_data_quality_checks.sql,8,-- D. Telemetry rows without matching Lap,1,0.0505,10_data_quality_checks_q08.csv
-10_data_quality_checks.sql,9,-- ---------------------------------------------------------,4,0.0017,10_data_quality_checks_q09.csv
+09_advanced_telemetry_analysis.sql,3,-- ---------------------------------------------------------,57,0.0041,09_advanced_telemetry_analysis_q03.csv
+09_advanced_telemetry_analysis.sql,4,-- ---------------------------------------------------------,40,0.0101,09_advanced_telemetry_analysis_q04.csv
+09_advanced_telemetry_analysis.sql,5,-- ---------------------------------------------------------,6,0.0033,09_advanced_telemetry_analysis_q05.csv
+10_data_quality_checks.sql,1,-- =========================================================,1,0.0595,10_data_quality_checks_q01.csv
+10_data_quality_checks.sql,2,-- ---------------------------------------------------------,1,0.0525,10_data_quality_checks_q02.csv
+10_data_quality_checks.sql,3,-- ---------------------------------------------------------,8,0.0253,10_data_quality_checks_q03.csv
+10_data_quality_checks.sql,4,-- ---------------------------------------------------------,6,0.0093,10_data_quality_checks_q04.csv
+10_data_quality_checks.sql,5,-- ---------------------------------------------------------,4,0.0525,10_data_quality_checks_q05.csv
+10_data_quality_checks.sql,6,-- ---------------------------------------------------------,4,0.0023,10_data_quality_checks_q06.csv
+10_data_quality_checks.sql,7,-- ---------------------------------------------------------,5,0.0091,10_data_quality_checks_q07.csv
+10_data_quality_checks.sql,8,-- ---------------------------------------------------------,1,0.0017,10_data_quality_checks_q08.csv
+11_performance_optimization.sql,1,-- =========================================================,5,0.0033,11_performance_optimization_q01.csv
+11_performance_optimization.sql,2,-- ---------------------------------------------------------,16,0.0164,11_performance_optimization_q02.csv
+11_performance_optimization.sql,3,-- ---------------------------------------------------------,13,0.0025,11_performance_optimization_q03.csv
+11_performance_optimization.sql,4,-- ---------------------------------------------------------,32,0.0032,11_performance_optimization_q04.csv
+11_performance_optimization.sql,5,-- ---------------------------------------------------------,26,0.0024,11_performance_optimization_q05.csv

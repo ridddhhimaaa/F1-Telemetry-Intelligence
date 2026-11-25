@@ -1,0 +1,6 @@
+driver_id,lap_number,speed_max_kmh,speed_mean_kmh,full_throttle_pct
+VER,5,335.0,211.3,51.25
+HAM,5,333.0,210.24,52.29
+ALO,4,333.0,211.61,56.87
+LEC,5,332.0,210.15,53.11
+RUS,5,332.0,209.46,53.33

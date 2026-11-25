@@ -1,11 +1,22 @@
-team,active_drivers,total_flying_laps,team_avg_lap_time_s,team_best_lap_time_s,team_avg_speed_kmh,team_top_speed_kmh,team_avg_wot_pct
-Ferrari,2,4,89.318,88.995,210.84,335.0,52.5
-McLaren,2,4,95.301,89.01,198.67,316.0,46.5
-Haas F1 Team,2,4,89.64,89.202,211.02,337.0,52.9
-Alpine,2,4,89.918,89.406,208.74,329.0,54.2
-Williams,2,4,96.247,89.411,197.29,336.0,42.7
-Aston Martin,2,4,89.813,89.434,210.47,333.0,54.7
-Mercedes,2,4,89.671,89.488,210.21,333.0,52.2
-Red Bull Racing,1,2,89.659,89.504,210.65,335.0,51.9
-RB,2,4,90.016,89.738,208.56,318.0,52.9
-Kick Sauber,2,4,90.212,89.944,207.73,331.0,53.3
+driver_id,driver_name,team,driver_number,total_laps_recorded,clean_flying_laps,fastest_lap_s,participation_status
+ALB,Alexander Albon,Williams,23,5,2,90.06,ACTIVE_PARTICIPANT
+ALO,Fernando Alonso,Aston Martin,14,5,2,89.434,ACTIVE_PARTICIPANT
+BOT,Valtteri Bottas,Kick Sauber,77,5,2,89.944,ACTIVE_PARTICIPANT
+COL,Franco Colapinto,Williams,43,5,2,89.411,ACTIVE_PARTICIPANT
+DOO,Jack Doohan,Alpine,61,5,2,90.198,ACTIVE_PARTICIPANT
+GAS,Pierre Gasly,Alpine,10,5,2,89.406,ACTIVE_PARTICIPANT
+HAM,Lewis Hamilton,Mercedes,44,5,2,89.666,ACTIVE_PARTICIPANT
+HUL,Nico Hulkenberg,Haas F1 Team,27,5,2,89.348,ACTIVE_PARTICIPANT
+LAW,Liam Lawson,RB,30,5,2,89.738,ACTIVE_PARTICIPANT
+LEC,Charles Leclerc,Ferrari,16,5,2,89.273,ACTIVE_PARTICIPANT
+MAG,Kevin Magnussen,Haas F1 Team,20,5,2,89.202,ACTIVE_PARTICIPANT
+NOR,Lando Norris,McLaren,4,5,2,89.01,ACTIVE_PARTICIPANT
+PIA,Oscar Piastri,McLaren,81,5,2,92.201,ACTIVE_PARTICIPANT
+RUS,George Russell,Mercedes,63,5,2,89.488,ACTIVE_PARTICIPANT
+SAI,Carlos Sainz,Ferrari,55,5,2,88.995,ACTIVE_PARTICIPANT
+STR,Lance Stroll,Aston Martin,18,5,2,89.685,ACTIVE_PARTICIPANT
+TSU,Yuki Tsunoda,RB,22,5,2,90.115,ACTIVE_PARTICIPANT
+VER,Max Verstappen,Red Bull Racing,1,5,2,89.504,ACTIVE_PARTICIPANT
+ZHO,Guanyu Zhou,Kick Sauber,24,5,2,89.966,ACTIVE_PARTICIPANT
+PER,Sergio Perez,Red Bull Racing,11,1,0,91.412,NO_CLEAN_FLYING_LAPS
+OCO,Esteban Ocon,Alpine,31,0,0,,INACTIVE_OR_RESERVE

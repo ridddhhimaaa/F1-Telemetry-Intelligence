@@ -1,2 +1,5 @@
-orphan_laps_driver
-0
+relationship,orphan_count
+laps -> drivers,0
+sectors -> laps,0
+corners -> laps,0
+telemetry -> laps,0

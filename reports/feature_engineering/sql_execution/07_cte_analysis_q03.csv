@@ -1,20 +1,31 @@
-driver_id,team,avg_braking_time_s,avg_peak_decel_g,max_decel_g,decel_g_vs_fleet
-LEC,Ferrari,18.56,5.72,6.75,1.09
-STR,Aston Martin,14.26,5.48,5.62,0.85
-ALO,Aston Martin,17.5,5.31,6.27,0.68
-COL,Williams,19.73,5.21,5.85,0.58
-DOO,Alpine,16.61,4.99,5.86,0.36
-HUL,Haas F1 Team,16.19,4.98,5.6,0.35
-GAS,Alpine,13.29,4.89,4.93,0.26
-RUS,Mercedes,15.85,4.77,5.02,0.14
-MAG,Haas F1 Team,15.63,4.74,4.9,0.11
-BOT,Kick Sauber,16.67,4.64,5.46,0.01
-LAW,RB,14.17,4.63,4.64,0.0
-SAI,Ferrari,15.72,4.37,4.42,-0.26
-ALB,Williams,17.23,4.29,4.38,-0.34
-TSU,RB,15.23,4.23,4.45,-0.4
-HAM,Mercedes,18.24,4.13,4.44,-0.5
-ZHO,Kick Sauber,17.81,4.11,4.14,-0.52
-PIA,McLaren,19.55,3.98,3.99,-0.65
-NOR,McLaren,12.84,3.82,4.29,-0.81
-VER,Red Bull Racing,14.56,3.74,4.03,-0.89
+team,sector,driver_count,team_avg_best_sector_s,team_absolute_best_sector_s
+Haas F1 Team,1,2,17.802,17.738
+Mercedes,1,2,17.811,17.8
+RB,1,2,17.997,17.868
+Alpine,1,2,17.89,17.869
+Ferrari,1,2,17.984,17.879
+Aston Martin,1,2,18.022,17.998
+Kick Sauber,1,2,18.055,18.05
+Williams,1,2,18.119,18.075
+Red Bull Racing,1,1,18.084,18.084
+McLaren,1,2,18.333,18.207
+Ferrari,2,2,37.569,37.256
+Haas F1 Team,2,2,37.389,37.321
+Williams,2,2,37.84,37.56
+Kick Sauber,2,2,37.929,37.62
+Mercedes,2,2,37.692,37.623
+Aston Martin,2,2,37.878,37.757
+Red Bull Racing,2,1,37.8,37.8
+Alpine,2,2,37.932,37.904
+McLaren,2,2,38.003,37.96
+RB,2,2,38.208,38.116
+McLaren,3,2,32.71,32.366
+Williams,3,2,33.318,32.749
+Ferrari,3,2,32.854,32.792
+Red Bull Racing,3,1,32.875,32.875
+Alpine,3,2,33.48,33.07
+RB,3,2,33.256,33.104
+Aston Martin,3,2,33.248,33.212
+Mercedes,3,2,33.564,33.423
+Kick Sauber,3,2,33.655,33.461
+Haas F1 Team,3,2,33.621,33.583

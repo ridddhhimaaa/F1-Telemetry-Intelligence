@@ -1,0 +1,14 @@
+QUERY PLAN
+Sort  (cost=203.74..203.79 rows=20 width=32) (actual time=0.514..0.516 rows=38 loops=1)
+  Sort Key: speed_kmh
+  Sort Method: quicksort  Memory: 27kB
+  Buffers: shared hit=95 read=2
+  ->  Index Scan using idx_telemetry_corner_apex on telemetry_features  (cost=0.29..203.31 rows=20 width=32) (actual time=0.378..0.493 rows=38 loops=1)
+        Index Cond: ((corner_id = 5) AND (is_corner_apex = 1))
+        Filter: ((lap_classification)::text = 'COMPLETE_FLYING_LAP'::text)
+        Rows Removed by Filter: 58
+        Buffers: shared hit=95 read=2
+Planning:
+  Buffers: shared hit=16
+Planning Time: 0.229 ms
+Execution Time: 0.536 ms

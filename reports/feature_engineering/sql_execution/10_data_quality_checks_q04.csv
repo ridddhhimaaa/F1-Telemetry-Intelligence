@@ -1,5 +1,6 @@
 table_name,row_count,expected_count
-drivers,21,19
+races,1,1
+drivers,21,21
 laps,96,96
 sectors,288,288
 corners,1469,1469

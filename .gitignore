@@ -64,3 +64,12 @@ data/processed/*
 !data/metadata/**
 
 data/spark_output/
+data/streaming_checkpoints/
+data/canonical/*
+!data/canonical/.gitkeep
+tools/
+
+# Temporary and scratch files
+scratch/
+scratch_*
+

@@ -1,13 +1,19 @@
 -- ==============================================================================
--- F1 Telemetry Intelligence: Phase 6 Local SQL Analytics
--- File: sql/08_window_functions.sql
--- Description: Analytical window functions including ROW_NUMBER, RANK, DENSE_RANK,
---              LAG, LEAD, moving averages, and cumulative distributions.
+-- 08_window_functions.sql
+-- F1 Telemetry Intelligence - Category E: Analytical Window Functions
+-- ==============================================================================
+-- Demonstrates:
+--   - ROW_NUMBER, RANK, DENSE_RANK
+--   - LAG, LEAD (instantaneous deltas, look-ahead and look-behind)
+--   - NTILE (quartile and decile segmentation)
+--   - Running totals (progressive cumulative distance, energy, duration)
+--   - Moving averages (rolling centered smoothing window)
+--   - Partitioned rankings (by team, driver, and classification)
 -- ==============================================================================
 
 -- ------------------------------------------------------------------------------
--- 1. Lap Ranking: Rank all clean flying laps per driver and overall session rank
---    Uses ROW_NUMBER, RANK, and DENSE_RANK partitioned by classification
+-- Query 1: Lap Ranking: Partitioned Rankings with ROW_NUMBER, RANK, DENSE_RANK
+-- Demonstrates: RANK() overall session, DENSE_RANK() by team, ROW_NUMBER() per driver
 -- ------------------------------------------------------------------------------
 SELECT 
     l.driver_id,
@@ -24,7 +30,7 @@ SELECT
         PARTITION BY d.team 
         ORDER BY l.lap_time_s ASC
     ) AS team_lap_rank,
-    -- Row number within driver laps
+    -- Row number within driver laps (personal best ordering)
     ROW_NUMBER() OVER (
         PARTITION BY l.driver_id 
         ORDER BY l.lap_time_s ASC
@@ -35,8 +41,8 @@ WHERE l.lap_classification = 'COMPLETE_FLYING_LAP'
 ORDER BY session_lap_rank ASC;
 
 -- ------------------------------------------------------------------------------
--- 2. Telemetry Delta Tracking: Instantaneous speed deltas and acceleration using LAG / LEAD
---    Computes sample-to-sample speed delta and look-ahead acceleration
+-- Query 2: Telemetry Dynamics Tracking with LAG and LEAD
+-- Demonstrates: LAG (previous sample), LEAD (next sample), delta calculation
 -- ------------------------------------------------------------------------------
 SELECT 
     t.driver_id,
@@ -67,11 +73,11 @@ SELECT
 FROM telemetry_features t
 WHERE t.driver_id = 'VER' AND t.lap_number = 4
 ORDER BY t.telemetry_id
-LIMIT 50;
+LIMIT 30;
 
 -- ------------------------------------------------------------------------------
--- 3. Rolling Smoothed Speed & Acceleration: 5-sample centered moving average
---    Calculates rolling window statistics to compare smoothed vs raw telemetry
+-- Query 3: Rolling Smoothed Speed & Acceleration via Centered Moving Average
+-- Demonstrates: 5-sample centered moving average (ROWS BETWEEN 2 PRECEDING AND 2 FOLLOWING)
 -- ------------------------------------------------------------------------------
 SELECT 
     t.driver_id,
@@ -93,38 +99,44 @@ SELECT
 FROM telemetry_features t
 WHERE t.driver_id = 'VER' AND t.lap_number = 4
 ORDER BY t.telemetry_id
-LIMIT 50;
+LIMIT 30;
 
 -- ------------------------------------------------------------------------------
--- 4. Cumulative Work and Energy: Running maximum speed and cumulative throttle application
---    Uses unbounded preceding framing for progressive telemetry tracking
+-- Query 4: Progressive Cumulative Running Totals and Extremes
+-- Demonstrates: Running total and running max/min (ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
 -- ------------------------------------------------------------------------------
 SELECT 
     t.driver_id,
     t.lap_number,
     t.distance_m,
     t.speed_kmh,
-    -- Maximum speed attained so far on this lap
+    -- Running maximum speed attained so far on this lap
     MAX(t.speed_kmh) OVER (
         PARTITION BY t.driver_id, t.lap_number 
         ORDER BY t.distance_m 
         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     ) AS running_max_speed_kmh,
-    -- Minimum speed experienced so far on this lap
+    -- Running minimum speed experienced so far on this lap
     MIN(t.speed_kmh) OVER (
         PARTITION BY t.driver_id, t.lap_number 
         ORDER BY t.distance_m 
         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     ) AS running_min_speed_kmh,
+    -- Running cumulative full-throttle time
+    ROUND(SUM(CASE WHEN t.is_full_throttle = 1 THEN 0.05 ELSE 0.0 END) OVER (
+        PARTITION BY t.driver_id, t.lap_number 
+        ORDER BY t.distance_m 
+        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+    )::numeric, 2) AS running_wot_time_s,
     t.drs
 FROM telemetry_features t
 WHERE t.driver_id = 'HAM' AND t.lap_number = 4
 ORDER BY t.distance_m
-LIMIT 50;
+LIMIT 30;
 
 -- ------------------------------------------------------------------------------
--- 5. Percentile Distribution: NTILE and CUME_DIST of corner apex speeds
---    Divides driver apex performances into quartiles across all corners
+-- Query 5: Percentile Segmentation via NTILE and CUME_DIST
+-- Demonstrates: NTILE(4) quartile segmentation and CUME_DIST() cumulative probability
 -- ------------------------------------------------------------------------------
 SELECT 
     c.corner_id,
@@ -141,4 +153,31 @@ SELECT
 FROM corners c
 JOIN laps l ON c.driver_id = l.driver_id AND c.lap_number = l.lap_number
 WHERE l.lap_classification = 'COMPLETE_FLYING_LAP'
-ORDER BY c.corner_id, apex_speed_percentile DESC;
+ORDER BY c.corner_id ASC, apex_speed_percentile DESC
+LIMIT 35;
+
+-- ------------------------------------------------------------------------------
+-- Query 6: Sector-Level Performance Rankings within Driver and Session
+-- Demonstrates: DENSE_RANK() by sector and ROW_NUMBER() by driver-sector
+-- ------------------------------------------------------------------------------
+SELECT
+    s.sector,
+    s.driver_id,
+    s.lap_number,
+    s.sector_duration_s,
+    s.speed_mean_kmh,
+    -- Overall rank for this sector across all clean laps in session
+    RANK() OVER (
+        PARTITION BY s.sector 
+        ORDER BY s.sector_duration_s ASC
+    ) AS sector_session_rank,
+    -- Personal rank for this sector across driver's own laps
+    ROW_NUMBER() OVER (
+        PARTITION BY s.sector, s.driver_id 
+        ORDER BY s.sector_duration_s ASC
+    ) AS driver_sector_rank
+FROM sectors s
+JOIN laps l ON s.driver_id = l.driver_id AND s.lap_number = l.lap_number
+WHERE l.lap_classification = 'COMPLETE_FLYING_LAP'
+ORDER BY s.sector ASC, sector_session_rank ASC
+LIMIT 30;

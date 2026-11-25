@@ -1,0 +1,6 @@
+QUERY PLAN
+Index Scan using idx_telemetry_driver_lap_dist on telemetry_features  (cost=0.29..69.46 rows=35 width=40) (actual time=0.024..0.052 rows=39 loops=1)
+  Index Cond: (((driver_id)::text = 'VER'::text) AND (lap_number = 4) AND (distance_m >= '1800'::double precision) AND (distance_m <= '2200'::double precision))
+  Buffers: shared hit=6
+Planning Time: 0.157 ms
+Execution Time: 0.071 ms

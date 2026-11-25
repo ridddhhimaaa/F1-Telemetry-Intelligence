@@ -1,0 +1,27 @@
+QUERY PLAN
+WindowAgg  (cost=12.55..13.21 rows=38 width=41) (actual time=0.185..0.207 rows=38 loops=1)
+  Buffers: shared hit=8
+  ->  Sort  (cost=12.55..12.64 rows=38 width=33) (actual time=0.183..0.186 rows=38 loops=1)
+        Sort Key: l.lap_time_s
+        Sort Method: quicksort  Memory: 27kB
+        Buffers: shared hit=8
+        ->  WindowAgg  (cost=10.79..11.55 rows=38 width=33) (actual time=0.126..0.162 rows=38 loops=1)
+              Buffers: shared hit=8
+              ->  Sort  (cost=10.79..10.89 rows=38 width=25) (actual time=0.122..0.126 rows=38 loops=1)
+"                    Sort Key: d.team, l.lap_time_s"
+                    Sort Method: quicksort  Memory: 26kB
+                    Buffers: shared hit=8
+                    ->  Hash Join  (cost=1.47..9.79 rows=38 width=25) (actual time=0.051..0.097 rows=38 loops=1)
+                          Hash Cond: ((l.driver_id)::text = (d.driver_id)::text)
+                          Buffers: shared hit=8
+                          ->  Seq Scan on laps l  (cost=0.00..8.20 rows=38 width=16) (actual time=0.019..0.051 rows=38 loops=1)
+                                Filter: ((lap_classification)::text = 'COMPLETE_FLYING_LAP'::text)
+                                Rows Removed by Filter: 58
+                                Buffers: shared hit=7
+                          ->  Hash  (cost=1.21..1.21 rows=21 width=13) (actual time=0.020..0.021 rows=21 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                                Buffers: shared hit=1
+                                ->  Seq Scan on drivers d  (cost=0.00..1.21 rows=21 width=13) (actual time=0.007..0.011 rows=21 loops=1)
+                                      Buffers: shared hit=1
+Planning Time: 0.194 ms
+Execution Time: 0.270 ms

@@ -1,0 +1,7 @@
+driver_id,initial_braking_distance_m,entry_speed_kmh,apex_minimum_speed_kmh,speed_scrubbed_kmh,peak_deceleration_g,mean_combined_g
+LEC,1902.3,321.4,295.0,26.4,-0.09,0.31
+NOR,1906.4,301.2,286.0,15.2,0.0,0.16
+SAI,1901.0,303.0,286.0,17.0,0.01,0.18
+HAM,1902.2,319.0,293.0,26.0,0.01,0.27
+PIA,1904.9,310.0,280.0,30.0,0.02,0.21
+VER,1902.3,319.0,287.0,32.0,0.03,0.25

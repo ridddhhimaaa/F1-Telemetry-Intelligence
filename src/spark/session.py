@@ -15,6 +15,8 @@ from typing import Any, Dict, Optional
 
 logger = logging.getLogger(__name__)
 
+PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+
 # Verified Dedicated Spark Runtime Paths
 SPARK_PYTHON_EXE = Path(r"C:\Spark\spark-env\Scripts\python.exe")
 SPARK_INSTALL_DIR = Path(r"C:\Spark\spark-3.5.9-bin-hadoop3")
@@ -74,6 +76,15 @@ def validate_spark_environment() -> None:
     # 5. Enforce dedicated Python for both driver and workers prior to PySpark import
     os.environ["PYSPARK_PYTHON"] = str(SPARK_PYTHON_EXE)
     os.environ["PYSPARK_DRIVER_PYTHON"] = str(SPARK_PYTHON_EXE)
+
+    # 6. Configure Hadoop Home (winutils) for Windows local filesystem & checkpointing
+    project_root = Path(__file__).resolve().parent.parent.parent
+    local_hadoop = project_root / "tools" / "hadoop"
+    if (local_hadoop / "bin" / "winutils.exe").exists():
+        os.environ["HADOOP_HOME"] = str(local_hadoop.resolve())
+        bin_dir = str((local_hadoop / "bin").resolve())
+        if bin_dir not in os.environ.get("PATH", ""):
+            os.environ["PATH"] = bin_dir + os.pathsep + os.environ.get("PATH", "")
 
 
 def get_spark_session(
@@ -157,6 +168,14 @@ def get_spark_session(
         # Enable Arrow optimization for fast DataFrame serialization
         .config("spark.sql.execution.arrow.pyspark.enabled", "true")
     )
+
+    # Project-local PostgreSQL JDBC jar if present
+    postgres_jar = PROJECT_ROOT / "tools" / "lib" / "postgresql-42.7.3.jar"
+    if postgres_jar.exists():
+        jar_path = str(postgres_jar.resolve())
+        builder = builder.config("spark.jars", jar_path)
+        builder = builder.config("spark.driver.extraClassPath", jar_path)
+        builder = builder.config("spark.executor.extraClassPath", jar_path)
 
     if extra_configs:
         for k, v in extra_configs.items():

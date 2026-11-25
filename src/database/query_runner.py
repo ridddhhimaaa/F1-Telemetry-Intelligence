@@ -129,6 +129,7 @@ def run_all_analysis_scripts(engine=None) -> Dict[str, List[Tuple[str, pd.DataFr
         "08_window_functions.sql",
         "09_advanced_telemetry_analysis.sql",
         "10_data_quality_checks.sql",
+        "11_performance_optimization.sql",
     ]
     
     benchmark_report = {}

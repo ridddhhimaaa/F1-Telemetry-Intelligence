@@ -1,2 +1,2 @@
-orphan_telemetry_lap
-0
+race_id,event_name,circuit_name,year,round_number,circuit_length_m,status
+2024_abu_dhabi,Abu Dhabi Grand Prix,Yas Marina Circuit,2024,24,5281.0,CANONICAL_STANDARDIZED

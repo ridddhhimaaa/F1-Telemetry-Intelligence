@@ -1,0 +1,20 @@
+driver_id,team,avg_full_throttle_pct,avg_mean_throttle_pct,avg_throttle_transitions_per_lap,mean_peak_accel_g
+BOT,Kick Sauber,55.92,69.57,17.5,1.86
+ALO,Aston Martin,55.68,67.23,16.0,1.86
+DOO,Alpine,54.75,68.43,16.0,1.89
+TSU,RB,54.2,68.58,14.0,1.66
+LEC,Ferrari,53.77,66.97,17.5,1.95
+GAS,Alpine,53.74,69.54,15.5,1.63
+STR,Aston Martin,53.7,66.79,17.0,1.92
+MAG,Haas F1 Team,53.4,65.84,14.5,2.48
+RUS,Mercedes,53.12,66.52,16.0,3.11
+HUL,Haas F1 Team,52.37,66.25,18.5,2.3
+VER,Red Bull Racing,51.94,65.96,17.0,2.06
+LAW,RB,51.62,68.56,17.0,2.02
+HAM,Mercedes,51.36,67.67,15.5,1.62
+SAI,Ferrari,51.3,68.9,16.0,2.17
+ZHO,Kick Sauber,50.61,64.48,18.5,1.96
+NOR,McLaren,50.39,67.68,16.0,1.62
+ALB,Williams,45.96,63.36,16.5,1.55
+PIA,McLaren,42.53,60.78,18.0,1.76
+COL,Williams,39.39,57.49,16.5,1.99
