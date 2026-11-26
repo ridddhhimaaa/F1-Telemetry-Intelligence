@@ -43,11 +43,11 @@ class TestSparkIngestionNative(unittest.TestCase):
             stop_spark_session()
 
     def test_01_load_resampled_telemetry(self):
-        """Verify resampled_telemetry loads exactly 495,849 rows and 18 columns with 0 nulls."""
+        """Verify resampled_telemetry loads exactly canonical 490,624 rows and 18 columns with 0 nulls."""
         from src.spark.ingestion import load_resampled_telemetry
         df, report = load_resampled_telemetry(self.spark, validate=True)
         
-        self.assertEqual(df.count(), 495849)
+        self.assertEqual(df.count(), 490624)
         self.assertEqual(len(df.columns), 18)
         self.assertTrue(report["is_valid"])
         self.assertEqual(len(report["null_counts"]), 0)
@@ -64,12 +64,25 @@ class TestSparkIngestionNative(unittest.TestCase):
         self.assertEqual(len(report["null_counts"]), 0)
 
     def test_03_load_sector_features(self):
-        """Verify sector_features loads exactly 288 rows and 15 columns with 0 nulls."""
+        """Verify sector_features loads exactly 288 rows and canonical 16 columns with 0 nulls, checking names, order, and types."""
         from src.spark.ingestion import load_sector_features
+        from src.spark.schemas import SECTOR_FEATURES_SCHEMA
         df, report = load_sector_features(self.spark, validate=True)
         
         self.assertEqual(df.count(), 288)
-        self.assertEqual(len(df.columns), 15)
+        self.assertEqual(len(df.columns), 16)
+        self.assertIn("LapClassification", df.columns)
+
+        # Check exact field names and order
+        expected_cols = [f.name for f in SECTOR_FEATURES_SCHEMA.fields]
+        self.assertEqual(df.columns, expected_cols, "Sector features columns must match SECTOR_FEATURES_SCHEMA in exact order")
+
+        # Check exact data types for all 16 fields
+        for field in SECTOR_FEATURES_SCHEMA.fields:
+            act_type = df.schema[field.name].dataType.simpleString()
+            exp_type = field.dataType.simpleString()
+            self.assertEqual(act_type, exp_type, f"Data type mismatch for column '{field.name}': {act_type} vs {exp_type}")
+
         self.assertTrue(report["is_valid"])
         self.assertEqual(len(report["null_counts"]), 0)
 
@@ -220,6 +233,85 @@ class TestSparkIngestionNative(unittest.TestCase):
                 test_compat.unlink()
             if test_meta.exists():
                 test_meta.unlink()
+
+    def test_negative_stale_resampled_row_count_rejection(self):
+        """Verify that stale/historical row count (e.g. 495,849) strictly fails canonical 490,624 validation."""
+        from src.spark.schemas import validate_dataframe_schema, RESAMPLED_TELEMETRY_SCHEMA
+        from src.spark.ingestion import load_resampled_telemetry
+
+        df, _ = load_resampled_telemetry(self.spark, validate=False)
+        # Validate against obsolete historical count 495,849
+        stale_report = validate_dataframe_schema(
+            df=df,
+            expected_schema=RESAMPLED_TELEMETRY_SCHEMA,
+            dataset_name="resampled_telemetry",
+            expected_row_count=495849,
+            key_columns=["Driver", "LapNumber"],
+        )
+        self.assertFalse(stale_report["is_valid"], "Stale row count 495,849 must be rejected!")
+        self.assertTrue(any("Row count mismatch" in err for err in stale_report["errors"]))
+
+    def test_negative_outdated_sector_schema_rejection(self):
+        """Verify that an outdated 15-column sector schema missing LapClassification fails validation."""
+        from src.spark.schemas import validate_dataframe_schema, SECTOR_FEATURES_SCHEMA
+        from src.spark.ingestion import load_sector_features
+
+        df, _ = load_sector_features(self.spark, validate=False)
+        # Drop LapClassification to simulate historical 15-column schema
+        df_outdated = df.drop("LapClassification")
+        self.assertEqual(len(df_outdated.columns), 15)
+
+        report = validate_dataframe_schema(
+            df=df_outdated,
+            expected_schema=SECTOR_FEATURES_SCHEMA,
+            dataset_name="sector_features",
+            expected_row_count=288,
+            key_columns=["Driver", "LapNumber", "Sector"],
+        )
+        self.assertFalse(report["is_valid"], "Outdated 15-column schema missing LapClassification must fail validation!")
+        self.assertIn("LapClassification", report.get("missing_columns", []))
+
+    def test_negative_missing_required_column_rejection(self):
+        """Verify that dropping a primary key column (Driver) triggers validation failure."""
+        from src.spark.schemas import validate_dataframe_schema, SECTOR_FEATURES_SCHEMA
+        from src.spark.ingestion import load_sector_features
+
+        df, _ = load_sector_features(self.spark, validate=False)
+        df_missing_driver = df.drop("Driver")
+
+        report = validate_dataframe_schema(
+            df=df_missing_driver,
+            expected_schema=SECTOR_FEATURES_SCHEMA,
+            dataset_name="sector_features",
+            expected_row_count=288,
+            key_columns=["Driver", "LapNumber", "Sector"],
+        )
+        self.assertFalse(report["is_valid"])
+        self.assertIn("Driver", report.get("missing_columns", []))
+
+    def test_negative_unexpected_nulls_in_key_column_rejection(self):
+        """Verify that injecting a NULL into a key column triggers key_null_violations and is_valid=False."""
+        from pyspark.sql import functions as F
+        from src.spark.schemas import validate_dataframe_schema, SECTOR_FEATURES_SCHEMA
+        from src.spark.ingestion import load_sector_features
+
+        df, _ = load_sector_features(self.spark, validate=False)
+        # Null out Driver for a single row
+        df_with_null = df.withColumn(
+            "Driver",
+            F.when((F.col("Driver") == "VER") & (F.col("LapNumber") == 1) & (F.col("Sector") == 1), None).otherwise(F.col("Driver"))
+        )
+
+        report = validate_dataframe_schema(
+            df=df_with_null,
+            expected_schema=SECTOR_FEATURES_SCHEMA,
+            dataset_name="sector_features",
+            expected_row_count=288,
+            key_columns=["Driver", "LapNumber", "Sector"],
+        )
+        self.assertFalse(report["is_valid"])
+        self.assertIn("Driver", report.get("key_null_violations", {}))
+        self.assertGreater(report["key_null_violations"]["Driver"], 0)
 
 
 class TestSparkIngestionRunnerDelegation(unittest.TestCase):

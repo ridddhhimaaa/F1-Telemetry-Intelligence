@@ -1,0 +1,516 @@
+{
+  "version": "1.2.0-corrected",
+  "task": "lap_performance_prediction",
+  "training_dataset_identifier": "2024_abu_dhabi_clean_flying_laps_v2",
+  "eligible_lap_policy_version": "2.0-canonical",
+  "feature_schema": [
+    {
+      "name": "S1_Duration_s",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Duration_s"
+    },
+    {
+      "name": "S1_Speed_Mean_kmh",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Speed_Mean_kmh"
+    },
+    {
+      "name": "S1_Speed_Max_kmh",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Speed_Max_kmh"
+    },
+    {
+      "name": "S1_Speed_Min_kmh",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Speed_Min_kmh"
+    },
+    {
+      "name": "S1_FullThrottle_Pct",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_FullThrottle_Pct"
+    },
+    {
+      "name": "S1_Throttle_Mean_Pct",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Throttle_Mean_Pct"
+    },
+    {
+      "name": "S1_Braking_Duration_s",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Braking_Duration_s"
+    },
+    {
+      "name": "S1_Peak_Decel_G",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Peak_Decel_G"
+    },
+    {
+      "name": "S1_Gear_Shifts_Count",
+      "type": "float64",
+      "description": "Early Sector 1 dynamic predictor: S1_Gear_Shifts_Count"
+    }
+  ],
+  "preprocessing_configuration": {
+    "scaler": "StandardScaler (within fold pipeline)",
+    "with_mean": true,
+    "with_std": true
+  },
+  "hyperparameters": {
+    "ridge_alpha": 10.0,
+    "random_forest": {
+      "n_estimators": 50,
+      "max_depth": 3,
+      "min_samples_split": 4
+    },
+    "gradient_boosting": {
+      "n_estimators": 40,
+      "max_depth": 2,
+      "learning_rate": 0.05
+    }
+  },
+  "random_seed": 42,
+  "training_timestamp": "2026-11-26T10:59:50.071707+00:00",
+  "package_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "sample_size": 34,
+  "num_driver_groups": 18,
+  "validation_strategy": "GroupKFold (n_splits=4, grouped by Driver)",
+  "primary_selection_metric": "mae_s",
+  "baseline_model": "dummy_baseline",
+  "best_model": "ridge_regression",
+  "model_comparison": {
+    "dummy_baseline": {
+      "mae_s": 0.372,
+      "rmse_s": 0.439,
+      "r2": -0.454,
+      "fold_maes": [
+        0.423,
+        0.402,
+        0.245,
+        0.417
+      ],
+      "fold_rmses": [
+        0.507,
+        0.477,
+        0.295,
+        0.476
+      ],
+      "fold_r2s": [
+        -1.411,
+        -0.161,
+        -0.004,
+        -0.242
+      ]
+    },
+    "ridge_regression": {
+      "mae_s": 0.339,
+      "rmse_s": 0.42,
+      "r2": -0.349,
+      "fold_maes": [
+        0.363,
+        0.433,
+        0.262,
+        0.298
+      ],
+      "fold_rmses": [
+        0.433,
+        0.534,
+        0.362,
+        0.35
+      ],
+      "fold_r2s": [
+        -0.757,
+        -0.455,
+        -0.51,
+        0.327
+      ]
+    },
+    "random_forest": {
+      "mae_s": 0.371,
+      "rmse_s": 0.437,
+      "r2": -0.491,
+      "fold_maes": [
+        0.459,
+        0.402,
+        0.219,
+        0.405
+      ],
+      "fold_rmses": [
+        0.546,
+        0.477,
+        0.289,
+        0.437
+      ],
+      "fold_r2s": [
+        -1.795,
+        -0.164,
+        0.04,
+        -0.047
+      ]
+    },
+    "gradient_boosting": {
+      "mae_s": 0.364,
+      "rmse_s": 0.453,
+      "r2": -0.617,
+      "fold_maes": [
+        0.438,
+        0.379,
+        0.261,
+        0.378
+      ],
+      "fold_rmses": [
+        0.533,
+        0.453,
+        0.383,
+        0.441
+      ],
+      "fold_r2s": [
+        -1.669,
+        -0.05,
+        -0.684,
+        -0.066
+      ]
+    }
+  },
+  "residual_distribution": {
+    "mean_residual_s": -0.052,
+    "median_residual_s": -0.059,
+    "std_residual_s": 0.427,
+    "min_residual_s": -0.932,
+    "max_residual_s": 0.823,
+    "skewness": -0.002,
+    "kurtosis": -0.542,
+    "p25_residual_s": -0.314,
+    "p75_residual_s": 0.261
+  },
+  "feature_importance": [
+    {
+      "feature": "S1_Speed_Mean_kmh",
+      "importance": 0.261
+    },
+    {
+      "feature": "S1_Speed_Min_kmh",
+      "importance": 0.254
+    },
+    {
+      "feature": "S1_FullThrottle_Pct",
+      "importance": 0.145
+    },
+    {
+      "feature": "S1_Throttle_Mean_Pct",
+      "importance": 0.138
+    },
+    {
+      "feature": "S1_Gear_Shifts_Count",
+      "importance": 0.051
+    },
+    {
+      "feature": "S1_Duration_s",
+      "importance": 0.046
+    },
+    {
+      "feature": "S1_Braking_Duration_s",
+      "importance": 0.043
+    },
+    {
+      "feature": "S1_Speed_Max_kmh",
+      "importance": 0.035
+    },
+    {
+      "feature": "S1_Peak_Decel_G",
+      "importance": 0.026
+    }
+  ],
+  "sample_predictions": [
+    {
+      "index": 0,
+      "driver": "ALB",
+      "actual_lap_time_s": 90.06,
+      "predicted_lap_time_s": 89.816,
+      "residual_s": 0.244,
+      "abs_error_s": 0.244
+    },
+    {
+      "index": 1,
+      "driver": "ALB",
+      "actual_lap_time_s": 90.369,
+      "predicted_lap_time_s": 89.715,
+      "residual_s": 0.654,
+      "abs_error_s": 0.654
+    },
+    {
+      "index": 2,
+      "driver": "ALO",
+      "actual_lap_time_s": 89.434,
+      "predicted_lap_time_s": 90.137,
+      "residual_s": -0.703,
+      "abs_error_s": 0.703
+    },
+    {
+      "index": 3,
+      "driver": "ALO",
+      "actual_lap_time_s": 90.084,
+      "predicted_lap_time_s": 90.287,
+      "residual_s": -0.203,
+      "abs_error_s": 0.203
+    },
+    {
+      "index": 4,
+      "driver": "BOT",
+      "actual_lap_time_s": 89.944,
+      "predicted_lap_time_s": 90.007,
+      "residual_s": -0.063,
+      "abs_error_s": 0.063
+    },
+    {
+      "index": 5,
+      "driver": "BOT",
+      "actual_lap_time_s": 90.474,
+      "predicted_lap_time_s": 89.933,
+      "residual_s": 0.541,
+      "abs_error_s": 0.541
+    },
+    {
+      "index": 6,
+      "driver": "COL",
+      "actual_lap_time_s": 89.411,
+      "predicted_lap_time_s": 90.068,
+      "residual_s": -0.657,
+      "abs_error_s": 0.657
+    },
+    {
+      "index": 7,
+      "driver": "DOO",
+      "actual_lap_time_s": 90.198,
+      "predicted_lap_time_s": 89.857,
+      "residual_s": 0.341,
+      "abs_error_s": 0.341
+    },
+    {
+      "index": 8,
+      "driver": "DOO",
+      "actual_lap_time_s": 90.457,
+      "predicted_lap_time_s": 89.634,
+      "residual_s": 0.823,
+      "abs_error_s": 0.823
+    },
+    {
+      "index": 9,
+      "driver": "GAS",
+      "actual_lap_time_s": 89.406,
+      "predicted_lap_time_s": 89.435,
+      "residual_s": -0.029,
+      "abs_error_s": 0.029
+    },
+    {
+      "index": 10,
+      "driver": "GAS",
+      "actual_lap_time_s": 89.611,
+      "predicted_lap_time_s": 89.951,
+      "residual_s": -0.34,
+      "abs_error_s": 0.34
+    },
+    {
+      "index": 11,
+      "driver": "HAM",
+      "actual_lap_time_s": 89.666,
+      "predicted_lap_time_s": 89.668,
+      "residual_s": -0.002,
+      "abs_error_s": 0.002
+    },
+    {
+      "index": 12,
+      "driver": "HAM",
+      "actual_lap_time_s": 89.733,
+      "predicted_lap_time_s": 89.763,
+      "residual_s": -0.03,
+      "abs_error_s": 0.03
+    },
+    {
+      "index": 13,
+      "driver": "HUL",
+      "actual_lap_time_s": 89.348,
+      "predicted_lap_time_s": 89.708,
+      "residual_s": -0.36,
+      "abs_error_s": 0.36
+    },
+    {
+      "index": 14,
+      "driver": "HUL",
+      "actual_lap_time_s": 89.968,
+      "predicted_lap_time_s": 89.937,
+      "residual_s": 0.031,
+      "abs_error_s": 0.031
+    },
+    {
+      "index": 15,
+      "driver": "LAW",
+      "actual_lap_time_s": 89.738,
+      "predicted_lap_time_s": 89.955,
+      "residual_s": -0.217,
+      "abs_error_s": 0.217
+    },
+    {
+      "index": 16,
+      "driver": "LAW",
+      "actual_lap_time_s": 89.869,
+      "predicted_lap_time_s": 89.924,
+      "residual_s": -0.055,
+      "abs_error_s": 0.055
+    },
+    {
+      "index": 17,
+      "driver": "LEC",
+      "actual_lap_time_s": 89.273,
+      "predicted_lap_time_s": 89.478,
+      "residual_s": -0.205,
+      "abs_error_s": 0.205
+    },
+    {
+      "index": 18,
+      "driver": "LEC",
+      "actual_lap_time_s": 89.753,
+      "predicted_lap_time_s": 89.928,
+      "residual_s": -0.175,
+      "abs_error_s": 0.175
+    },
+    {
+      "index": 19,
+      "driver": "MAG",
+      "actual_lap_time_s": 89.202,
+      "predicted_lap_time_s": 89.799,
+      "residual_s": -0.597,
+      "abs_error_s": 0.597
+    },
+    {
+      "index": 20,
+      "driver": "MAG",
+      "actual_lap_time_s": 90.04,
+      "predicted_lap_time_s": 90.12,
+      "residual_s": -0.08,
+      "abs_error_s": 0.08
+    },
+    {
+      "index": 21,
+      "driver": "NOR",
+      "actual_lap_time_s": 89.01,
+      "predicted_lap_time_s": 89.82,
+      "residual_s": -0.81,
+      "abs_error_s": 0.81
+    },
+    {
+      "index": 22,
+      "driver": "NOR",
+      "actual_lap_time_s": 89.104,
+      "predicted_lap_time_s": 90.036,
+      "residual_s": -0.932,
+      "abs_error_s": 0.932
+    },
+    {
+      "index": 23,
+      "driver": "RUS",
+      "actual_lap_time_s": 89.488,
+      "predicted_lap_time_s": 89.408,
+      "residual_s": 0.08,
+      "abs_error_s": 0.08
+    },
+    {
+      "index": 24,
+      "driver": "RUS",
+      "actual_lap_time_s": 89.796,
+      "predicted_lap_time_s": 89.529,
+      "residual_s": 0.267,
+      "abs_error_s": 0.267
+    },
+    {
+      "index": 25,
+      "driver": "SAI",
+      "actual_lap_time_s": 88.995,
+      "predicted_lap_time_s": 89.494,
+      "residual_s": -0.499,
+      "abs_error_s": 0.499
+    },
+    {
+      "index": 26,
+      "driver": "SAI",
+      "actual_lap_time_s": 89.25,
+      "predicted_lap_time_s": 89.487,
+      "residual_s": -0.237,
+      "abs_error_s": 0.237
+    },
+    {
+      "index": 27,
+      "driver": "STR",
+      "actual_lap_time_s": 89.685,
+      "predicted_lap_time_s": 89.79,
+      "residual_s": -0.105,
+      "abs_error_s": 0.105
+    },
+    {
+      "index": 28,
+      "driver": "STR",
+      "actual_lap_time_s": 90.05,
+      "predicted_lap_time_s": 89.675,
+      "residual_s": 0.375,
+      "abs_error_s": 0.375
+    },
+    {
+      "index": 29,
+      "driver": "TSU",
+      "actual_lap_time_s": 90.343,
+      "predicted_lap_time_s": 89.916,
+      "residual_s": 0.427,
+      "abs_error_s": 0.427
+    },
+    {
+      "index": 30,
+      "driver": "VER",
+      "actual_lap_time_s": 89.504,
+      "predicted_lap_time_s": 89.919,
+      "residual_s": -0.415,
+      "abs_error_s": 0.415
+    },
+    {
+      "index": 31,
+      "driver": "VER",
+      "actual_lap_time_s": 89.813,
+      "predicted_lap_time_s": 89.721,
+      "residual_s": 0.092,
+      "abs_error_s": 0.092
+    },
+    {
+      "index": 32,
+      "driver": "ZHO",
+      "actual_lap_time_s": 89.966,
+      "predicted_lap_time_s": 89.545,
+      "residual_s": 0.421,
+      "abs_error_s": 0.421
+    },
+    {
+      "index": 33,
+      "driver": "ZHO",
+      "actual_lap_time_s": 90.462,
+      "predicted_lap_time_s": 89.827,
+      "residual_s": 0.635,
+      "abs_error_s": 0.635
+    }
+  ],
+  "evaluation_metrics": {
+    "best_model": "ridge_regression",
+    "best_mae_s": 0.339,
+    "best_rmse_s": 0.42,
+    "best_r2": -0.349,
+    "baseline_mae_s": 0.372,
+    "baseline_rmse_s": 0.439
+  },
+  "feasibility_assessment": {
+    "status": "FEASIBLE FOR EXPLORATORY BENCHMARKING",
+    "sample_size_caveat": "Trained on N=34 clean flying laps from 2024 Abu Dhabi GP (18 drivers).",
+    "generalization_limitation": "Predicts early Sector 1 delta pace; cross-circuit performance requires multi-race data."
+  }
+}

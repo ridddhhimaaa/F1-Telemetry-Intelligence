@@ -1,6 +1,6 @@
 {
     "pipeline_phase": "Phase 4 - Data Validation & Preprocessing",
-    "execution_timestamp": "2026-11-24 15:02:26 UTC",
+    "execution_timestamp": "2026-11-26 14:24:15 UTC",
     "raw_telemetry_file": "2024_abu_dhabi_race_telemetry.parquet",
     "raw_laps_file": "2024_abu_dhabi_race_laps.parquet",
     "raw_telemetry_rows": 72476,
@@ -11,12 +11,15 @@
     "raw_laps_rows": 1035,
     "processed_laps_rows": 1035,
     "processed_laps_columns": 48,
-    "resampled_slices_count": 495849,
+    "resampled_slices_count": 490624,
     "validation_rules_count": 14,
     "distance_anomalies_flagged": 188,
     "lap_classification_categories": [
         "COMPLETE_FLYING_LAP",
         "DNF_OR_RETIRED",
+        "INVALID_OR_INCOMPLETE_LAP",
+        "PIT_IN_LAP",
+        "PIT_OUT_LAP",
         "START_LAP",
         "VSC_AFFECTED_LAP"
     ],

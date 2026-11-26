@@ -1,0 +1,671 @@
+{
+  "version": "1.2.0-corrected",
+  "task": "driver_behaviour_clustering",
+  "training_dataset_identifier": "2024_abu_dhabi_clean_flying_laps_v2",
+  "eligible_lap_policy_version": "2.0-canonical",
+  "feature_schema": [
+    {
+      "name": "Speed_Mean_kmh",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Speed_Mean_kmh"
+    },
+    {
+      "name": "Speed_Max_kmh",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Speed_Max_kmh"
+    },
+    {
+      "name": "Speed_Std_kmh",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Speed_Std_kmh"
+    },
+    {
+      "name": "FullThrottle_Pct",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: FullThrottle_Pct"
+    },
+    {
+      "name": "Throttle_Mean_Pct",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Throttle_Mean_Pct"
+    },
+    {
+      "name": "Braking_Pct",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Braking_Pct"
+    },
+    {
+      "name": "Peak_Decel_G",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Peak_Decel_G"
+    },
+    {
+      "name": "Mean_Apex_Speed_kmh",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Mean_Apex_Speed_kmh"
+    },
+    {
+      "name": "Min_Apex_Speed_kmh",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Min_Apex_Speed_kmh"
+    },
+    {
+      "name": "Gear_Changes_Count",
+      "type": "float64",
+      "description": "Driver lap aggregate metric: Gear_Changes_Count"
+    }
+  ],
+  "preprocessing_configuration": {
+    "scaler": "StandardScaler",
+    "with_mean": true,
+    "with_std": true,
+    "pca_components": 2
+  },
+  "hyperparameters": {
+    "algorithm": "kmeans",
+    "n_clusters": 2,
+    "random_state": 42,
+    "n_init": 10
+  },
+  "random_seed": 42,
+  "training_timestamp": "2026-11-26T10:59:47.060283+00:00",
+  "package_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "n_clusters": 2,
+  "sample_size": 18,
+  "silhouette_score": 0.205,
+  "davies_bouldin_index": 1.589,
+  "calinski_harabasz_index": 5.7,
+  "pca_explained_variance_ratio": [
+    0.305,
+    0.241
+  ],
+  "cluster_profiles": [
+    {
+      "cluster_id": 0,
+      "archetype_label": "High Corner Apex Speed & Traction Focus",
+      "member_count": 10,
+      "drivers": [
+        "BOT",
+        "COL",
+        "DOO",
+        "GAS",
+        "LAW",
+        "NOR",
+        "SAI",
+        "STR",
+        "TSU",
+        "VER"
+      ],
+      "feature_means": {
+        "Speed_Mean_kmh": 209.51,
+        "Speed_Max_kmh": 316.55,
+        "Speed_Std_kmh": 68.22,
+        "FullThrottle_Pct": 52.65,
+        "Throttle_Mean_Pct": 68.07,
+        "Braking_Pct": 16.47,
+        "Peak_Decel_G": 4.56,
+        "Mean_Apex_Speed_kmh": 168.33,
+        "Min_Apex_Speed_kmh": 64.96,
+        "Gear_Changes_Count": 39.7
+      }
+    },
+    {
+      "cluster_id": 1,
+      "archetype_label": "High Straightline Velocity & Late Braking Bias",
+      "member_count": 8,
+      "drivers": [
+        "ALB",
+        "ALO",
+        "HAM",
+        "HUL",
+        "LEC",
+        "MAG",
+        "RUS",
+        "ZHO"
+      ],
+      "feature_means": {
+        "Speed_Mean_kmh": 209.78,
+        "Speed_Max_kmh": 331.5,
+        "Speed_Std_kmh": 71.41,
+        "FullThrottle_Pct": 52.03,
+        "Throttle_Mean_Pct": 66.04,
+        "Braking_Pct": 19.07,
+        "Peak_Decel_G": 4.75,
+        "Mean_Apex_Speed_kmh": 170.63,
+        "Min_Apex_Speed_kmh": 66.35,
+        "Gear_Changes_Count": 42.06
+      }
+    }
+  ],
+  "driver_points": [
+    {
+      "driver": "ALB",
+      "pca_x": 2.9701384782099627,
+      "pca_y": -0.6243698236818708,
+      "cluster_id": 1,
+      "speed_mean_kmh": 206.82999999999998,
+      "apex_speed_mean_kmh": 167.225,
+      "full_throttle_pct": 45.955,
+      "braking_pct": 19.1
+    },
+    {
+      "driver": "ALO",
+      "pca_x": 1.5782983080035273,
+      "pca_y": 1.0560378612258978,
+      "cluster_id": 1,
+      "speed_mean_kmh": 210.35500000000002,
+      "apex_speed_mean_kmh": 174.425,
+      "full_throttle_pct": 55.68,
+      "braking_pct": 19.490000000000002
+    },
+    {
+      "driver": "BOT",
+      "pca_x": -0.963559956550343,
+      "pca_y": -2.6893827313992515,
+      "cluster_id": 0,
+      "speed_mean_kmh": 207.715,
+      "apex_speed_mean_kmh": 160.64499999999998,
+      "full_throttle_pct": 55.92,
+      "braking_pct": 18.475
+    },
+    {
+      "driver": "COL",
+      "pca_x": -1.4068610707385585,
+      "pca_y": 0.6521514402893273,
+      "cluster_id": 0,
+      "speed_mean_kmh": 212.08,
+      "apex_speed_mean_kmh": 167.15,
+      "full_throttle_pct": 49.49,
+      "braking_pct": 16.4
+    },
+    {
+      "driver": "DOO",
+      "pca_x": 0.2160619295804389,
+      "pca_y": -3.4207356825486266,
+      "cluster_id": 0,
+      "speed_mean_kmh": 207.16,
+      "apex_speed_mean_kmh": 161.54500000000002,
+      "full_throttle_pct": 54.745000000000005,
+      "braking_pct": 18.395
+    },
+    {
+      "driver": "GAS",
+      "pca_x": -1.9013769026035225,
+      "pca_y": 1.4686494077042382,
+      "cluster_id": 0,
+      "speed_mean_kmh": 210.315,
+      "apex_speed_mean_kmh": 174.04500000000002,
+      "full_throttle_pct": 53.735,
+      "braking_pct": 14.845
+    },
+    {
+      "driver": "HAM",
+      "pca_x": 1.2257872622702886,
+      "pca_y": -0.8568943796250169,
+      "cluster_id": 1,
+      "speed_mean_kmh": 210.055,
+      "apex_speed_mean_kmh": 166.87,
+      "full_throttle_pct": 51.36,
+      "braking_pct": 20.335
+    },
+    {
+      "driver": "HUL",
+      "pca_x": 1.577282499068878,
+      "pca_y": 1.3857860021110477,
+      "cluster_id": 1,
+      "speed_mean_kmh": 211.325,
+      "apex_speed_mean_kmh": 178.45999999999998,
+      "full_throttle_pct": 52.370000000000005,
+      "braking_pct": 18.060000000000002
+    },
+    {
+      "driver": "LAW",
+      "pca_x": -1.7494219765437198,
+      "pca_y": -0.4043728727811401,
+      "cluster_id": 0,
+      "speed_mean_kmh": 209.675,
+      "apex_speed_mean_kmh": 167.91,
+      "full_throttle_pct": 51.620000000000005,
+      "braking_pct": 15.785
+    },
+    {
+      "driver": "LEC",
+      "pca_x": 2.2702619613069266,
+      "pca_y": 1.8848148416161137,
+      "cluster_id": 1,
+      "speed_mean_kmh": 210.82999999999998,
+      "apex_speed_mean_kmh": 173.73000000000002,
+      "full_throttle_pct": 53.769999999999996,
+      "braking_pct": 20.73
+    },
+    {
+      "driver": "MAG",
+      "pca_x": 1.12097375704913,
+      "pca_y": 0.027649534492095996,
+      "cluster_id": 1,
+      "speed_mean_kmh": 210.70499999999998,
+      "apex_speed_mean_kmh": 169.655,
+      "full_throttle_pct": 53.394999999999996,
+      "braking_pct": 17.425
+    },
+    {
+      "driver": "NOR",
+      "pca_x": -2.67878387711209,
+      "pca_y": 1.9924898706203795,
+      "cluster_id": 0,
+      "speed_mean_kmh": 209.825,
+      "apex_speed_mean_kmh": 171.615,
+      "full_throttle_pct": 50.39,
+      "braking_pct": 14.42
+    },
+    {
+      "driver": "RUS",
+      "pca_x": 1.3140457077602674,
+      "pca_y": 0.3046515483297223,
+      "cluster_id": 1,
+      "speed_mean_kmh": 210.36,
+      "apex_speed_mean_kmh": 168.4,
+      "full_throttle_pct": 53.12,
+      "braking_pct": 17.68
+    },
+    {
+      "driver": "SAI",
+      "pca_x": -2.181731995938646,
+      "pca_y": 0.360435864205519,
+      "cluster_id": 0,
+      "speed_mean_kmh": 210.85000000000002,
+      "apex_speed_mean_kmh": 171.495,
+      "full_throttle_pct": 51.295,
+      "braking_pct": 17.645000000000003
+    },
+    {
+      "driver": "STR",
+      "pca_x": -1.3644828913839753,
+      "pca_y": 1.1411139366290064,
+      "cluster_id": 0,
+      "speed_mean_kmh": 210.58499999999998,
+      "apex_speed_mean_kmh": 174.425,
+      "full_throttle_pct": 53.695,
+      "braking_pct": 15.87
+    },
+    {
+      "driver": "TSU",
+      "pca_x": -1.7580791915019984,
+      "pca_y": -2.700897114447679,
+      "cluster_id": 0,
+      "speed_mean_kmh": 206.21,
+      "apex_speed_mean_kmh": 163.92,
+      "full_throttle_pct": 53.72,
+      "braking_pct": 16.64
+    },
+    {
+      "driver": "VER",
+      "pca_x": -0.44527047771417777,
+      "pca_y": 0.9518747092004494,
+      "cluster_id": 0,
+      "speed_mean_kmh": 210.645,
+      "apex_speed_mean_kmh": 170.575,
+      "full_throttle_pct": 51.935,
+      "braking_pct": 16.240000000000002
+    },
+    {
+      "driver": "ZHO",
+      "pca_x": 2.176718436837611,
+      "pca_y": -0.529002411940211,
+      "cluster_id": 1,
+      "speed_mean_kmh": 207.745,
+      "apex_speed_mean_kmh": 166.3,
+      "full_throttle_pct": 50.61,
+      "braking_pct": 19.740000000000002
+    }
+  ],
+  "algorithm_comparison": {
+    "KMeans_k2": {
+      "algorithm": "KMeans",
+      "k": 2,
+      "silhouette_score": 0.205,
+      "davies_bouldin_index": 1.589,
+      "cluster_sizes": [
+        10,
+        8
+      ],
+      "balanced": true
+    },
+    "KMeans_k3": {
+      "algorithm": "KMeans",
+      "k": 3,
+      "silhouette_score": 0.265,
+      "davies_bouldin_index": 1.202,
+      "cluster_sizes": [
+        3,
+        8,
+        7
+      ],
+      "balanced": true
+    },
+    "KMeans_k4": {
+      "algorithm": "KMeans",
+      "k": 4,
+      "silhouette_score": 0.292,
+      "davies_bouldin_index": 1.055,
+      "cluster_sizes": [
+        2,
+        7,
+        3,
+        6
+      ],
+      "balanced": true
+    },
+    "KMeans_k5": {
+      "algorithm": "KMeans",
+      "k": 5,
+      "silhouette_score": 0.254,
+      "davies_bouldin_index": 1.034,
+      "cluster_sizes": [
+        7,
+        3,
+        4,
+        2,
+        2
+      ],
+      "balanced": true
+    },
+    "Hierarchical_ward_k2": {
+      "algorithm": "Hierarchical (ward)",
+      "k": 2,
+      "silhouette_score": 0.205,
+      "davies_bouldin_index": 1.589,
+      "cluster_sizes": [
+        10,
+        8
+      ],
+      "balanced": true
+    },
+    "Hierarchical_ward_k3": {
+      "algorithm": "Hierarchical (ward)",
+      "k": 3,
+      "silhouette_score": 0.265,
+      "davies_bouldin_index": 1.202,
+      "cluster_sizes": [
+        8,
+        7,
+        3
+      ],
+      "balanced": true
+    },
+    "Hierarchical_complete_k2": {
+      "algorithm": "Hierarchical (complete)",
+      "k": 2,
+      "silhouette_score": 0.181,
+      "davies_bouldin_index": 1.62,
+      "cluster_sizes": [
+        11,
+        7
+      ],
+      "balanced": true
+    },
+    "Hierarchical_complete_k3": {
+      "algorithm": "Hierarchical (complete)",
+      "k": 3,
+      "silhouette_score": 0.265,
+      "davies_bouldin_index": 1.202,
+      "cluster_sizes": [
+        8,
+        7,
+        3
+      ],
+      "balanced": true
+    },
+    "Hierarchical_average_k2": {
+      "algorithm": "Hierarchical (average)",
+      "k": 2,
+      "silhouette_score": 0.22,
+      "davies_bouldin_index": 1.028,
+      "cluster_sizes": [
+        16,
+        2
+      ],
+      "balanced": true
+    },
+    "Hierarchical_average_k3": {
+      "algorithm": "Hierarchical (average)",
+      "k": 3,
+      "silhouette_score": 0.231,
+      "davies_bouldin_index": 1.058,
+      "cluster_sizes": [
+        13,
+        2,
+        3
+      ],
+      "balanced": true
+    },
+    "DBSCAN_eps1.5_min2": {
+      "algorithm": "DBSCAN",
+      "eps": 1.5,
+      "min_samples": 2,
+      "n_clusters": 0,
+      "noise_points": 18,
+      "silhouette_score": 0.0,
+      "davies_bouldin_index": 0.0
+    },
+    "DBSCAN_eps1.5_min3": {
+      "algorithm": "DBSCAN",
+      "eps": 1.5,
+      "min_samples": 3,
+      "n_clusters": 0,
+      "noise_points": 18,
+      "silhouette_score": 0.0,
+      "davies_bouldin_index": 0.0
+    },
+    "DBSCAN_eps2.0_min2": {
+      "algorithm": "DBSCAN",
+      "eps": 2.0,
+      "min_samples": 2,
+      "n_clusters": 1,
+      "noise_points": 16,
+      "silhouette_score": 0.0,
+      "davies_bouldin_index": 0.0
+    },
+    "DBSCAN_eps2.0_min3": {
+      "algorithm": "DBSCAN",
+      "eps": 2.0,
+      "min_samples": 3,
+      "n_clusters": 0,
+      "noise_points": 18,
+      "silhouette_score": 0.0,
+      "davies_bouldin_index": 0.0
+    },
+    "DBSCAN_eps2.5_min2": {
+      "algorithm": "DBSCAN",
+      "eps": 2.5,
+      "min_samples": 2,
+      "n_clusters": 3,
+      "noise_points": 7,
+      "silhouette_score": 0.109,
+      "davies_bouldin_index": 1.838
+    },
+    "DBSCAN_eps2.5_min3": {
+      "algorithm": "DBSCAN",
+      "eps": 2.5,
+      "min_samples": 3,
+      "n_clusters": 3,
+      "noise_points": 7,
+      "silhouette_score": 0.109,
+      "davies_bouldin_index": 1.838
+    }
+  },
+  "seed_sensitivity": {
+    "seeds_tested": [
+      0,
+      7,
+      21,
+      42,
+      77,
+      99,
+      123,
+      256,
+      512,
+      999
+    ],
+    "mean_pairwise_ari": 0.9554,
+    "min_pairwise_ari": 0.7772,
+    "max_pairwise_ari": 1.0,
+    "is_stable": true,
+    "pairwise_ari_sample": {
+      "0_vs_7": 1.0,
+      "0_vs_21": 0.7772,
+      "0_vs_42": 1.0,
+      "0_vs_77": 1.0,
+      "0_vs_99": 1.0,
+      "0_vs_123": 1.0
+    }
+  },
+  "feature_sensitivity": {
+    "baseline_silhouette": 0.205,
+    "feature_sensitivity": {
+      "Speed_Mean_kmh": {
+        "omitted_feature": "Speed_Mean_kmh",
+        "ari_with_baseline": 1.0,
+        "silhouette_score": 0.227,
+        "silhouette_delta": 0.022
+      },
+      "Speed_Max_kmh": {
+        "omitted_feature": "Speed_Max_kmh",
+        "ari_with_baseline": 0.0121,
+        "silhouette_score": 0.223,
+        "silhouette_delta": 0.018
+      },
+      "Speed_Std_kmh": {
+        "omitted_feature": "Speed_Std_kmh",
+        "ari_with_baseline": 0.0121,
+        "silhouette_score": 0.226,
+        "silhouette_delta": 0.021
+      },
+      "FullThrottle_Pct": {
+        "omitted_feature": "FullThrottle_Pct",
+        "ari_with_baseline": 0.7772,
+        "silhouette_score": 0.223,
+        "silhouette_delta": 0.018
+      },
+      "Throttle_Mean_Pct": {
+        "omitted_feature": "Throttle_Mean_Pct",
+        "ari_with_baseline": 0.5808,
+        "silhouette_score": 0.202,
+        "silhouette_delta": -0.003
+      },
+      "Braking_Pct": {
+        "omitted_feature": "Braking_Pct",
+        "ari_with_baseline": 0.7772,
+        "silhouette_score": 0.186,
+        "silhouette_delta": -0.019
+      },
+      "Peak_Decel_G": {
+        "omitted_feature": "Peak_Decel_G",
+        "ari_with_baseline": 1.0,
+        "silhouette_score": 0.228,
+        "silhouette_delta": 0.022
+      },
+      "Mean_Apex_Speed_kmh": {
+        "omitted_feature": "Mean_Apex_Speed_kmh",
+        "ari_with_baseline": 0.7772,
+        "silhouette_score": 0.224,
+        "silhouette_delta": 0.019
+      },
+      "Min_Apex_Speed_kmh": {
+        "omitted_feature": "Min_Apex_Speed_kmh",
+        "ari_with_baseline": 1.0,
+        "silhouette_score": 0.227,
+        "silhouette_delta": 0.022
+      },
+      "Gear_Changes_Count": {
+        "omitted_feature": "Gear_Changes_Count",
+        "ari_with_baseline": 0.5808,
+        "silhouette_score": 0.214,
+        "silhouette_delta": 0.009
+      }
+    }
+  },
+  "team_confounding": {
+    "total_teams_analyzed": 10,
+    "multi_driver_teams": 8,
+    "concordant_teams": 4,
+    "teammate_concordance_rate": 0.5,
+    "team_details": {
+      "Williams": {
+        "clusters": [
+          1,
+          0
+        ],
+        "in_same_cluster": false
+      },
+      "Aston Martin": {
+        "clusters": [
+          1,
+          0
+        ],
+        "in_same_cluster": false
+      },
+      "Kick Sauber": {
+        "clusters": [
+          0,
+          1
+        ],
+        "in_same_cluster": false
+      },
+      "Alpine": {
+        "clusters": [
+          0,
+          0
+        ],
+        "in_same_cluster": true
+      },
+      "Mercedes": {
+        "clusters": [
+          1,
+          1
+        ],
+        "in_same_cluster": true
+      },
+      "Haas": {
+        "clusters": [
+          1,
+          1
+        ],
+        "in_same_cluster": true
+      },
+      "RB": {
+        "clusters": [
+          0,
+          0
+        ],
+        "in_same_cluster": true
+      },
+      "Ferrari": {
+        "clusters": [
+          1,
+          0
+        ],
+        "in_same_cluster": false
+      }
+    },
+    "finding": "Car performance significantly confounds driver clustering; 4 of 8 teams have all drivers in the same cluster."
+  },
+  "evaluation_metrics": {
+    "silhouette_score": 0.205,
+    "davies_bouldin_index": 1.589,
+    "calinski_harabasz_index": 5.7,
+    "seed_stability_mean_ari": 0.9554,
+    "teammate_concordance_rate": 0.5
+  },
+  "exploratory_caveats": [
+    "Evaluated on N=18 eligible drivers across 2024 Abu Dhabi GP.",
+    "Colapinto Lap 4 and Piastri Laps 4-5 correctly identified as pit in/out laps and excluded.",
+    "Clusters reflect balanced grid groups rather than extreme pace anomalies."
+  ]
+}

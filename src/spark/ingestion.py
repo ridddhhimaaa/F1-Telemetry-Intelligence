@@ -241,7 +241,7 @@ print('COMPAT_SUCCESS')
 
 def load_resampled_telemetry(spark: Optional[Any] = None, validate: bool = True) -> Tuple[Any, Dict[str, Any]]:
     """
-    Ingest data/processed/abu_dhabi_2024/resampled_telemetry.parquet (495,849 rows x 18 cols).
+    Ingest data/processed/abu_dhabi_2024/resampled_telemetry.parquet (canonical 490,624 rows x 18 cols).
     Returns (DataFrame, validation_report).
     """
     spark = spark or get_spark_session()
@@ -254,7 +254,7 @@ def load_resampled_telemetry(spark: Optional[Any] = None, validate: bool = True)
             df=df,
             expected_schema=RESAMPLED_TELEMETRY_SCHEMA,
             dataset_name="resampled_telemetry",
-            expected_row_count=495849,
+            expected_row_count=490624,
             key_columns=["Driver", "LapNumber"],
         )
         if not report["is_valid"]:
@@ -289,7 +289,7 @@ def load_lap_features(spark: Optional[Any] = None, validate: bool = True) -> Tup
 
 def load_sector_features(spark: Optional[Any] = None, validate: bool = True) -> Tuple[Any, Dict[str, Any]]:
     """
-    Ingest data/processed/features/sector_features.parquet (288 rows x 15 cols).
+    Ingest data/processed/features/sector_features.parquet (288 rows x 16 cols).
     Returns (DataFrame, validation_report).
     """
     spark = spark or get_spark_session()

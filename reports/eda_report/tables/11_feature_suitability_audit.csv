@@ -33,6 +33,6 @@ Throttle_Clipped,float64,Numeric Continuous,0,0.0,12740,True,High-quality core k
 Throttle_Overtravel_Flag,bool,Boolean,0,0.0,2,True,Binary indicator / flag (ideal categorical feature)
 IsBraking,bool,Boolean,0,0.0,2,True,Binary indicator / flag (ideal categorical feature)
 Brake_Int,int64,Numeric Discrete,0,0.0,2,True,Context metadata (use for stratification / grouping)
-LapClassification,object,Categorical / Temporal,0,0.0,4,True,Context metadata (use for stratification / grouping)
+LapClassification,object,Categorical / Temporal,0,0.0,7,True,Context metadata (use for stratification / grouping)
 IsCompleteLap,bool,Boolean,0,0.0,2,True,Binary indicator / flag (ideal categorical feature)
 IsOutlierFlag,bool,Boolean,0,0.0,2,True,Binary indicator / flag (ideal categorical feature)

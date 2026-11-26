@@ -92,7 +92,7 @@ LAP_FEATURES_SCHEMA = StructType([
     StructField("Sampling_Frequency_Hz", DoubleType(), True),
 ])
 
-# 3. Secondary Dataset: sector_features.parquet (288 rows x 15 cols)
+# 3. Secondary Dataset: sector_features.parquet (288 rows x 16 cols)
 SECTOR_FEATURES_SCHEMA = StructType([
     StructField("Driver", StringType(), True),
     StructField("LapNumber", LongType(), True),
@@ -109,6 +109,7 @@ SECTOR_FEATURES_SCHEMA = StructType([
     StructField("Gear_Shifts_Count", LongType(), True),
     StructField("Corners_Count", LongType(), True),
     StructField("Samples_Count", LongType(), True),
+    StructField("LapClassification", StringType(), True),
 ])
 
 # 4. Secondary Dataset: corner_features.parquet (1,469 rows x 15 cols)

@@ -1,0 +1,199 @@
+{
+  "report_metadata": {
+    "report_title": "Phase 11.6 Final Evidence Reconciliation and Governance Summary",
+    "report_id": "PHASE-11-6-EVIDENCE-SUMMARY",
+    "timestamp_utc": "2026-11-26T14:45:00Z",
+    "status": "COMPLETED",
+    "verdict": "APPROVED_WITH_LIMITATIONS",
+    "declaration": "PHASE 11: MACHINE LEARNING ENGINEERING AND INTEGRATION — CLOSED",
+    "workspace": "C:\\Users\\Riddhima\\OneDrive\\Desktop\\F1-Telemetry-Intelligence",
+    "repository": "https://github.com/ridddhhimaaa/F1-Telemetry-Intelligence",
+    "branch": "main",
+    "latest_commit": "d935302"
+  },
+  "test_evidence_reconciliation": {
+    "total_collected_across_repo": 279,
+    "distinct_core_passing_tests": 170,
+    "core_pass_rate_pct": 100.0,
+    "categories": {
+      "core_non_spark_suite": {
+        "collected": 114,
+        "passed": 114,
+        "failed": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "runtime": ".venv (Python 3.14.3)",
+        "command": ".\\.venv\\Scripts\\python -m pytest tests/test_ml.py tests/test_ml_phase_11_1.py tests/test_lap_classification.py tests/test_features_*.py tests/test_clean_telemetry.py tests/test_detect_outliers.py tests/test_missing_values.py tests/test_validate_data.py tests/test_preprocessing_pipeline.py tests/test_streaming_config.py tests/test_streaming_schemas.py tests/test_analysis.py tests/test_eda_validation.py -q"
+      },
+      "native_spark_suite": {
+        "collected": 56,
+        "passed": 56,
+        "failed": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "runtime": "spark-env (Python 3.13.5, PySpark 3.5.9)",
+        "command": "C:\\Spark\\spark-env\\Scripts\\python.exe -m unittest tests.test_spark_ingestion.TestSparkIngestionNative tests.test_spark_transformations.TestSparkTransformationsNative tests.test_spark_aggregations.TestSparkAggregationsNative tests.test_spark_analytics.TestSparkAnalyticsNative tests.test_spark_session.TestSparkSessionNative -v"
+      },
+      "spark_delegation_wrappers": {
+        "collected": 5,
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "exit_code": 0,
+        "note": "Subprocess delegation wrappers executed under Python 3.14.3; not double-counted in core passing total"
+      },
+      "postgresql_integration_suite": {
+        "collected": 27,
+        "passed": 0,
+        "failed": 27,
+        "skipped": 0,
+        "exit_code": 1,
+        "failure_reason": "PostgreSQL service offline in local environment (Connection refused at localhost:5432; AssertionError against sqlite dialect)"
+      },
+      "fastapi_endpoints_suite": {
+        "collected": 19,
+        "passed": 0,
+        "failed": 19,
+        "skipped": 0,
+        "exit_code": 1,
+        "failure_reason": "PostgreSQL service offline in local environment (is_postgres_available fixture assertion)"
+      },
+      "streaming_and_kafka_suite": {
+        "collected": 41,
+        "passed": 20,
+        "failed": 1,
+        "skipped": 20,
+        "exit_code": 1,
+        "breakdown": {
+          "mocked_connection_producer_replay": {
+            "passed": 20
+          },
+          "live_kafka_connectivity_microbatch": {
+            "skipped": 20,
+            "reason": "Apache Kafka broker offline on localhost:9092"
+          },
+          "reliability_spark_delegation": {
+            "failed": 1,
+            "reason": "PostgreSQL database offline on localhost:5432 during micro-batch persistence test"
+          }
+        }
+      }
+    }
+  },
+  "dataset_canonical_contract": {
+    "race_id": "2024_abu_dhabi_gp",
+    "dataset_version": "2.0-canonical",
+    "classification_policy_version": "2.0-canonical-hierarchical",
+    "total_race_laps_evaluated": 96,
+    "clean_flying_laps": 34,
+    "vsc_affected_laps": 38,
+    "start_laps": 19,
+    "pit_out_laps": 2,
+    "pit_in_laps": 1,
+    "dnf_retired_laps": 1,
+    "invalid_deleted_laps": 1,
+    "eligible_clean_drivers_count": 18,
+    "eligible_driver_ids": [
+      "ALB", "ALO", "BOT", "COL", "DOO", "GAS", "HAM", "HUL", "LAW", "LEC",
+      "MAG", "NOR", "RUS", "SAI", "STR", "TSU", "VER", "ZHO"
+    ],
+    "clean_sectors_count": 102,
+    "driver_sector_benchmark_rows": 54,
+    "clean_telemetry_features_count": 23254,
+    "full_session_telemetry_features_count": 72476,
+    "resampled_telemetry_rows_count": 490624,
+    "sector_features_schema_column_count": 16,
+    "sector_features_schema_fields": [
+      "Driver", "LapNumber", "Sector", "SectorDuration_s", "Speed_Mean_kmh",
+      "Speed_Max_kmh", "Speed_Min_kmh", "FullThrottle_Pct", "Throttle_Mean_Pct",
+      "Braking_Duration_s", "Peak_Decel_G", "Most_Used_Gear", "Gear_Shifts_Count",
+      "Corners_Count", "Samples_Count", "LapClassification"
+    ]
+  },
+  "ml_governance_audit": {
+    "model_schema_version": "1.2.0-corrected",
+    "models": {
+      "lap_prediction": {
+        "task": "early_lap_performance_prediction",
+        "target": "LapTime_s",
+        "feature_set": [
+          "S1_Duration_s", "S1_Speed_Mean_kmh", "S1_Speed_Max_kmh",
+          "S1_Speed_Min_kmh", "S1_FullThrottle_Pct", "S1_Throttle_Mean_Pct",
+          "S1_Braking_Duration_s", "S1_Peak_Decel_G", "S1_Gear_Shifts_Count"
+        ],
+        "training_sample_size": 34,
+        "num_driver_groups": 18,
+        "validation_strategy": "GroupKFold (n_splits=4, grouped by Driver)",
+        "group_leakage_prevented": true,
+        "selected_best_model": "ridge_regression (alpha=10.0)",
+        "ridge_mae_s": 0.339,
+        "ridge_rmse_s": 0.420,
+        "ridge_r2": -0.349,
+        "dummy_baseline_mae_s": 0.372,
+        "dummy_baseline_rmse_s": 0.439,
+        "dummy_baseline_r2": -0.454,
+        "mae_improvement_s": 0.033,
+        "practical_significance": "Predicts total lap time within 0.339s from the first 17s of the lap; 0.033s improvement represents approximately half a car length (~2.5m at 280 km/h) at the line",
+        "generalization_limitation": "Trained on single-event sample (N=34 laps); proof-of-concept pipeline, not certified for cross-circuit deployment"
+      },
+      "driver_clustering": {
+        "task": "driver_kinematic_behavior_clustering",
+        "algorithm": "K-Means",
+        "n_clusters": 2,
+        "sample_size": 18,
+        "preprocessing": "StandardScaler + PCA (2 components, 54.6% explained variance)",
+        "silhouette_score": 0.205,
+        "davies_bouldin_index": 1.589,
+        "calinski_harabasz_index": 5.70,
+        "governance_caveat": "Clusters represent relative kinematic operating regimes (apex speed vs braking intensity) in this specific event; not causal or personal driver attributes"
+      },
+      "anomaly_detection": {
+        "task": "telemetry_kinematic_anomaly_detection",
+        "algorithm": "Isolation Forest",
+        "training_clean_population": 23254,
+        "evaluation_full_population": 72476,
+        "contamination": 0.03,
+        "anomaly_count_on_clean_baseline": 698,
+        "score_median": 0.1199,
+        "score_threshold": 0.0,
+        "governance_caveat": "Contamination is a structural decision threshold hyperparameter (3rd percentile of scores), not a measured classification accuracy; no supervised precision/recall claimed without ground-truth labels"
+      }
+    }
+  },
+  "git_and_security_audit": {
+    "branch": "main",
+    "latest_commit": "d935302",
+    "secret_scan_status": "PASSED_ZERO_SECRETS_FOUND",
+    "env_file_status": ".env ignored by .gitignore and untracked; .env.example contains public placeholders only",
+    "tracked_files_count": 339,
+    "modified_tracked_files_count": 29,
+    "untracked_directories_count": 8,
+    "working_tree_integrity": {
+      "zero_commits_enforced": true,
+      "zero_pushes_enforced": true,
+      "zero_resets_or_cleans_enforced": true,
+      "readme_untouched": true,
+      "historical_artifacts_intact": true
+    }
+  },
+  "infrastructure_limitations": {
+    "postgresql": {
+      "status": "OFFLINE",
+      "port": 5432,
+      "fallback": "SQLite active (data/f1_telemetry.db)",
+      "impact": "27 database/mart integration tests fail at connection setup; live DB persistence unverified"
+    },
+    "apache_kafka": {
+      "status": "OFFLINE",
+      "port": 9092,
+      "fallback": "Simulated telemetry replay active (SimulatedKafkaProducer)",
+      "impact": "20 live streaming tests skipped; 1 streaming reliability delegation test fails at DB persistence"
+    }
+  },
+  "phase_11_closure_decision": {
+    "verdict": "APPROVED_WITH_LIMITATIONS",
+    "phase_status": "CLOSED",
+    "ready_for_phase_12": true,
+    "recommended_phase_12_scope": "Real-Time Telemetry Streaming & Production Pipeline Orchestration (Docker containerization of PostgreSQL & Kafka, live mart ETL, FastAPI WebSocket streaming to Next.js dashboard)"
+  }
+}

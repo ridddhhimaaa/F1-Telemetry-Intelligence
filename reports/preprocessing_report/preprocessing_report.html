@@ -139,7 +139,7 @@ footer {
     <h1>Formula 1 Telemetry Intelligence <span class="badge">Phase 4 Preprocessing</span></h1>
     <p class="meta">
         Event: <strong>2024 Abu Dhabi Grand Prix (Race)</strong> |
-        Pipeline Executed: <strong>2026-11-24 15:02:26 UTC</strong> |
+        Pipeline Executed: <strong>2026-11-26 14:24:15 UTC</strong> |
         Data Integrity: <strong>100% Raw Records Preserved</strong>
     </p>
 </header>
@@ -172,7 +172,7 @@ footer {
     </div>
     <div class="metric-card">
         <h3>Spatial Resampled Slices</h3>
-        <p class="value">495,849</p>
+        <p class="value">490,624</p>
         <p class="subtext">1.0-meter track grid</p>
     </div>
 </div>
@@ -906,10 +906,10 @@ footer {
   <tbody>
     <tr>
       <td>COMPLETE_FLYING_LAP</td>
-      <td>38</td>
-      <td>26371</td>
+      <td>34</td>
+      <td>23254</td>
       <td>True</td>
-      <td>19 drivers (ALB, ALO, BOT, COL, DOO...)</td>
+      <td>18 drivers (ALB, ALO, BOT, COL, DOO...)</td>
       <td>Primary cohort for high-speed benchmark and lap-time prediction.</td>
     </tr>
     <tr>
@@ -919,6 +919,30 @@ footer {
       <td>False</td>
       <td>1 drivers (PER)</td>
       <td>Exclude from flying-lap ML regression models; preserve in historical event log.</td>
+    </tr>
+    <tr>
+      <td>INVALID_OR_INCOMPLETE_LAP</td>
+      <td>1</td>
+      <td>695</td>
+      <td>False</td>
+      <td>1 drivers (TSU)</td>
+      <td>Exclude from flying-lap ML regression models; preserve in historical event log.</td>
+    </tr>
+    <tr>
+      <td>PIT_IN_LAP</td>
+      <td>1</td>
+      <td>708</td>
+      <td>True</td>
+      <td>1 drivers (PIA)</td>
+      <td>Primary cohort for high-speed benchmark and lap-time prediction.</td>
+    </tr>
+    <tr>
+      <td>PIT_OUT_LAP</td>
+      <td>2</td>
+      <td>1714</td>
+      <td>True</td>
+      <td>2 drivers (COL, PIA)</td>
+      <td>Primary cohort for high-speed benchmark and lap-time prediction.</td>
     </tr>
     <tr>
       <td>START_LAP</td>
@@ -1410,7 +1434,7 @@ footer {
       <td>bool</td>
       <td>Distance Coverage >= 4500m and LapTime is not NaT -> True; otherwise False</td>
       <td>Fast filter for ML training cohorts</td>
-      <td>698</td>
+      <td>1393</td>
       <td>Perez Lap 1 retirement (3932.8m) must not be treated as a full racing lap.</td>
     </tr>
     <tr>

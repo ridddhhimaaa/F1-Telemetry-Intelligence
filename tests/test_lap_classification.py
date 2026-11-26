@@ -56,10 +56,27 @@ class TestLapClassification(unittest.TestCase):
         self.assertTrue((vsc_laps["LapClassification"] == "VSC_AFFECTED_LAP").all())
 
     def test_complete_flying_laps_classification(self):
-        """Verify green-flag racing laps (Laps 4 and 5) are classified as COMPLETE_FLYING_LAP."""
+        """Verify green-flag racing laps (Laps 4 and 5) adhere to Canonical Lap Eligibility Policy."""
         _, _, class_df, _ = classify_all_laps(self.tel_df, self.laps_df)
-        flying_laps = class_df[class_df["LapNumber"].isin([4, 5])]
-        self.assertTrue((flying_laps["LapClassification"] == "COMPLETE_FLYING_LAP").all())
+        flying_laps = class_df[class_df["LapClassification"] == "COMPLETE_FLYING_LAP"]
+        self.assertEqual(len(flying_laps), 34)
+        self.assertTrue(flying_laps["IsCompleteLap"].all())
+        self.assertTrue(flying_laps["IsAccurate"].all())
+
+    def test_pit_and_invalid_laps_classification(self):
+        """Verify in-laps, out-laps, and track limit deletions are correctly categorized."""
+        _, _, class_df, _ = classify_all_laps(self.tel_df, self.laps_df)
+        col_lap4 = class_df[(class_df["Driver"] == "COL") & (class_df["LapNumber"] == 4)].iloc[0]
+        self.assertEqual(col_lap4["LapClassification"], "PIT_OUT_LAP")
+
+        pia_lap4 = class_df[(class_df["Driver"] == "PIA") & (class_df["LapNumber"] == 4)].iloc[0]
+        self.assertEqual(pia_lap4["LapClassification"], "PIT_IN_LAP")
+
+        pia_lap5 = class_df[(class_df["Driver"] == "PIA") & (class_df["LapNumber"] == 5)].iloc[0]
+        self.assertEqual(pia_lap5["LapClassification"], "PIT_OUT_LAP")
+
+        tsu_lap4 = class_df[(class_df["Driver"] == "TSU") & (class_df["LapNumber"] == 4)].iloc[0]
+        self.assertEqual(tsu_lap4["LapClassification"], "INVALID_OR_INCOMPLETE_LAP")
 
 
 if __name__ == "__main__":

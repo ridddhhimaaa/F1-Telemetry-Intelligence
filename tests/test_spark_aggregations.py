@@ -4,6 +4,7 @@ Milestone 7.3.2: Distributed Sector/Corner Kinematics & Driver Benchmarking
 ==========================================================================
 """
 
+import json
 import math
 import os
 from pathlib import Path
@@ -280,16 +281,26 @@ class TestSparkAggregationsNative(unittest.TestCase):
         from src.spark.aggregations import compare_driver_sector_performance
         from src.spark.ingestion import load_lap_features, load_sector_features
 
+        manifest_path = PROJECT_ROOT / "data" / "processed" / "canonical_cohort_manifest.json"
+        self.assertTrue(manifest_path.exists(), f"Canonical cohort manifest missing: {manifest_path}")
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            canonical_manifest = json.load(f)
+
+        expected_drivers = canonical_manifest["eligible_driver_ids"]
+        expected_drivers_count = len(expected_drivers)
+        expected_rows = expected_drivers_count * 3  # 18 drivers * 3 sectors = 54
+
         sector_df, _ = load_sector_features(self.spark, validate=True)
         laps_df, _ = load_lap_features(self.spark, validate=True)
 
         res_df = compare_driver_sector_performance(sector_df, laps_df)
         rows = res_df.collect()
 
-        # In canonical data, 19 drivers have clean flying laps across 3 sectors -> 19 x 3 = 57 driver-sector aggregates
-        clean_drivers_count = laps_df.filter("LapClassification = 'COMPLETE_FLYING_LAP'").select("Driver").distinct().count()
-        self.assertEqual(len(rows), clean_drivers_count * 3)
-        self.assertEqual(len(rows), 57)
+        # In canonical data, exactly 18 drivers have clean flying laps across 3 sectors -> 18 x 3 = 54 driver-sector aggregates
+        clean_drivers = [r["Driver"] for r in laps_df.filter("LapClassification = 'COMPLETE_FLYING_LAP'").select("Driver").distinct().collect()]
+        self.assertEqual(len(clean_drivers), expected_drivers_count, f"Canonical cohort must contain exactly {expected_drivers_count} clean flying lap drivers")
+        self.assertEqual(set(clean_drivers), set(expected_drivers), "Clean drivers set must exactly match canonical cohort manifest")
+        self.assertEqual(len(rows), expected_rows, f"Expected exactly {expected_rows} driver-sector aggregates, got {len(rows)}")
 
         # For Sector 1, rank 1 must have deficit == 0.0
         sec1_rows = [r for r in rows if r["Sector"] == 1]
@@ -506,6 +517,42 @@ class TestSparkAggregationsNative(unittest.TestCase):
         self.assertIn("VSC_AFFECTED_LAP", classifications)
         self.assertIn("DNF_OR_RETIRED", classifications)
 
+    def test_negative_stale_19_driver_57_row_fails_canonical_54_assertion(self):
+        """Verify that a stale 19-driver 57-row cohort processed through production aggregation strictly triggers an AssertionError against canonical 54 check."""
+        import pyspark.sql.functions as F
+        from src.spark.ingestion import load_lap_features, load_sector_features
+        from src.spark.aggregations import compare_driver_sector_performance
+
+        sector_df, _ = load_sector_features(self.spark, validate=True)
+        laps_df, _ = load_lap_features(self.spark, validate=True)
+
+        # Verify canonical output produces exactly 54 rows
+        res_df = compare_driver_sector_performance(sector_df, laps_df)
+        canonical_rows_count = res_df.count()
+        self.assertEqual(canonical_rows_count, 54)
+
+        # Exercise production compare_driver_sector_performance with historical/stale classification (PIA Lap 5 included)
+        stale_laps_df = laps_df.withColumn(
+            "LapClassification",
+            F.when(
+                (F.col("Driver") == "PIA") & (F.col("LapNumber") == 5),
+                F.lit("COMPLETE_FLYING_LAP"),
+            ).otherwise(F.col("LapClassification")),
+        )
+        stale_res_df = compare_driver_sector_performance(sector_df, stale_laps_df)
+        stale_rows_count = stale_res_df.count()
+
+        # The stale input produces 57 rows across 19 drivers
+        self.assertEqual(stale_rows_count, 57, "Stale classification must produce 57 rows through production function")
+
+        # Load canonical manifest and assert strict rejection
+        manifest_path = PROJECT_ROOT / "data" / "processed" / "canonical_cohort_manifest.json"
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            canonical_manifest = json.load(f)
+        canonical_expected_rows = len(canonical_manifest["eligible_driver_ids"]) * 3  # 54
+
+        with self.assertRaises(AssertionError):
+            self.assertEqual(stale_rows_count, canonical_expected_rows, "Stale 57-row / 19-driver cohort must fail strict 54 assertion!")
 
 
 class TestSparkAggregationsRunnerDelegation(unittest.TestCase):

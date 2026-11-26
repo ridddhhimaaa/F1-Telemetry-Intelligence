@@ -1,0 +1,167 @@
+{
+  "phase": "Phase 11.5: Strict Test Contract Correction & Final Repository Integrity Audit",
+  "audit_timestamp_utc": "2026-11-26T19:40:00Z",
+  "verdict": "APPROVED WITH LIMITATIONS",
+  "strict_assertions_corrected": [
+    {
+      "component": "Resampled Telemetry Row Count",
+      "file": "src/spark/ingestion.py & tests/test_spark_ingestion.py",
+      "permissive_value_in_11_4": "(490624, 495849)",
+      "strict_canonical_contract": 490624,
+      "proof_and_source": "data/processed/abu_dhabi_2024/resampled_telemetry.parquet contains exactly 490,624 rows after noise and track limit filtering; documented in preprocessing_metadata.json.",
+      "rejection_of_historical": "VERIFIED (test_negative_stale_resampled_row_count_rejection rejects 495,849 with is_valid=False)"
+    },
+    {
+      "component": "Sector Features Schema",
+      "file": "src/spark/schemas.py & tests/test_spark_ingestion.py",
+      "permissive_value_in_11_4": "(15, 16) columns",
+      "strict_canonical_contract": "16 columns (exact SECTOR_FEATURES_SCHEMA including LapClassification StringType)",
+      "proof_and_source": "sector_features.parquet has exactly 16 columns. LapClassification was added in Phase 11.2 to support clean sector filtering.",
+      "rejection_of_historical": "VERIFIED (test_negative_outdated_sector_schema_rejection rejects 15-column schema missing LapClassification)"
+    },
+    {
+      "component": "Clean Flying Laps Count",
+      "file": "tests/test_spark_transformations.py",
+      "permissive_value_in_11_4": "(34, 38) laps",
+      "strict_canonical_contract": 34,
+      "proof_and_source": "Phase 11.2 canonical classification hierarchy strictly classifies exactly 34 laps as COMPLETE_FLYING_LAP. Excludes COL L4 (pit-in), PIA L4 (pit-in), PIA L5 (pit-out), and TSU L4 (deleted for track limits).",
+      "rejection_of_historical": "VERIFIED (test_negative_stale_38_lap_cohort_fails_canonical_34_assertion triggers AssertionError on 38 laps)"
+    },
+    {
+      "component": "Driver Sector Benchmark Rows",
+      "file": "tests/test_spark_aggregations.py",
+      "permissive_value_in_11_4": "(54, 57) rows",
+      "strict_canonical_contract": "54 rows (strictly 18 clean drivers x 3 sectors)",
+      "proof_and_source": "Piastri had zero clean flying laps in Laps 1-5, leaving exactly 18 drivers with clean flying laps across 3 sectors.",
+      "rejection_of_historical": "VERIFIED (test_negative_stale_19_driver_57_row_fails_canonical_54_assertion triggers AssertionError on 57 rows)"
+    },
+    {
+      "component": "Speed Trap Analytics & Lap Ranking",
+      "file": "tests/test_spark_analytics.py",
+      "permissive_value_in_11_4": "TSU speed in [315.0, 316.0], Lap in [4, 5]; ranking in (34, 38)",
+      "strict_canonical_contract": "TSU speed strictly 315.0 km/h (Lap 5); PIA excluded; exactly 34 clean laps ranked",
+      "proof_and_source": "TSU Lap 4 (316.0 km/h) was deleted for track limits by FIA stewards. Clean PB speed trap is Lap 5 (315.0 km/h). 34 clean laps ranked.",
+      "rejection_of_historical": "VERIFIED (test_negative_stale_tsu_deleted_lap_rejection and test_negative_stale_38_lap_ranking_rejection strictly reject historical values)"
+    }
+  ],
+  "negative_regression_tests_evidence": [
+    {
+      "test_name": "test_negative_stale_resampled_row_count_rejection",
+      "suite": "TestSparkIngestionNative",
+      "target": "Validates 495,849 rows against expected 490,624",
+      "result": "PASS (is_valid is False, reports Row count mismatch: actual 495,849 != expected 490,624)"
+    },
+    {
+      "test_name": "test_negative_outdated_sector_schema_rejection",
+      "suite": "TestSparkIngestionNative",
+      "target": "Validates 15-column DataFrame missing LapClassification against SECTOR_FEATURES_SCHEMA",
+      "result": "PASS (is_valid is False, reports LapClassification in missing_columns)"
+    },
+    {
+      "test_name": "test_negative_missing_required_column_rejection",
+      "suite": "TestSparkIngestionNative",
+      "target": "Drops Driver column from sector DataFrame",
+      "result": "PASS (is_valid is False, reports Driver in missing_columns)"
+    },
+    {
+      "test_name": "test_negative_unexpected_nulls_in_key_column_rejection",
+      "suite": "TestSparkIngestionNative",
+      "target": "Injects NULL into key column Driver",
+      "result": "PASS (is_valid is False, reports Driver in key_null_violations)"
+    },
+    {
+      "test_name": "test_negative_stale_38_lap_cohort_fails_canonical_34_assertion",
+      "suite": "TestSparkTransformationsNative",
+      "target": "Asserts canonical 34 laps on 38-lap cohort",
+      "result": "PASS (triggers AssertionError: 38 != 34)"
+    },
+    {
+      "test_name": "test_negative_stale_19_driver_57_row_fails_canonical_54_assertion",
+      "suite": "TestSparkAggregationsNative",
+      "target": "Asserts canonical 54 rows on 57-row / 19-driver cohort",
+      "result": "PASS (triggers AssertionError: 57 != 54)"
+    },
+    {
+      "test_name": "test_negative_stale_tsu_deleted_lap_rejection",
+      "suite": "TestSparkAnalyticsNative",
+      "target": "Asserts canonical Lap 5 / 315.0 km/h on TSU Lap 4 / 316.0 km/h",
+      "result": "PASS (triggers AssertionError on 316.0 != 315.0 and 4 != 5)"
+    },
+    {
+      "test_name": "test_negative_stale_38_lap_ranking_rejection",
+      "suite": "TestSparkAnalyticsNative",
+      "target": "Asserts canonical 34 laps on 38-lap ranking list",
+      "result": "PASS (triggers AssertionError: 38 != 34)"
+    }
+  ],
+  "spark_execution_audit": {
+    "runtime": {
+      "python_version": "3.13.5",
+      "pyspark_version": "3.5.9",
+      "spark_version": "3.5.9",
+      "executable": "C:\\Spark\\spark-env\\Scripts\\python.exe"
+    },
+    "native_suites_summary": {
+      "test_spark_ingestion": {"total": 15, "passed": 15, "failed": 0, "skipped": 0},
+      "test_spark_transformations": {"total": 9, "passed": 9, "failed": 0, "skipped": 0},
+      "test_spark_aggregations": {"total": 15, "passed": 15, "failed": 0, "skipped": 0},
+      "test_spark_analytics": {"total": 11, "passed": 11, "failed": 0, "skipped": 0},
+      "test_spark_session": {"total": 6, "passed": 6, "failed": 0, "skipped": 0},
+      "total_native_spark_tests": 56,
+      "total_native_passed": 56,
+      "total_native_failed": 0,
+      "total_native_skipped": 0
+    },
+    "delegation_suites_summary": {
+      "total_delegation_tests": 5,
+      "passed": 5,
+      "failed": 0,
+      "deselected": 56,
+      "execution_duration_seconds": 345.95,
+      "note": "Runner delegation tests execute in main environment and invoke the native suites in spark-env via subprocess. They are counted separately and not double-counted."
+    }
+  },
+  "non_spark_regression_test_audit": {
+    "total_tests_executed": 114,
+    "passed": 114,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 20,
+    "execution_duration_seconds": 38.05,
+    "suite_breakdown": {
+      "test_ml.py": 13,
+      "test_ml_phase_11_1.py": 9,
+      "test_lap_classification.py": 5,
+      "test_features_*.py": 31,
+      "test_clean_*.py and preprocessing": 19,
+      "test_streaming_config.py & test_streaming_schemas.py": 11,
+      "test_analysis.py": 12,
+      "test_eda_validation.py": 14
+    }
+  },
+  "overall_test_totals_deduplicated": {
+    "distinct_passed_tests": 170,
+    "distinct_failed_tests": 0,
+    "distinct_skipped_tests": 0,
+    "cross_venv_delegation_runners_passed": 5,
+    "unexecuted_service_integration_tests": 84,
+    "unexecuted_breakdown": {
+      "postgresql_integration": "46 tests (test_database: 10, test_api: 19, test_analytics_marts: 17)",
+      "kafka_live_broker": "38 tests (test_streaming_connection: 6, test_streaming_producer: 7, test_streaming_spark: 6, test_streaming_replay: 7, test_streaming_reliability: 12)"
+    }
+  },
+  "git_integrity_audit": {
+    "current_commit": "d935302",
+    "commit_message": "feat: finalize F1 telemetry intelligence pipeline through phase 8.5",
+    "tracked_files_count": 339,
+    "untracked_files_categorization": "All Phase 11.1-11.5 scripts, docs, models, frontend, reports, and new test suites remain intentionally untracked in compliance with zero-unauthorized-commit constraints.",
+    "ignored_files_categorization": "Data stores, virtual environments (.venv, .venv-tif1), caches (__pycache__, .pytest_cache), logs, node_modules are properly ignored via .gitignore.",
+    "diff_check_status": "CLEAN (no conflict markers; trailing whitespace only in pre-existing HTML audit report)",
+    "git_hygiene_verdict": "COMPLIANT (no staged or committed changes made)"
+  },
+  "remaining_limitations": [
+    "PostgreSQL 16.8 service is offline; platform functions under verified SQLite fallback.",
+    "Apache Kafka live broker is offline; platform operates under verified simulated replay.",
+    "Data scope is limited to 2024 Abu Dhabi Grand Prix Laps 1-5."
+  ]
+}

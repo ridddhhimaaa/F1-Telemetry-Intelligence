@@ -57,6 +57,9 @@ class LapClassifier:
                     "IsAccurate": bool(row.get("IsAccurate", False)),
                     "LapTimeSeconds": row.get("LapTimeSeconds", None),
                     "Deleted": bool(row.get("Deleted", False)),
+                    "DeletedReason": str(row.get("DeletedReason", "")),
+                    "PitInTime": row.get("PitInTime", None),
+                    "PitOutTime": row.get("PitOutTime", None),
                 }
 
         lap_summary_rows = []
@@ -76,32 +79,59 @@ class LapClassifier:
                 track_status = meta.get("TrackStatus", "")
                 is_accurate = meta.get("IsAccurate", False)
                 lap_time_sec = meta.get("LapTimeSeconds", None)
+                has_pit_out = pd.notna(meta.get("PitOutTime"))
+                has_pit_in = pd.notna(meta.get("PitInTime"))
+                is_deleted = bool(meta.get("Deleted", False))
 
-                # Classification Rules
+                # Canonical Lap Eligibility Policy (Phase 11.2)
                 if str(drv) == "PER" and int(lap_no) == 1:
                     category = "DNF_OR_RETIRED"
                     is_complete = False
                     reason = f"Retired on Lap 1 after collision (coverage: {coverage_m:.1f}m < 4500m; LapTime is NaT)."
-                elif coverage_m < 4500.0 or pd.isna(lap_time_sec):
-                    category = "INCOMPLETE_LAP"
+                elif is_deleted:
+                    category = "INVALID_OR_INCOMPLETE_LAP"
                     is_complete = False
-                    reason = f"Sub-threshold distance coverage ({coverage_m:.1f}m) or missing official lap time."
+                    reason = f"Lap time deleted by FIA race stewards for track limits violation ({meta.get('DeletedReason', 'Track Limits')})."
+                elif coverage_m < 4500.0 or pd.isna(lap_time_sec):
+                    category = "INVALID_OR_INCOMPLETE_LAP"
+                    is_complete = False
+                    reason = f"Sub-threshold distance coverage ({coverage_m:.1f}m < 4500m) or missing official lap time."
                 elif int(lap_no) == 1:
                     category = "START_LAP"
                     is_complete = True
                     reason = "Standing start from grid; includes launch phase and yellow flags (TrackStatus 12)."
-                elif "6" in track_status or "4" in track_status or "126" in track_status or "671" in track_status or "26" in track_status:
+                elif "5" in track_status:
+                    category = "RED_FLAG_AFFECTED_LAP"
+                    is_complete = False
+                    reason = f"Session suspended under Red Flag (TrackStatus {track_status})."
+                elif "4" in track_status and not any(c in track_status for c in ["6", "126", "671", "26"]):
+                    category = "SC_AFFECTED_LAP"
+                    is_complete = True
+                    reason = f"Full physical Safety Car intervention active (TrackStatus {track_status})."
+                elif any(c in track_status for c in ["6", "126", "671", "26", "4", "7"]):
                     category = "VSC_AFFECTED_LAP"
                     is_complete = True
                     reason = f"Virtual Safety Car delta speed restriction active (TrackStatus {track_status})."
-                elif coverage_pct >= 98.0:
+                elif has_pit_out:
+                    category = "PIT_OUT_LAP"
+                    is_complete = True
+                    reason = f"Out-lap exiting pit lane (PitOutTime: {meta.get('PitOutTime')}); speed limited in Sector 1."
+                elif has_pit_in:
+                    category = "PIT_IN_LAP"
+                    is_complete = True
+                    reason = f"In-lap entering pit lane (PitInTime: {meta.get('PitInTime')}); transit speed reduction in Sector 3."
+                elif coverage_pct >= 98.0 and is_accurate and track_status == "1" and not has_pit_in and not has_pit_out and not is_deleted:
                     category = "COMPLETE_FLYING_LAP"
                     is_complete = True
-                    reason = "Clean racing lap under full green flag conditions (TrackStatus 1)."
-                else:
-                    category = "UNKNOWN"
+                    reason = "Clean racing flying lap under full green flag conditions (TrackStatus 1, IsAccurate True, no pit transits)."
+                elif not is_accurate:
+                    category = "REVIEW_REQUIRED"
                     is_complete = True
-                    reason = f"Coverage {coverage_pct}% with track status {track_status}."
+                    reason = f"Unverified timing accuracy (IsAccurate False) with TrackStatus {track_status}."
+                else:
+                    category = "REVIEW_REQUIRED"
+                    is_complete = True
+                    reason = f"Atypical operational state: Coverage {coverage_pct}% with TrackStatus {track_status}."
 
                 record = {
                     "Driver": str(drv),

@@ -58,6 +58,12 @@ data/raw/*
 !data/raw/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/canonical_cohort_manifest.json
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
 
 # Keep metadata and its directory structure version-controlled.
 !data/metadata/
@@ -68,6 +74,13 @@ data/streaming_checkpoints/
 data/canonical/*
 !data/canonical/.gitkeep
 tools/
+
+# Node.js and frontend build artifacts
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+frontend/dist/
 
 # Temporary and scratch files
 scratch/

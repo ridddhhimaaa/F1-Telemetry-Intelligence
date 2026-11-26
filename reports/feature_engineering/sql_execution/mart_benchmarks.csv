@@ -1,0 +1,10 @@
+query_id,query_name,planning_time_ms,execution_time_ms,median_latency_ms,plan_snippet
+MART_RACE_01,Race Intelligence Summary,14.353,0.658,1.394,GroupAggregate  (cost=17.02..25.42 rows=96 width=782) (actual time=0.485..0.486 rows=1 loops=1)
+MART_RACE_02,Fastest Clean Flying Laps Ranking,0.515,0.345,1.195,Subquery Scan on v_race_fastest_laps  (cost=10.25..12.81 rows=38 width=710) (actual time=0.117..0.284 rows=38 loops=1)
+MART_RACE_03,Sector Benchmarks & Theoretical Best Lap,6.075,0.834,1.228,Merge Join  (cost=29.40..40.23 rows=114 width=1026) (actual time=0.688..0.726 rows=3 loops=1)
+MART_DRIVER_01,Driver Performance Summary (Clean Laps),5.053,0.801,2.608,Subquery Scan on v_driver_performance_summary  (cost=27.73..28.05 rows=7 width=918) (actual time=0.624..0.633 rows=19 loops=1)
+MART_DRIVER_02,Teammate Pace Comparison,1.115,0.519,2.34,Sort  (cost=15.52..15.52 rows=1 width=454) (actual time=0.358..0.360 rows=9 loops=1)
+MART_TELEMETRY_01,Corner Performance Analysis,7.812,2.281,3.264,Sort  (cost=163.32..163.37 rows=20 width=602) (actual time=2.045..2.050 rows=20 loops=1)
+MART_TELEMETRY_02,Speed Trap Velocity Standings,0.347,0.241,0.733,Sort  (cost=11.81..11.81 rows=1 width=518) (actual time=0.192..0.195 rows=19 loops=1)
+MART_STREAMING_01,Streaming Pipeline Health,4.558,0.311,0.612,HashAggregate  (cost=3.00..5.30 rows=40 width=578) (actual time=0.171..0.213 rows=5 loops=1)
+MART_STREAMING_02,Driver Streaming Event Distribution,15.314,53.579,30.471,Sort  (cost=6721.65..6721.70 rows=20 width=634) (actual time=53.468..53.473 rows=20 loops=1)

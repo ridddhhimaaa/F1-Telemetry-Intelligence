@@ -283,7 +283,17 @@ class TestSparkTransformationsNative(unittest.TestCase):
         spark_laps = {
             (r["Driver"], int(r["LapNumber"])): r for r in agg_df.collect()
         }
-        self.assertEqual(len(spark_laps), 38, f"Expected 38 clean flying laps, got {len(spark_laps)}")
+        # Derive canonical 34-lap cohort directly from canonical classification manifest
+        import json
+        manifest_path = PROJECT_ROOT / "data" / "processed" / "canonical_cohort_manifest.json"
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+        canonical_clean_count = manifest["row_counts"]["laps_by_classification"]["COMPLETE_FLYING_LAP"]
+        canonical_lap_keys = {(item["driver"], item["lap_number"]) for item in manifest["eligible_lap_identifiers"]}
+
+        self.assertEqual(canonical_clean_count, 34, "Manifest must specify exactly 34 complete flying laps")
+        self.assertEqual(len(spark_laps), canonical_clean_count, f"Spark lap count must match manifest ({canonical_clean_count})")
+        self.assertEqual(set(spark_laps.keys()), canonical_lap_keys, "Spark lap keys must exactly match canonical manifest lap identifiers")
 
         # Collect raw clean flying lap telemetry to compute Python reference metrics
         raw_flying = (
@@ -297,7 +307,7 @@ class TestSparkTransformationsNative(unittest.TestCase):
         for r in raw_flying:
             raw_groups[(r["Driver"], int(r["LapNumber"]))].append(r)
 
-        self.assertEqual(len(raw_groups), 38)
+        self.assertEqual(len(raw_groups), 34)
 
         for key, group in raw_groups.items():
             s_row = spark_laps[key]
@@ -402,6 +412,41 @@ class TestSparkTransformationsNative(unittest.TestCase):
         self.assertEqual(rows[8]["speed_pred_rolling_mean_kmh"], 150.0)
         # sample stddev of [140, 160] = sqrt(((140-150)^2 + (160-150)^2) / 1) = sqrt(200) = 14.14213
         self.assertAlmostEqual(rows[8]["speed_pred_rolling_std_kmh"], math.sqrt(200.0), places=3)
+
+    def test_negative_stale_38_lap_cohort_fails_canonical_34_assertion(self):
+        """Verify that running production aggregate_driver_lap_telemetry on a simulated stale 38-lap cohort strictly triggers an AssertionError against canonical manifest contract."""
+        import json
+        from pyspark.sql import functions as F
+        from src.spark.ingestion import load_resampled_telemetry
+        from src.spark.transformations import aggregate_driver_lap_telemetry
+
+        manifest_path = PROJECT_ROOT / "data" / "processed" / "canonical_cohort_manifest.json"
+        with open(manifest_path, "r", encoding="utf-8") as f:
+            manifest = json.load(f)
+        canonical_clean_count = manifest["row_counts"]["laps_by_classification"]["COMPLETE_FLYING_LAP"]
+        self.assertEqual(canonical_clean_count, 34)
+
+        df_telemetry, _ = load_resampled_telemetry(self.spark, validate=False)
+        # Synthesize historical pre-Phase 11.2 classification state where COL L4, PIA L4/L5, and TSU L4 were tagged as COMPLETE_FLYING_LAP
+        stale_laps = [("COL", 4), ("PIA", 4), ("PIA", 5), ("TSU", 4)]
+        condition = F.lit(False)
+        for drv, lap in stale_laps:
+            condition = condition | ((F.col("Driver") == drv) & (F.col("LapNumber") == lap))
+
+        df_stale = df_telemetry.withColumn(
+            "LapClassification",
+            F.when(condition, "COMPLETE_FLYING_LAP").otherwise(F.col("LapClassification"))
+        )
+
+        # Run genuine production aggregation pipeline
+        stale_agg_df = aggregate_driver_lap_telemetry(df_stale, clean_flying_only=True)
+        stale_count = stale_agg_df.count()
+        # In resampled telemetry (where TSU L4 was excluded as deleted), COL L4, PIA L4, and PIA L5 bring the total to 37 laps
+        self.assertEqual(stale_count, 37, "Production pipeline on stale classifications must yield 37 laps from resampled telemetry")
+
+        # Strict canonical contract check must fail
+        with self.assertRaises(AssertionError):
+            self.assertEqual(stale_count, canonical_clean_count, "Stale non-canonical production output must fail strict 34 assertion!")
 
 
 class TestSparkTransformationsRunnerDelegation(unittest.TestCase):

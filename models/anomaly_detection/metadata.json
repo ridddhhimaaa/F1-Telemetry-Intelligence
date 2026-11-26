@@ -1,0 +1,1627 @@
+{
+  "version": "1.2.0-corrected",
+  "task": "telemetry_anomaly_detection",
+  "training_dataset_identifier": "2024_abu_dhabi_clean_flying_laps_v2",
+  "eligible_lap_policy_version": "2.0-canonical",
+  "feature_schema": [
+    {
+      "name": "Speed",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: Speed"
+    },
+    {
+      "name": "RPM",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: RPM"
+    },
+    {
+      "name": "nGear",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: nGear"
+    },
+    {
+      "name": "Throttle",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: Throttle"
+    },
+    {
+      "name": "Brake",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: Brake"
+    },
+    {
+      "name": "AccelerationX",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: AccelerationX"
+    },
+    {
+      "name": "AccelerationY",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: AccelerationY"
+    },
+    {
+      "name": "AccelerationZ",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: AccelerationZ"
+    },
+    {
+      "name": "RelativeDistance",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: RelativeDistance"
+    },
+    {
+      "name": "Speed_Delta_Rolling",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: Speed_Delta_Rolling"
+    },
+    {
+      "name": "Pedal_Overlap",
+      "type": "float64",
+      "description": "Vehicle kinematics signal: Pedal_Overlap"
+    }
+  ],
+  "preprocessing_configuration": {
+    "scaler": "RobustScaler",
+    "centering": true,
+    "scaling": true,
+    "quantile_range": [
+      25.0,
+      75.0
+    ]
+  },
+  "hyperparameters": {
+    "algorithm": "isolation_forest",
+    "n_estimators": 100,
+    "contamination": 0.03,
+    "max_samples": "auto",
+    "bootstrap": false
+  },
+  "random_seed": 42,
+  "training_timestamp": "2026-11-26T10:59:43.152565+00:00",
+  "package_versions": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "joblib": "1.6.0"
+  },
+  "algorithm": "isolation_forest",
+  "contamination": 0.03,
+  "sample_size": 23254,
+  "total_population_size": 72476,
+  "score_distribution": {
+    "total_observations": 23254,
+    "contamination_rate": 0.03,
+    "score_threshold": -0.0,
+    "score_min": -0.0848,
+    "score_max": 0.1974,
+    "score_median": 0.1199,
+    "score_p01": -0.0181,
+    "score_p05": 0.0107,
+    "score_p95": 0.1791
+  },
+  "feature_names": [
+    "Speed",
+    "RPM",
+    "nGear",
+    "Throttle",
+    "Brake",
+    "AccelerationX",
+    "AccelerationY",
+    "AccelerationZ",
+    "RelativeDistance",
+    "Speed_Delta_Rolling",
+    "Pedal_Overlap"
+  ],
+  "flagged_anomalies": [
+    {
+      "driver": "ALO",
+      "lap_number": 5,
+      "distance_m": 5007.256388888887,
+      "relative_distance": 0.9554544276895648,
+      "session_time": "0 days 01:04:50.975000",
+      "anomaly_score": -0.08478440797495557,
+      "speed_kmh": 149.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -19.430999999999983,
+          "deviation_z": 13.382231404958356
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 23.817574571192637,
+          "deviation_z": 12.419419269085253
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -55.03703703703793,
+          "deviation_z": 7.379017304917496
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 4,
+      "distance_m": 4242.284444444445,
+      "relative_distance": 0.8099512657477317,
+      "session_time": "0 days 01:03:06.695000",
+      "anomaly_score": -0.0716610472185315,
+      "speed_kmh": 171.0,
+      "throttle_pct": 2.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -33.94241770770927,
+          "deviation_z": 17.732255569228755
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -6.1133333333333155,
+          "deviation_z": 4.210284664830009
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -27.764917695473088,
+          "deviation_z": 3.864968517742981
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 5,
+      "distance_m": 5045.182499999996,
+      "relative_distance": 0.9653634058863991,
+      "session_time": "0 days 01:04:51.335000",
+      "anomaly_score": -0.0712860957481839,
+      "speed_kmh": 170.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 19.692000000000007,
+          "deviation_z": 13.56198347107407
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -39.672964210000416,
+          "deviation_z": 5.39933612181168
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -60.349171268137,
+          "deviation_z": 4.555795708329955
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 5,
+      "distance_m": 2638.734862746722,
+      "relative_distance": 0.5048529299302523,
+      "session_time": "0 days 01:04:09.619000",
+      "anomaly_score": -0.0671759016599387,
+      "speed_kmh": 64.12222222222222,
+      "throttle_pct": 37.025925925925925,
+      "brake_pct": 0.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -12.562222222222218,
+          "deviation_z": 8.651668197122538
+        },
+        {
+          "feature": "RPM",
+          "value": 5965.814814814815,
+          "deviation_z": 2.70795813016129
+        },
+        {
+          "feature": "Speed",
+          "value": 64.12222222222222,
+          "deviation_z": 1.3403432737546708
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "MAG",
+      "lap_number": 4,
+      "distance_m": 5009.006842536674,
+      "relative_distance": 0.9542128645276132,
+      "session_time": "0 days 01:03:21.738000",
+      "anomaly_score": -0.06614710361729526,
+      "speed_kmh": 215.01818181818183,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 15.454545454545467,
+          "deviation_z": 10.643626346105446
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 12.455515849031851,
+          "deviation_z": 6.48823599554527
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -36.74701349090668,
+          "deviation_z": 5.022323486783596
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "ALO",
+      "lap_number": 5,
+      "distance_m": 5002.615284056172,
+      "relative_distance": 0.9545688400908092,
+      "session_time": "0 days 01:04:50.859000",
+      "anomaly_score": -0.06450071808339475,
+      "speed_kmh": 194.675,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationX",
+          "value": -74.7853009259273,
+          "deviation_z": 9.923607327365383
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 12.016500000000036,
+          "deviation_z": 8.275826446280824
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 15.114070179126095,
+          "deviation_z": 7.876045490289151
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HAM",
+      "lap_number": 5,
+      "distance_m": 4929.552823837833,
+      "relative_distance": 0.9446454094263927,
+      "session_time": "0 days 01:04:55.519000",
+      "anomaly_score": -0.06292227120554628,
+      "speed_kmh": 249.1,
+      "throttle_pct": 57.6,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 12.593333333333277,
+          "deviation_z": 8.673094582185252
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -30.516975308642472,
+          "deviation_z": 4.219574795189601
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -19.19433792056517,
+          "deviation_z": 1.5544226210731082
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 5,
+      "distance_m": 5050.604722222219,
+      "relative_distance": 0.9664009134318481,
+      "session_time": "0 days 01:04:51.495000",
+      "anomaly_score": -0.06279382112290888,
+      "speed_kmh": 122.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 0.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -18.108000000000004,
+          "deviation_z": 12.471074380165003
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -41.06185309888929,
+          "deviation_z": 5.5782962992146015
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -60.33192720735058,
+          "deviation_z": 4.554538119469802
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "VER",
+      "lap_number": 5,
+      "distance_m": 2607.6397222222213,
+      "relative_distance": 0.4996679970028977,
+      "session_time": "0 days 01:04:10.695000",
+      "anomaly_score": -0.06036883211152988,
+      "speed_kmh": 73.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -15.07396825396826,
+          "deviation_z": 10.381520836066054
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": -9.910475518974392,
+          "deviation_z": 5.187182794477513
+        },
+        {
+          "feature": "RPM",
+          "value": 6215.0,
+          "deviation_z": 2.566766060385525
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "ALO",
+      "lap_number": 5,
+      "distance_m": 276.0002777777777,
+      "relative_distance": 0.05266470637123575,
+      "session_time": "0 days 01:03:29.935000",
+      "anomaly_score": -0.05992067790245659,
+      "speed_kmh": 278.0,
+      "throttle_pct": 99.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 16.81001388498862,
+          "deviation_z": 11.577144548889965
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -20.314828211852472,
+          "deviation_z": 2.9050145960703704
+        },
+        {
+          "feature": "Brake",
+          "value": 1.0,
+          "deviation_z": 1.0
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "ALO",
+      "lap_number": 5,
+      "distance_m": 5000.634166666665,
+      "relative_distance": 0.9541908152335686,
+      "session_time": "0 days 01:04:50.815000",
+      "anomaly_score": -0.05860723039211524,
+      "speed_kmh": 212.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 13.072499999999991,
+          "deviation_z": 9.003099173553503
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -64.48206018518655,
+          "deviation_z": 8.596021077998024
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 4.625462811253202,
+          "deviation_z": 2.4008183237792124
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "RUS",
+      "lap_number": 5,
+      "distance_m": 2461.632045011869,
+      "relative_distance": 0.4707376481974739,
+      "session_time": "0 days 01:04:01.959000",
+      "anomaly_score": -0.05856182308257463,
+      "speed_kmh": 323.06250752,
+      "throttle_pct": 6.56250112,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 14.897504512000012,
+          "deviation_z": 10.259989333333102
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -24.882072892393296,
+          "deviation_z": 3.493510137226316
+        },
+        {
+          "feature": "Throttle",
+          "value": 6.56250112,
+          "deviation_z": 1.2152500726491344
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 5,
+      "distance_m": 4261.308775512536,
+      "relative_distance": 0.815290028197689,
+      "session_time": "0 days 01:04:36.239000",
+      "anomaly_score": -0.058247511484643355,
+      "speed_kmh": 160.5,
+      "throttle_pct": 1.9,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -18.240256497231627,
+          "deviation_z": 9.535466747114498
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -7.405454545454546,
+          "deviation_z": 5.100175306786759
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -30.257814632814515,
+          "deviation_z": 4.186181598013738
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "BOT",
+      "lap_number": 4,
+      "distance_m": 4205.77200639733,
+      "relative_distance": 0.8065143414750012,
+      "session_time": "0 days 01:03:11.939000",
+      "anomaly_score": -0.05779471190168928,
+      "speed_kmh": 251.55,
+      "throttle_pct": 9.025,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 12.162857142857149,
+          "deviation_z": 8.376623376623186
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": -7.940627542392663,
+          "deviation_z": 4.158889449422857
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -27.18253968253954,
+          "deviation_z": 3.7899283375356734
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 5,
+      "distance_m": 2583.427777777777,
+      "relative_distance": 0.4942713651483293,
+      "session_time": "0 days 01:04:07.015000",
+      "anomaly_score": -0.0568114784987408,
+      "speed_kmh": 123.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -30.466524255914408,
+          "deviation_z": 15.917781484379795
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -6.192775253333338,
+          "deviation_z": 4.264996730945726
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -20.56348709670666,
+          "deviation_z": 2.9370546235357198
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "RUS",
+      "lap_number": 5,
+      "distance_m": 3516.1521160007205,
+      "relative_distance": 0.6723934152322791,
+      "session_time": "0 days 01:04:20.638000",
+      "anomaly_score": -0.05638132619693759,
+      "speed_kmh": 316.166656,
+      "throttle_pct": 28.9333248,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 13.293326079999986,
+          "deviation_z": 9.155183250688482
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -32.63328648306471,
+          "deviation_z": 4.492264299903964
+        },
+        {
+          "feature": "Brake",
+          "value": 1.0,
+          "deviation_z": 1.0
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 4,
+      "distance_m": 4257.084444444446,
+      "relative_distance": 0.8127769317043755,
+      "session_time": "0 days 01:03:07.055000",
+      "anomaly_score": -0.05630783516968818,
+      "speed_kmh": 148.0,
+      "throttle_pct": 4.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -36.994830008320406,
+          "deviation_z": 19.325665462985178
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -7.72549361243756,
+          "deviation_z": 5.320587887353568
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -15.06477488749369,
+          "deviation_z": 2.2285382545728885
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "MAG",
+      "lap_number": 4,
+      "distance_m": 3505.580833333334,
+      "relative_distance": 0.6678110918918366,
+      "session_time": "0 days 01:02:52.855000",
+      "anomaly_score": -0.055702343431447865,
+      "speed_kmh": 324.0,
+      "throttle_pct": 99.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 17.52909090909094,
+          "deviation_z": 12.07237665915326
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -25.4419191919193,
+          "deviation_z": 3.5656470762450283
+        },
+        {
+          "feature": "Brake",
+          "value": 1.0,
+          "deviation_z": 1.0
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "RUS",
+      "lap_number": 5,
+      "distance_m": 2593.6736111111113,
+      "relative_distance": 0.49598794359227927,
+      "session_time": "0 days 01:04:04.575000",
+      "anomaly_score": -0.05537484265390358,
+      "speed_kmh": 94.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -28.701735293618555,
+          "deviation_z": 14.99653234894965
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -7.5120000000000005,
+          "deviation_z": 5.173553719008145
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -14.196428571428596,
+          "deviation_z": 2.1166506788183557
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 4,
+      "distance_m": 4273.922865504834,
+      "relative_distance": 0.8159917798904548,
+      "session_time": "0 days 01:03:07.518000",
+      "anomaly_score": -0.05480904320926938,
+      "speed_kmh": 124.02857142857142,
+      "throttle_pct": 5.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -40.767883173988764,
+          "deviation_z": 21.29526185159928
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -5.578980535920138,
+          "deviation_z": 3.8422730963636424
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -14.491372079241788,
+          "deviation_z": 2.1546545414054603
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "VER",
+      "lap_number": 4,
+      "distance_m": 4968.636368685182,
+      "relative_distance": 0.9526897397784182,
+      "session_time": "0 days 01:03:24.699000",
+      "anomaly_score": -0.05460937972677604,
+      "speed_kmh": 188.22727272727272,
+      "throttle_pct": 13.181818181818187,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -19.45103896103899,
+          "deviation_z": 13.396032342313042
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 9.879353691439967,
+          "deviation_z": 5.143436582633079
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -18.984694896153155,
+          "deviation_z": 2.733625152284467
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 5,
+      "distance_m": 2617.6677777777777,
+      "relative_distance": 0.5008739884899385,
+      "session_time": "0 days 01:04:06.175000",
+      "anomaly_score": -0.05302218442631712,
+      "speed_kmh": 72.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -22.420305680624974,
+          "deviation_z": 11.717521813487375
+        },
+        {
+          "feature": "RPM",
+          "value": 5916.0,
+          "deviation_z": 2.736183952671457
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -3.122083093333316,
+          "deviation_z": 2.1501949678603607
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "STR",
+      "lap_number": 4,
+      "distance_m": 4972.133611111112,
+      "relative_distance": 0.9515025396533789,
+      "session_time": "0 days 01:03:23.335000",
+      "anomaly_score": -0.05288925467135641,
+      "speed_kmh": 241.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 25.657142857142844,
+          "deviation_z": 17.670208579299068
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -36.00823045267507,
+          "deviation_z": 4.927130311402972
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -23.54248135164897,
+          "deviation_z": 1.8715275541284997
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "RUS",
+      "lap_number": 4,
+      "distance_m": 2587.6158333333346,
+      "relative_distance": 0.4948886375095832,
+      "session_time": "0 days 01:02:34.654000",
+      "anomaly_score": -0.05262388138890817,
+      "speed_kmh": 112.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -19.492278364884278,
+          "deviation_z": 10.189042946737892
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -11.49121212121213,
+          "deviation_z": 7.9140579347189135
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -23.495370370370136,
+          "deviation_z": 3.3148316760969467
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 5,
+      "distance_m": 4285.024999999998,
+      "relative_distance": 0.8198275077256304,
+      "session_time": "0 days 01:04:36.855000",
+      "anomaly_score": -0.051880718904478096,
+      "speed_kmh": 126.0,
+      "throttle_pct": 3.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -22.597540958968654,
+          "deviation_z": 11.810041571050583
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -7.77000000000001,
+          "deviation_z": 5.35123966942137
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -19.161522633744788,
+          "deviation_z": 2.7564096410526586
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "VER",
+      "lap_number": 5,
+      "distance_m": 2609.291326658176,
+      "relative_distance": 0.499984472424453,
+      "session_time": "0 days 01:04:10.779000",
+      "anomaly_score": -0.05166768728373883,
+      "speed_kmh": 72.4,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -11.617157280868653,
+          "deviation_z": 6.078099006665326
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -7.473968253968238,
+          "deviation_z": 5.147361056451835
+        },
+        {
+          "feature": "RPM",
+          "value": 6109.7,
+          "deviation_z": 2.62643062245144
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 4,
+      "distance_m": 3536.7472624326692,
+      "relative_distance": 0.6720142701478864,
+      "session_time": "0 days 01:02:51.879000",
+      "anomaly_score": -0.05089167964657171,
+      "speed_kmh": 303.57142857142856,
+      "throttle_pct": 6.942857142857143,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 9.085714285714232,
+          "deviation_z": 6.257378984651529
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -40.27305366591142,
+          "deviation_z": 5.4766584449626485
+        },
+        {
+          "feature": "Throttle",
+          "value": 6.942857142857143,
+          "deviation_z": 1.2102496378687677
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 4,
+      "distance_m": 4232.106633715782,
+      "relative_distance": 0.8080080837687349,
+      "session_time": "0 days 01:03:06.479000",
+      "anomaly_score": -0.04998915726058106,
+      "speed_kmh": 197.1,
+      "throttle_pct": 1.1,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -22.532450083567607,
+          "deviation_z": 11.77606305352314
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 6.646666666666675,
+          "deviation_z": 4.577594123048568
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -29.25668724279822,
+          "deviation_z": 4.057185004583163
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "SAI",
+      "lap_number": 4,
+      "distance_m": 304.4745040867753,
+      "relative_distance": 0.05821791185703132,
+      "session_time": "0 days 01:01:57.859000",
+      "anomaly_score": -0.04967874055305599,
+      "speed_kmh": 272.3,
+      "throttle_pct": 4.928571428571429,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 20.0,
+          "deviation_z": 13.774104683195272
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -30.982207697893976,
+          "deviation_z": 4.279520606247706
+        },
+        {
+          "feature": "Throttle",
+          "value": 4.928571428571429,
+          "deviation_z": 1.2367308915837734
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "MAG",
+      "lap_number": 4,
+      "distance_m": 5004.650000000003,
+      "relative_distance": 0.9533828885807032,
+      "session_time": "0 days 01:03:21.654000",
+      "anomaly_score": -0.04869704832256838,
+      "speed_kmh": 228.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 11.636363636363654,
+          "deviation_z": 8.01402454294999
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 12.0737962313657,
+          "deviation_z": 6.288972018228579
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -27.265074992347735,
+          "deviation_z": 3.8005631217890747
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "ALO",
+      "lap_number": 4,
+      "distance_m": 2462.5849999999996,
+      "relative_distance": 0.4715820577119914,
+      "session_time": "0 days 01:02:33.854000",
+      "anomaly_score": -0.048675977229956535,
+      "speed_kmh": 323.0,
+      "throttle_pct": 51.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 9.985586174384764,
+          "deviation_z": 6.877125464452157
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -23.96925420185527,
+          "deviation_z": 3.3758922369736357
+        },
+        {
+          "feature": "Brake",
+          "value": 1.0,
+          "deviation_z": 1.0
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 4,
+      "distance_m": 5088.696809892515,
+      "relative_distance": 0.9668988533694803,
+      "session_time": "0 days 01:03:21.738000",
+      "anomaly_score": -0.048672053683669114,
+      "speed_kmh": 162.92727272727274,
+      "throttle_pct": 84.14545454545454,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 14.341818181818184,
+          "deviation_z": 9.877285249185848
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -28.901963477636667,
+          "deviation_z": 4.011478376464675
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -42.84473665698369,
+          "deviation_z": 3.279218094569248
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "VER",
+      "lap_number": 4,
+      "distance_m": 4930.355277777781,
+      "relative_distance": 0.9453496971935237,
+      "session_time": "0 days 01:03:23.935000",
+      "anomaly_score": -0.04829423958134571,
+      "speed_kmh": 249.0,
+      "throttle_pct": 100.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 25.73740259740262,
+          "deviation_z": 17.725483882508282
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 7.146438715124194,
+          "deviation_z": 3.7168095961067853
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -15.254498587831916,
+          "deviation_z": 2.2529844052633377
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "GAS",
+      "lap_number": 4,
+      "distance_m": 2586.756666666666,
+      "relative_distance": 0.4911669244341822,
+      "session_time": "0 days 01:02:34.214000",
+      "anomaly_score": -0.047203931583441716,
+      "speed_kmh": 94.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -46.590066429645205,
+          "deviation_z": 24.334538164621787
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -4.960707852929289,
+          "deviation_z": 3.4164654634498444
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -14.20239215661702,
+          "deviation_z": 2.1174190946879157
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 5,
+      "distance_m": 5056.031762403371,
+      "relative_distance": 0.967439342862926,
+      "session_time": "0 days 01:04:51.659000",
+      "anomaly_score": -0.04689716579192449,
+      "speed_kmh": 119.54,
+      "throttle_pct": 6.5600000000000005,
+      "brake_pct": 0.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -10.058000000000007,
+          "deviation_z": 6.9269972451789075
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -54.833619303293,
+          "deviation_z": 4.153553058266445
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -17.018818587105088,
+          "deviation_z": 2.480319379710464
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "STR",
+      "lap_number": 5,
+      "distance_m": 2619.6491666666675,
+      "relative_distance": 0.5014085395163861,
+      "session_time": "0 days 01:04:10.695000",
+      "anomaly_score": -0.046630101901469545,
+      "speed_kmh": 68.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 0.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -7.141587301587293,
+          "deviation_z": 4.9184485548120715
+        },
+        {
+          "feature": "RPM",
+          "value": 5533.0,
+          "deviation_z": 2.9531975070042726
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": -5.422843574270286,
+          "deviation_z": 2.844564420545116
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "RUS",
+      "lap_number": 4,
+      "distance_m": 1303.1703394466517,
+      "relative_distance": 0.24923490783439486,
+      "session_time": "0 days 01:02:14.578000",
+      "anomaly_score": -0.044829574646238046,
+      "speed_kmh": 274.3,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 8.731111111111147,
+          "deviation_z": 6.013161922252717
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": -10.02234252127271,
+          "deviation_z": 5.245579226771841
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -36.99202674897114,
+          "deviation_z": 5.05389377039668
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 4,
+      "distance_m": 2659.405000000002,
+      "relative_distance": 0.5053112302046107,
+      "session_time": "0 days 01:02:38.015000",
+      "anomaly_score": -0.04463773781878866,
+      "speed_kmh": 67.0,
+      "throttle_pct": 44.0,
+      "brake_pct": 0.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -5.459999999999994,
+          "deviation_z": 3.760330578512305
+        },
+        {
+          "feature": "RPM",
+          "value": 6989.0,
+          "deviation_z": 2.1282060315249516
+        },
+        {
+          "feature": "AccelerationY",
+          "value": 22.514220923574328,
+          "deviation_z": 1.4873330085959582
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "BOT",
+      "lap_number": 4,
+      "distance_m": 2507.937222222222,
+      "relative_distance": 0.48093128542501196,
+      "session_time": "0 days 01:02:42.094000",
+      "anomaly_score": -0.0438247575175289,
+      "speed_kmh": 297.0,
+      "throttle_pct": 10.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationX",
+          "value": -42.939814814814994,
+          "deviation_z": 5.820274159737935
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 7.569999999999993,
+          "deviation_z": 5.213498622589406
+        },
+        {
+          "feature": "Throttle",
+          "value": 10.0,
+          "deviation_z": 1.1700582315211705
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "DOO",
+      "lap_number": 5,
+      "distance_m": 2606.3136111111103,
+      "relative_distance": 0.49799768153436746,
+      "session_time": "0 days 01:04:17.935000",
+      "anomaly_score": -0.04346341860124059,
+      "speed_kmh": 76.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -29.000746821813213,
+          "deviation_z": 15.15262133053225
+        },
+        {
+          "feature": "RPM",
+          "value": 6289.0,
+          "deviation_z": 2.524836548582318
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -11.3888888888889,
+          "deviation_z": 1.7548954630681577
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HAM",
+      "lap_number": 5,
+      "distance_m": 4166.810194823054,
+      "relative_distance": 0.7984817818477604,
+      "session_time": "0 days 01:04:39.298000",
+      "anomaly_score": -0.04332591105465056,
+      "speed_kmh": 269.74285165714286,
+      "throttle_pct": 15.828567771428572,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 10.83628196571425,
+          "deviation_z": 7.463004108618456
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -38.26820178103664,
+          "deviation_z": 2.945456844862468
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -15.962080747653506,
+          "deviation_z": 2.3441573060344854
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 4,
+      "distance_m": 5085.42250000001,
+      "relative_distance": 0.9662767045956557,
+      "session_time": "0 days 01:03:21.654000",
+      "anomaly_score": -0.042781085947595665,
+      "speed_kmh": 174.0,
+      "throttle_pct": 104.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 13.814545454545453,
+          "deviation_z": 9.514149762083424
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -49.58941616041822,
+          "deviation_z": 3.7710995553157205
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -16.865625956534736,
+          "deviation_z": 2.4605803058630067
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "TSU",
+      "lap_number": 5,
+      "distance_m": 2591.588940873711,
+      "relative_distance": 0.4959737043731225,
+      "session_time": "0 days 01:04:16.959000",
+      "anomaly_score": -0.042545214852079294,
+      "speed_kmh": 101.44,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -41.645613290099305,
+          "deviation_z": 21.753451543332112
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 3.198666666666668,
+          "deviation_z": 2.202938475665698
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -13.845841455490733,
+          "deviation_z": 2.0714770634446937
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "ZHO",
+      "lap_number": 4,
+      "distance_m": 4176.761111111109,
+      "relative_distance": 0.7985990522719487,
+      "session_time": "0 days 01:03:12.015000",
+      "anomaly_score": -0.042543103341409205,
+      "speed_kmh": 265.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 0.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 17.688571428571407,
+          "deviation_z": 12.182211727665976
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -41.48881004389232,
+          "deviation_z": 3.180331978072123
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -13.436948853615515,
+          "deviation_z": 2.0187907087940546
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "GAS",
+      "lap_number": 5,
+      "distance_m": 2573.048855467528,
+      "relative_distance": 0.4911031202430711,
+      "session_time": "0 days 01:04:03.399000",
+      "anomaly_score": -0.042191062194284035,
+      "speed_kmh": 155.65,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -15.691111111111098,
+          "deviation_z": 10.806550352004638
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": -11.536401133436035,
+          "deviation_z": 6.035942957079553
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -35.26382953466293,
+          "deviation_z": 4.831213264753599
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 5,
+      "distance_m": 5044.517904830518,
+      "relative_distance": 0.965236239851009,
+      "session_time": "0 days 01:04:51.319000",
+      "anomaly_score": -0.042181692877596544,
+      "speed_kmh": 170.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 9.599999999999994,
+          "deviation_z": 6.611570247933727
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": -9.400022368271163,
+          "deviation_z": 4.920717775821016
+        },
+        {
+          "feature": "AccelerationY",
+          "value": -62.717657431452146,
+          "deviation_z": 4.7285265894898405
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 5,
+      "distance_m": 2611.2677777777776,
+      "relative_distance": 0.4996493894199003,
+      "session_time": "0 days 01:04:05.855000",
+      "anomaly_score": -0.042126025217590346,
+      "speed_kmh": 83.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -27.770825191853216,
+          "deviation_z": 14.510581821868591
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 3.477916906666678,
+          "deviation_z": 2.3952595775940755
+        },
+        {
+          "feature": "RPM",
+          "value": 6579.0,
+          "deviation_z": 2.3605181915156948
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "BOT",
+      "lap_number": 4,
+      "distance_m": 2535.937222222222,
+      "relative_distance": 0.48630066862670485,
+      "session_time": "0 days 01:02:42.494000",
+      "anomaly_score": -0.041846425408195165,
+      "speed_kmh": 252.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": 20.249997531428562,
+          "deviation_z": 13.946279291617143
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -34.61959058565976,
+          "deviation_z": 4.748202220799092
+        },
+        {
+          "feature": "RPM",
+          "value": 8235.0,
+          "deviation_z": 1.4222037111628405
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    },
+    {
+      "driver": "MAG",
+      "lap_number": 4,
+      "distance_m": 5024.205555555559,
+      "relative_distance": 0.9571082104400452,
+      "session_time": "0 days 01:03:22.094000",
+      "anomaly_score": -0.04150983866896796,
+      "speed_kmh": 160.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -24.603636363636355,
+          "deviation_z": 16.94465314299985
+        },
+        {
+          "feature": "AccelerationZ",
+          "value": 12.46554079185095,
+          "deviation_z": 6.493469182120063
+        },
+        {
+          "feature": "AccelerationX",
+          "value": -28.421332437952856,
+          "deviation_z": 3.9495484288531144
+        }
+      ],
+      "suspected_cause": "Extreme lateral g-load spike / curb strike / snap oversteer"
+    },
+    {
+      "driver": "GAS",
+      "lap_number": 4,
+      "distance_m": 2596.534444444444,
+      "relative_distance": 0.4930235045682157,
+      "session_time": "0 days 01:02:34.654000",
+      "anomaly_score": -0.04124095830033392,
+      "speed_kmh": 80.0,
+      "throttle_pct": 0.0,
+      "brake_pct": 1.0,
+      "top_contributing_factors": [
+        {
+          "feature": "AccelerationZ",
+          "value": -44.10470004379573,
+          "deviation_z": 23.037135651852033
+        },
+        {
+          "feature": "Speed_Delta_Rolling",
+          "value": -3.5518181818181773,
+          "deviation_z": 2.4461557726019936
+        },
+        {
+          "feature": "RPM",
+          "value": 7129.0,
+          "deviation_z": 2.0488799281134784
+        }
+      ],
+      "suspected_cause": "Multivariate dynamic deviation from racing envelope"
+    }
+  ],
+  "contamination_sensitivity": {
+    "1%": {
+      "contamination": 0.01,
+      "score_threshold": -0.0181,
+      "flagged_count": 233,
+      "percentage_flagged": 1.0
+    },
+    "2%": {
+      "contamination": 0.02,
+      "score_threshold": -0.0075,
+      "flagged_count": 466,
+      "percentage_flagged": 2.0
+    },
+    "3%": {
+      "contamination": 0.03,
+      "score_threshold": -0.0,
+      "flagged_count": 698,
+      "percentage_flagged": 3.0
+    },
+    "5%": {
+      "contamination": 0.05,
+      "score_threshold": 0.0107,
+      "flagged_count": 1163,
+      "percentage_flagged": 5.0
+    },
+    "10%": {
+      "contamination": 0.1,
+      "score_threshold": 0.032,
+      "flagged_count": 2326,
+      "percentage_flagged": 10.0
+    }
+  },
+  "spatial_distribution": {
+    "total_analyzed": 50,
+    "by_sector": {
+      "Sector 1": 3,
+      "Sector 2": 19,
+      "Sector 3": 28
+    },
+    "by_zone": {
+      "Turn 1-5 (Sector 1)": 2,
+      "Turn 5-7 Chicane & Hairpin": 1,
+      "Long Back Straight (Turn 8-9)": 19,
+      "Hotel & Marina Complex (Turn 10-16)": 28
+    }
+  },
+  "evaluation_metrics": {
+    "score_threshold_p03": -0.0,
+    "score_median": 0.1199,
+    "score_min": -0.0848,
+    "score_max": 0.1974,
+    "clean_flagged_count": 698,
+    "spatial_concentration_sector1_pct": 6.0
+  },
+  "empirical_audit_caveats": [
+    "Model is unsupervised; no ground truth human-labeled anomaly verification exists.",
+    "Normal racing phenomena (Turn 5/6 chicane curb impacts, Turn 9 heavy braking) trigger multivariate density flags.",
+    "Pit out-laps and in-laps strictly eliminated from training population (N=23,254 clean samples)."
+  ]
+}

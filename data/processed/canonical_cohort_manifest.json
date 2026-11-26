@@ -1,0 +1,313 @@
+{
+  "contract_title": "F1 Telemetry Intelligence Canonical Lap Cohort Contract",
+  "race_id": "2024_abu_dhabi_gp",
+  "circuit": "Yas Marina Circuit",
+  "dataset_version": "2.0-canonical",
+  "classification_policy_version": "2.0-canonical-hierarchical",
+  "generation_timestamp_utc": "2026-11-26T11:07:38.981126+00:00",
+  "source_dataset_references": {
+    "raw_race_laps": "data/raw/2024_abu_dhabi_race_laps.parquet",
+    "lap_features": "data/processed/features/lap_features.parquet",
+    "sector_features": "data/processed/features/sector_features.parquet",
+    "telemetry_features": "data/processed/features/telemetry_features.parquet",
+    "historical_backup_lap_features": "data/processed/features/lap_features_historical_v1.parquet",
+    "historical_backup_sector_features": "data/processed/features/sector_features_historical_v1.parquet",
+    "historical_backup_telemetry_features": "data/processed/features/telemetry_features_historical_v1.parquet",
+    "historical_backup_classification": "data/processed/abu_dhabi_2024/lap_classification_historical_v1.csv"
+  },
+  "row_counts": {
+    "laps_by_classification": {
+      "VSC_AFFECTED_LAP": 38,
+      "COMPLETE_FLYING_LAP": 34,
+      "START_LAP": 19,
+      "PIT_OUT_LAP": 2,
+      "DNF_OR_RETIRED": 1,
+      "PIT_IN_LAP": 1,
+      "INVALID_OR_INCOMPLETE_LAP": 1
+    },
+    "sectors_by_classification": {
+      "VSC_AFFECTED_LAP": 114,
+      "COMPLETE_FLYING_LAP": 102,
+      "START_LAP": 57,
+      "PIT_OUT_LAP": 6,
+      "DNF_OR_RETIRED": 3,
+      "PIT_IN_LAP": 3,
+      "INVALID_OR_INCOMPLETE_LAP": 3
+    },
+    "telemetry_by_classification": {
+      "VSC_AFFECTED_LAP": 31130,
+      "COMPLETE_FLYING_LAP": 23254,
+      "START_LAP": 14277,
+      "PIT_OUT_LAP": 1714,
+      "PIT_IN_LAP": 708,
+      "DNF_OR_RETIRED": 698,
+      "INVALID_OR_INCOMPLETE_LAP": 695
+    },
+    "total_rows": {
+      "lap_features": 96,
+      "sector_features": 288,
+      "telemetry_features": 72476
+    }
+  },
+  "cohort_statistical_summary": {
+    "clean_lap_time_mean_s": 89.75011764705881,
+    "clean_lap_time_std_s": 0.4252626827927814,
+    "clean_lap_time_min_s": 88.995,
+    "clean_lap_time_max_s": 90.474
+  },
+  "eligible_driver_ids": [
+    "ALB",
+    "ALO",
+    "BOT",
+    "COL",
+    "DOO",
+    "GAS",
+    "HAM",
+    "HUL",
+    "LAW",
+    "LEC",
+    "MAG",
+    "NOR",
+    "RUS",
+    "SAI",
+    "STR",
+    "TSU",
+    "VER",
+    "ZHO"
+  ],
+  "eligible_lap_identifiers": [
+    {
+      "driver": "ALB",
+      "lap_number": 4,
+      "lap_time_s": 90.06
+    },
+    {
+      "driver": "ALB",
+      "lap_number": 5,
+      "lap_time_s": 90.369
+    },
+    {
+      "driver": "ALO",
+      "lap_number": 4,
+      "lap_time_s": 89.434
+    },
+    {
+      "driver": "ALO",
+      "lap_number": 5,
+      "lap_time_s": 90.084
+    },
+    {
+      "driver": "BOT",
+      "lap_number": 4,
+      "lap_time_s": 89.944
+    },
+    {
+      "driver": "BOT",
+      "lap_number": 5,
+      "lap_time_s": 90.474
+    },
+    {
+      "driver": "COL",
+      "lap_number": 5,
+      "lap_time_s": 89.411
+    },
+    {
+      "driver": "DOO",
+      "lap_number": 4,
+      "lap_time_s": 90.198
+    },
+    {
+      "driver": "DOO",
+      "lap_number": 5,
+      "lap_time_s": 90.457
+    },
+    {
+      "driver": "GAS",
+      "lap_number": 4,
+      "lap_time_s": 89.406
+    },
+    {
+      "driver": "GAS",
+      "lap_number": 5,
+      "lap_time_s": 89.611
+    },
+    {
+      "driver": "HAM",
+      "lap_number": 4,
+      "lap_time_s": 89.666
+    },
+    {
+      "driver": "HAM",
+      "lap_number": 5,
+      "lap_time_s": 89.733
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 4,
+      "lap_time_s": 89.348
+    },
+    {
+      "driver": "HUL",
+      "lap_number": 5,
+      "lap_time_s": 89.968
+    },
+    {
+      "driver": "LAW",
+      "lap_number": 4,
+      "lap_time_s": 89.738
+    },
+    {
+      "driver": "LAW",
+      "lap_number": 5,
+      "lap_time_s": 89.869
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 4,
+      "lap_time_s": 89.273
+    },
+    {
+      "driver": "LEC",
+      "lap_number": 5,
+      "lap_time_s": 89.753
+    },
+    {
+      "driver": "MAG",
+      "lap_number": 4,
+      "lap_time_s": 89.202
+    },
+    {
+      "driver": "MAG",
+      "lap_number": 5,
+      "lap_time_s": 90.04
+    },
+    {
+      "driver": "NOR",
+      "lap_number": 4,
+      "lap_time_s": 89.01
+    },
+    {
+      "driver": "NOR",
+      "lap_number": 5,
+      "lap_time_s": 89.104
+    },
+    {
+      "driver": "RUS",
+      "lap_number": 4,
+      "lap_time_s": 89.488
+    },
+    {
+      "driver": "RUS",
+      "lap_number": 5,
+      "lap_time_s": 89.796
+    },
+    {
+      "driver": "SAI",
+      "lap_number": 4,
+      "lap_time_s": 88.995
+    },
+    {
+      "driver": "SAI",
+      "lap_number": 5,
+      "lap_time_s": 89.25
+    },
+    {
+      "driver": "STR",
+      "lap_number": 4,
+      "lap_time_s": 89.685
+    },
+    {
+      "driver": "STR",
+      "lap_number": 5,
+      "lap_time_s": 90.05
+    },
+    {
+      "driver": "TSU",
+      "lap_number": 5,
+      "lap_time_s": 90.343
+    },
+    {
+      "driver": "VER",
+      "lap_number": 4,
+      "lap_time_s": 89.504
+    },
+    {
+      "driver": "VER",
+      "lap_number": 5,
+      "lap_time_s": 89.813
+    },
+    {
+      "driver": "ZHO",
+      "lap_number": 4,
+      "lap_time_s": 89.966
+    },
+    {
+      "driver": "ZHO",
+      "lap_number": 5,
+      "lap_time_s": 90.462
+    }
+  ],
+  "eligible_sector_count": 102,
+  "validation_results": {
+    "all_passed": true,
+    "checks": {
+      "total_race_laps": true,
+      "complete_flying_laps": true,
+      "unique_eligible_drivers": true,
+      "eligible_sectors": true,
+      "clean_telemetry_features": true,
+      "dnf_or_retired": true,
+      "start_lap": true,
+      "vsc_affected_lap": true,
+      "pit_in_lap": true,
+      "pit_out_lap": true,
+      "invalid_or_incomplete_lap": true
+    },
+    "expected_vs_actual": {
+      "total_race_laps": {
+        "expected": 96,
+        "actual": 96
+      },
+      "complete_flying_laps": {
+        "expected": 34,
+        "actual": 34
+      },
+      "unique_eligible_drivers": {
+        "expected": 18,
+        "actual": 18
+      },
+      "eligible_sectors": {
+        "expected": 102,
+        "actual": 102
+      },
+      "clean_telemetry_features": {
+        "expected": 23254,
+        "actual": 23254
+      },
+      "dnf_or_retired": {
+        "expected": 1,
+        "actual": 1
+      },
+      "start_lap": {
+        "expected": 19,
+        "actual": 19
+      },
+      "vsc_affected_lap": {
+        "expected": 38,
+        "actual": 38
+      },
+      "pit_in_lap": {
+        "expected": 1,
+        "actual": 1
+      },
+      "pit_out_lap": {
+        "expected": 2,
+        "actual": 2
+      },
+      "invalid_or_incomplete_lap": {
+        "expected": 1,
+        "actual": 1
+      }
+    }
+  }
+}
