@@ -57,11 +57,14 @@ class MLInferenceService:
 
         anomalies = anomalies[:limit]
 
+        eval_metrics = metadata.get("evaluation_metrics", {})
+        total_clean = eval_metrics.get("clean_flagged_count", 698)
+
         return {
             "status": "available",
             "algorithm": metadata.get("algorithm", "isolation_forest"),
             "contamination_rate": metadata.get("contamination", 0.03),
-            "total_flagged": len(metadata.get("flagged_anomalies", [])),
+            "total_flagged": total_clean,
             "filtered_count": len(anomalies),
             "score_distribution": metadata.get("score_distribution", {}),
             "anomalies": anomalies

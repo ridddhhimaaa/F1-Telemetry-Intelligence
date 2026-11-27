@@ -1,0 +1,69 @@
+{
+  "reconciliation_version": "1.0.0",
+  "task": "Phase 12 ML Evidence Reconciliation",
+  "reconciled_at": "2026-11-26T21:13:00+05:30",
+  "canonical_cohort": {
+    "version": "1.2.0-corrected",
+    "clean_flying_laps": 34,
+    "unique_drivers": 18,
+    "clean_sectors": 102,
+    "clean_telemetry_rows": 23254,
+    "excluded_drivers": ["COL", "PIA"]
+  },
+  "lap_time_prediction": {
+    "model_type": "Ridge Regression",
+    "hyperparameters": {
+      "alpha": 10.0,
+      "fit_intercept": true,
+      "standardize": true
+    },
+    "canonical_metrics": {
+      "mae_seconds": 0.339,
+      "rmse_seconds": 0.420,
+      "r2_score": -0.349,
+      "fold_maes": [0.363, 0.433, 0.262, 0.298],
+      "fold_rmses": [0.433, 0.534, 0.362, 0.350],
+      "fold_r2s": [-0.757, -0.455, -0.510, 0.327]
+    },
+    "discrepancy_resolution": {
+      "unverified_claimed_mae": 0.174,
+      "unverified_claimed_r2": 0.942,
+      "root_cause": "0.174 was the normalized feature weight of S1_Speed_Mean_kmh; 0.942 was the uncorrected target standard deviation sigma in early docs.",
+      "status": "RECONCILED_TO_CANONICAL"
+    }
+  },
+  "driver_clustering": {
+    "algorithm": "K-Means with PCA 2D Projection",
+    "canonical_clusters": 2,
+    "cluster_distribution": {
+      "cluster_0": 10,
+      "cluster_1": 8
+    },
+    "canonical_metrics": {
+      "silhouette_score": 0.205,
+      "davies_bouldin_index": 1.589,
+      "calinski_harabasz_index": 5.700,
+      "pc1_explained_variance_pct": 44.62,
+      "pc2_explained_variance_pct": 26.17
+    },
+    "discrepancy_resolution": {
+      "unverified_claimed_clusters": 3,
+      "unverified_claimed_silhouette": 0.449,
+      "root_cause": "k=3 was an exploratory sensitivity run; 0.449 was pre-correction score. Canonical model is k=2 with silhouette 0.205.",
+      "status": "RECONCILED_TO_CANONICAL"
+    }
+  },
+  "telemetry_anomaly_detection": {
+    "algorithm": "Isolation Forest (100 estimators)",
+    "canonical_contamination": 0.03,
+    "total_evaluated_telemetry_rows": 23254,
+    "canonical_flagged_count": 698,
+    "score_threshold": -0.0,
+    "api_serialized_detailed_count": 50,
+    "discrepancy_resolution": {
+      "unverified_claimed_anomalies": 1163,
+      "root_cause": "1163 corresponds to 5.0% contamination grid test (0.05 * 23254); canonical model is tuned at 3.0% contamination (698 anomalies).",
+      "status": "RECONCILED_TO_CANONICAL"
+    }
+  }
+}

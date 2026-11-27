@@ -59,6 +59,8 @@ def get_streaming_overview() -> Dict[str, Any]:
 @router.get("/driver-distribution", response_model=List[StreamingDriverDistributionItem])
 def get_streaming_driver_distribution():
     engine = get_engine()
+    if engine.dialect.name == "sqlite":
+        return []
     with engine.connect() as conn:
         res = conn.execute(
             text("SELECT * FROM analytics.v_streaming_driver_event_distribution ORDER BY streaming_record_count DESC;")
@@ -69,6 +71,8 @@ def get_streaming_driver_distribution():
 @router.get("/batch-history")
 def get_batch_history(limit: int = 25) -> List[Dict[str, Any]]:
     engine = get_engine()
+    if engine.dialect.name == "sqlite":
+        return []
     with engine.connect() as conn:
         res = conn.execute(
             text("""

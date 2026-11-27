@@ -6,6 +6,7 @@ import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import text
 from src.database.connection import get_engine
+from src.database.sqlite_analytics import SQLiteAnalyticsRepository
 
 router = APIRouter(prefix="/analytics", tags=["SQL Analytics Data Marts"])
 
@@ -86,6 +87,34 @@ def get_view_data(
         raise HTTPException(status_code=400, detail=f"Invalid view name. Allowed views: {list(ALLOWED_VIEWS.keys())}")
 
     engine = get_engine()
+    if engine.dialect.name == "sqlite":
+        repo = SQLiteAnalyticsRepository(engine)
+        dispatch = {
+            "v_race_summary": lambda: [repo.get_race_summary()] if repo.get_race_summary() else [],
+            "v_race_fastest_laps": lambda: repo.get_fastest_laps(limit=200),
+            "v_race_sector_benchmarks": lambda: repo.get_sector_benchmarks(),
+            "v_driver_performance_summary": lambda: repo.get_driver_performance_summary(clean_only=False),
+            "v_teammate_comparison": lambda: repo.get_teammate_comparisons(),
+            "v_corner_performance_analysis": lambda: repo.get_corner_performance(),
+            "v_speed_trap_standings": lambda: repo.get_speed_traps(),
+            "v_braking_zones_analysis": lambda: repo.get_braking_zones(),
+        }
+        all_rows = dispatch.get(view_name, lambda: [])()
+        if sort_by and all_rows and sort_by in all_rows[0]:
+            reverse = sort_dir.lower() == "desc"
+            all_rows.sort(key=lambda r: (r.get(sort_by) is None, r.get(sort_by)), reverse=reverse)
+        paged_rows = all_rows[offset : offset + limit]
+        cols = list(all_rows[0].keys()) if all_rows else []
+        return {
+            "view_name": view_name,
+            "metadata": ALLOWED_VIEWS[view_name],
+            "total_rows": len(all_rows),
+            "limit": limit,
+            "offset": offset,
+            "columns": cols,
+            "rows": paged_rows,
+        }
+
     with engine.connect() as conn:
         # Get total count
         count_query = text(f"SELECT COUNT(*) FROM analytics.{view_name};")

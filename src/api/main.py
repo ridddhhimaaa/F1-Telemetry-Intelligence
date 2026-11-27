@@ -24,7 +24,7 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="F1 Telemetry Intelligence Dashboard API",
+    title="F1 Telemetry Intelligence API",
     description="Unified analytical and streaming telemetry intelligence platform for the 2024 Abu Dhabi Grand Prix.",
     version="1.0.0",
     docs_url="/api/docs",
@@ -70,7 +70,7 @@ app.include_router(ml.router, prefix="/api")
 @app.get("/")
 def read_root():
     return {
-        "project": "F1 Telemetry Intelligence Dashboard API",
+        "project": "F1 Telemetry Intelligence API",
         "version": "1.0.0",
         "docs": "/api/docs",
         "health": "/api/health",

@@ -75,12 +75,11 @@ data/canonical/*
 !data/canonical/.gitkeep
 tools/
 
-# Node.js and frontend build artifacts
+# Node.js build artifacts
 node_modules/
 **/node_modules/
 .next/
 **/.next/
-frontend/dist/
 
 # Temporary and scratch files
 scratch/

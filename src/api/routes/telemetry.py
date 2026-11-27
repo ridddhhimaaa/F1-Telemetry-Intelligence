@@ -4,6 +4,7 @@ from typing import List, Optional
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import text
 from src.database.connection import get_engine
+from src.database.sqlite_analytics import SQLiteAnalyticsRepository
 from src.api.schemas import (
     CornerPerformanceItem,
     SpeedTrapItem,
@@ -24,10 +25,12 @@ def get_telemetry_slice(
     downsample_step: int = Query(2, ge=1, le=10, description="Downsample step to keep payload light"),
 ):
     engine = get_engine()
+    laps_table = "laps" if engine.dialect.name == "sqlite" else "public.laps"
+    telemetry_table = "telemetry_features" if engine.dialect.name == "sqlite" else "public.telemetry_features"
     with engine.connect() as conn:
         # Check lap classification
         lap_info = conn.execute(
-            text("SELECT lap_classification FROM public.laps WHERE driver_id = :d AND lap_number = :l;"),
+            text(f"SELECT lap_classification FROM {laps_table} WHERE driver_id = :d AND lap_number = :l;"),
             {"d": driver_id.upper(), "l": lap_number},
         ).fetchone()
 
@@ -60,7 +63,7 @@ def get_telemetry_slice(
                 drs,
                 corner_id,
                 sector
-            FROM public.telemetry_features
+            FROM {telemetry_table}
             WHERE {where_clause}
             ORDER BY distance_m ASC;
         """
@@ -99,6 +102,10 @@ def get_telemetry_slice(
 @router.get("/corners", response_model=List[CornerPerformanceItem])
 def get_corner_performance():
     engine = get_engine()
+    if engine.dialect.name == "sqlite":
+        repo = SQLiteAnalyticsRepository(engine)
+        return repo.get_corner_performance()
+
     with engine.connect() as conn:
         res = conn.execute(
             text("SELECT * FROM analytics.v_corner_performance_analysis ORDER BY corner_id ASC;")
@@ -109,6 +116,10 @@ def get_corner_performance():
 @router.get("/speed-traps", response_model=List[SpeedTrapItem])
 def get_speed_traps():
     engine = get_engine()
+    if engine.dialect.name == "sqlite":
+        repo = SQLiteAnalyticsRepository(engine)
+        return repo.get_speed_traps()
+
     with engine.connect() as conn:
         res = conn.execute(
             text("SELECT * FROM analytics.v_speed_trap_standings ORDER BY speed_rank ASC;")
@@ -119,6 +130,10 @@ def get_speed_traps():
 @router.get("/braking-zones", response_model=List[BrakingZoneItem])
 def get_braking_zones():
     engine = get_engine()
+    if engine.dialect.name == "sqlite":
+        repo = SQLiteAnalyticsRepository(engine)
+        return repo.get_braking_zones()
+
     with engine.connect() as conn:
         res = conn.execute(
             text("SELECT * FROM analytics.v_braking_zones_analysis ORDER BY braking_severity_rank ASC;")
@@ -129,11 +144,12 @@ def get_braking_zones():
 @router.get("/available-laps")
 def get_available_laps(driver_id: Optional[str] = None):
     engine = get_engine()
+    laps_table = "laps" if engine.dialect.name == "sqlite" else "public.laps"
     with engine.connect() as conn:
         where = "WHERE driver_id = :d" if driver_id else ""
         params = {"d": driver_id.upper()} if driver_id else {}
         res = conn.execute(
-            text(f"SELECT driver_id, lap_number, lap_classification, lap_time_s FROM public.laps {where} ORDER BY driver_id, lap_number;"),
+            text(f"SELECT driver_id, lap_number, lap_classification, lap_time_s FROM {laps_table} {where} ORDER BY driver_id, lap_number;"),
             params,
         ).mappings().fetchall()
         return [dict(r) for r in res]
