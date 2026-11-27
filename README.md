@@ -15,23 +15,24 @@
 ## Table of Contents
 
 1. [Project Overview & Problem Statement](#1-project-overview--problem-statement)
-2. [Key Capabilities](#2-key-capabilities)
-3. [Technology Stack](#3-technology-stack)
-4. [System Architecture & Data Lineage](#4-system-architecture--data-lineage)
-5. [Data Scope & Canonical Cohort Definitions](#5-data-scope--canonical-cohort-definitions)
-6. [Exploratory Data Analysis (EDA)](#6-exploratory-data-analysis-eda)
-7. [SQL & Dimensional Data Marts](#7-sql--dimensional-data-marts)
-8. [Apache Spark Distributed Processing](#8-apache-spark-distributed-processing)
-9. [Apache Kafka Historical Event Streaming](#9-apache-kafka-historical-event-streaming)
-10. [Machine Learning Engineering & Evaluation](#10-machine-learning-engineering--evaluation)
-11. [FastAPI Programmatic Interfaces](#11-fastapi-programmatic-interfaces)
-12. [Final Project Outputs](#12-final-project-outputs)
-13. [Repository Structure](#13-repository-structure)
-14. [Installation & Setup](#14-installation--setup)
-15. [Testing & Verification](#15-testing--verification)
-16. [Known Limitations](#16-known-limitations)
-17. [Future Roadmap](#17-future-roadmap)
-18. [License & Acknowledgements](#18-license--acknowledgements)
+2. [Data Source and Attribution](#2-data-source-and-attribution)
+3. [Key Capabilities](#3-key-capabilities)
+4. [Technology Stack](#4-technology-stack)
+5. [System Architecture & Data Lineage](#5-system-architecture--data-lineage)
+6. [Data Scope & Canonical Cohort Definitions](#6-data-scope--canonical-cohort-definitions)
+7. [Exploratory Data Analysis (EDA)](#7-exploratory-data-analysis-eda)
+8. [SQL & Dimensional Data Marts](#8-sql--dimensional-data-marts)
+9. [Apache Spark Distributed Processing](#9-apache-spark-distributed-processing)
+10. [Apache Kafka Historical Event Streaming](#10-apache-kafka-historical-event-streaming)
+11. [Machine Learning Engineering & Evaluation](#11-machine-learning-engineering--evaluation)
+12. [FastAPI Programmatic Interfaces](#12-fastapi-programmatic-interfaces)
+13. [Final Project Outputs](#13-final-project-outputs)
+14. [Repository Structure](#14-repository-structure)
+15. [Installation & Setup](#15-installation--setup)
+16. [Testing & Verification](#16-testing--verification)
+17. [Known Limitations](#17-known-limitations)
+18. [Future Roadmap](#18-future-roadmap)
+19. [License & Acknowledgements](#19-license--acknowledgements)
 
 ---
 
@@ -57,7 +58,28 @@ F1 Telemetry Intelligence addresses these challenges by transforming raw FastF1 
 
 ---
 
-## 2. Key Capabilities
+## 2. Data Source and Attribution
+
+### FastF1 Library Overview
+This project relies on the open-source **FastF1** Python package to retrieve historical Formula 1 session, timing, and car telemetry data.
+- **Library:** FastF1
+- **Official Documentation:** [https://docs.fastf1.dev/](https://docs.fastf1.dev/)
+- **Telemetry API Reference:** [https://docs.fastf1.dev/api_reference/telemetry.html](https://docs.fastf1.dev/api_reference/telemetry.html)
+- **FastF1 GitHub Repository:** [https://github.com/theOehrly/Fast-F1](https://github.com/theOehrly/Fast-F1)
+
+### Data Accessed & Channel Coverage
+- **Data Accessed:** Historical Formula 1 session information, lap timing, driver classifications, circuit layout metrics, and high-frequency car telemetry.
+- **Telemetry Channels:** Vehicle speed (`Speed`), throttle position (`Throttle`), braking application (`Brake`), engine revolutions (`RPM`), transmission gear (`nGear`), Drag Reduction System status (`DRS`), relative/elapsed session time (`Time`, `SessionTime`), and track distance (`Distance`), along with related positional signals depending on session availability.
+- **Channel Availability Notice:** Telemetry channel coverage, sampling fidelity, and signal completeness may vary naturally across individual sessions, practice/qualifying/race formats, and specific drivers.
+
+### Project Usage
+FastF1 is utilized strictly within the **ingestion layer** (`src/ingestion/loader.py`) to query and cache historical session feeds. Once ingested into raw CSV/Parquet formats, all subsequent data profiling, boundary validation, 1.0-meter spatial track distance resampling, kinematic feature engineering, distributed Spark aggregations, Kafka event streaming, and machine learning models are designed and executed entirely within this project's custom engineering pipeline.
+
+*Attribution & Terms:* FastF1 acts as an interface to access publicly broadcast timing feeds; neither FastF1 nor this project owns the underlying Formula 1 telemetry data. Data access and redistribution remain subject to the applicable source and provider terms.
+
+---
+
+## 3. Key Capabilities
 
 ### Implemented & Verified Capabilities
 - **FastF1 Ingestion Pipeline:** Automated extraction of session metadata, lap records, and high-frequency telemetry channels for the 2024 Abu Dhabi Grand Prix.
@@ -77,36 +99,41 @@ In alignment with the engineering-first focus of this repository, the experiment
 
 ---
 
-## 3. Technology Stack
+## 4. Technology Stack
 
-| Layer | Technologies & Libraries | Implemented Version | Purpose / Scope |
-|:---|:---|:---|:---|
-| **Language & Core** | Python, NumPy, Pandas | Python 3.10+, Pandas 2.2+ | Data manipulation, array operations, pipeline execution |
-| **Data Sourcing** | FastF1 | 3.4.0+ | Historical F1 timing and telemetry acquisition |
-| **Storage & Formats** | PyArrow, Parquet, CSV | Parquet 2.6 | Columnar storage for high-frequency telemetry |
-| **Relational Database**| PostgreSQL, SQLAlchemy | PostgreSQL 15 / SQLAlchemy 2.0 | Star-schema dimensional data warehouse and marts |
-| **Offline DB Fallback**| SQLite | SQLite 3 | Embedded fallback engine emulating PostgreSQL views |
-| **Distributed Engine** | Apache Spark, PySpark | Spark 3.5.9 / Scala 2.12.18 / Java 21 | Batch telemetry aggregation and Parquet processing |
-| **Streaming Engine** | Apache Kafka, kafka-python | Kafka 3.6+ / Protocol 2.8+ | Historical event streaming, replay, and checkpointing |
-| **Machine Learning** | scikit-learn, SciPy, Joblib | scikit-learn 1.4+ | Unsupervised anomaly detection, clustering, Ridge regression |
-| **API & Service** | FastAPI, Uvicorn, Pydantic | FastAPI 0.110+ | REST endpoints, request validation, inference serving |
-| **Testing & Quality** | Pytest | Pytest 8.0+ | Unit testing, integration contracts, schema verification |
-| **Visualization & EDA**| Matplotlib, Seaborn | Matplotlib 3.8+ | Kinematic plots, friction circles, telemetry traces |
+| Category / Layer | Technology | Implemented Version | Purpose / Scope | Status |
+|:---|:---|:---|:---|:---:|
+| **Historical Data Access** | FastF1 | 3.4.0+ | Retrieve Formula 1 session, lap, timing and telemetry data | **Implemented** |
+| **Telemetry API** | FastF1 Telemetry | 3.4.0+ | Access car telemetry channels and lap-aligned measurements | **Implemented** |
+| **Language & Core** | Python, NumPy, Pandas | Python 3.10+, Pandas 2.2+ | Data manipulation, vector math, pipeline orchestration | **Implemented** |
+| **Storage & Formats** | PyArrow, Parquet, CSV | Parquet 2.6 | Columnar storage for high-frequency spatial telemetry | **Implemented** |
+| **Relational Database**| PostgreSQL, SQLAlchemy | PostgreSQL 15 / SQLAlchemy 2.0 | Star-schema dimensional data warehouse and marts | **Implemented** |
+| **Offline DB Fallback**| SQLite | SQLite 3 | Embedded fallback engine emulating PostgreSQL views | **Implemented** |
+| **Distributed Engine** | Apache Spark, PySpark | Spark 3.5.9 / Scala 2.12.18 / Java 21 | Batch telemetry aggregation and Parquet processing | **Implemented** |
+| **Streaming Engine** | Apache Kafka, kafka-python | Kafka 3.6+ / Protocol 2.8+ | Historical event streaming, replay, and checkpointing | **Implemented** |
+| **Machine Learning** | scikit-learn, SciPy, Joblib | scikit-learn 1.4+ | Unsupervised anomaly detection, clustering, Ridge regression | **Implemented** |
+| **API & Service** | FastAPI, Uvicorn, Pydantic | FastAPI 0.110+ | REST endpoints, request validation, inference serving | **Implemented** |
+| **Testing & Quality** | Pytest | Pytest 8.0+ | Unit testing, integration contracts, schema verification | **Implemented** |
+| **Visualization & EDA**| Matplotlib, Seaborn | Matplotlib 3.8+ | Kinematic plots, friction circles, telemetry traces | **Implemented** |
 
 ---
 
-## 4. System Architecture & Data Lineage
+## 5. System Architecture & Data Lineage
 
-The following diagram illustrates the validated data lineage from raw API acquisition through processing, storage, analytics, and serving:
+The following diagram illustrates the validated data lineage from raw historical Formula 1 data sources through FastF1, processing, storage, analytics, and serving:
 
 ```mermaid
 flowchart TD
-    subgraph Sourcing ["1. Ingestion Layer"]
-        A["FastF1 API (2024 Abu Dhabi GP)"] --> B["Raw Ingestion Loader<br/><code>src/ingestion/loader.py</code>"]
-        B --> C["Raw CSV Storage<br/><code>data/raw/*.csv</code>"]
+    subgraph External ["0. Data Source Layer"]
+        Ext["Historical Formula 1 Data Sources<br/>(Live Timing & Telemetry Feeds)"] --> Lib["FastF1 Python Library<br/>(Session & Telemetry API)"]
     end
 
-    subgraph Cleaning ["2. Preprocessing & Resampling"]
+    subgraph Sourcing ["1. Ingestion Layer"]
+        Lib --> B["Raw Ingestion Pipeline<br/><code>src/ingestion/loader.py</code>"]
+        B --> C["Raw CSV & Parquet Storage<br/><code>data/raw/*.csv</code>"]
+    end
+
+    subgraph Cleaning ["2. Validation & Preprocessing"]
         C --> D["Data Cleaner & Outlier Filter<br/><code>src/preprocessing/cleaner.py</code>"]
         D --> E["Spatial Track Resampler (1.0m)<br/><code>src/preprocessing/resampler.py</code>"]
         E --> F["Processed Parquet Telemetry<br/><code>data/processed/abu_dhabi_2024/</code>"]
@@ -119,7 +146,7 @@ flowchart TD
 
     subgraph Storage ["4. Multi-Modal Storage & Analytics"]
         H --> I["PostgreSQL Warehouse / SQLite Fallback<br/><code>src/database/sqlite_analytics.py</code>"]
-        H --> J["Apache Kafka Event Producer<br/><code>src/streaming/producer.py</code>"]
+        H --> J["Apache Kafka Event Producer (Replay)<br/><code>src/streaming/producer.py</code>"]
         H --> K["Apache Spark Batch Analytics<br/><code>src/spark/analytics.py</code>"]
     end
 
@@ -142,7 +169,7 @@ flowchart TD
 
 ---
 
-## 5. Data Scope & Canonical Cohort Definitions
+## 6. Data Scope & Canonical Cohort Definitions
 
 To ensure strict scientific integrity, the project enforces a clear separation between the full race session telemetry and the corrected machine learning evaluation cohort.
 
@@ -167,7 +194,7 @@ The machine learning pipeline strictly enforces the following inclusion filters 
 
 ---
 
-## 6. Exploratory Data Analysis (EDA)
+## 7. Exploratory Data Analysis (EDA)
 
 The EDA suite comprises **12 production Jupyter notebooks** (`notebooks/eda/`) mapped 1-to-1 with modular Python validation scripts (`src/analysis/`):
 
@@ -190,7 +217,7 @@ The EDA suite comprises **12 production Jupyter notebooks** (`notebooks/eda/`) m
 
 ---
 
-## 7. SQL & Dimensional Data Marts
+## 8. SQL & Dimensional Data Marts
 
 ### Relational Schema Design
 The data architecture implements a dimensional Star Schema located in `sql/` and loaded into PostgreSQL (with 100% emulation via SQLite):
@@ -218,7 +245,7 @@ Eight primary analytical views are defined across `sql/analytics/` and fully sup
 
 ---
 
-## 8. Apache Spark Distributed Processing
+## 9. Apache Spark Distributed Processing
 
 The distributed processing layer (`src/spark/`) executes batch telemetry transformations and aggregations:
 
@@ -238,7 +265,7 @@ The distributed processing layer (`src/spark/`) executes batch telemetry transfo
 
 ---
 
-## 9. Apache Kafka Historical Event Streaming
+## 10. Apache Kafka Historical Event Streaming
 
 The streaming pipeline (`src/streaming/`) models a real-time event-driven telemetry platform by replaying canonical historical data:
 
@@ -255,7 +282,7 @@ The streaming pipeline (`src/streaming/`) models a real-time event-driven teleme
 
 ---
 
-## 10. Machine Learning Engineering & Evaluation
+## 11. Machine Learning Engineering & Evaluation
 
 The machine learning architecture (`src/ml/`) implements three core modeling tasks, strictly validated against the Canonical Lap Cohort Policy.
 
@@ -269,7 +296,7 @@ The machine learning architecture (`src/ml/`) implements three core modeling tas
 
 ---
 
-### 10.1 Anomaly Detection (Isolation Forest)
+### 11.1 Anomaly Detection (Isolation Forest)
 - **Objective:** Detect abnormal driving telemetry (sensor anomalies, excessive oversteer, lockups, off-track excursions) without supervision.
 - **Training Population:** 23,254 clean telemetry observations representing nominal clean lap dynamics.
 - **Evaluation Population:** 72,476 full-session records.
@@ -278,7 +305,7 @@ The machine learning architecture (`src/ml/`) implements three core modeling tas
 
 ---
 
-### 10.2 Driver Clustering (K-Means & PCA)
+### 11.2 Driver Clustering (K-Means & PCA)
 - **Objective:** Group drivers by behavioral driving styles using aggregated kinematics (braking aggressiveness, throttle smoothness, apex speeds, gear shift frequency).
 - **Cohort:** 18 eligible drivers ($N=18$) across 9 constructors.
 - **Dimensionality Reduction:** 2 principal components explaining $>70\%$ of driver feature variance.
@@ -293,7 +320,7 @@ The machine learning architecture (`src/ml/`) implements three core modeling tas
 
 ---
 
-### 10.3 Lap-Time Prediction (Ridge Regression)
+### 11.3 Lap-Time Prediction (Ridge Regression)
 - **Objective:** Predict total lap time from early Sector 1 feature inputs ($0\text{ m} \to 1,500\text{ m}$).
 - **Cohort:** Exactly 34 clean flying laps across 18 drivers ($N=34$).
 - **Validation Strategy:** 4-fold **GroupKFold** grouped strictly by `driver_id`, preventing intra-driver data leakage between training and evaluation folds.
@@ -315,7 +342,7 @@ The machine learning architecture (`src/ml/`) implements three core modeling tas
 
 ---
 
-## 11. FastAPI Programmatic Interfaces
+## 12. FastAPI Programmatic Interfaces
 
 The backend service (`src/api/main.py`) provides 25 REST endpoints organized across 8 modular routers:
 
@@ -361,7 +388,7 @@ FastAPI Endpoints (http://127.0.0.1:8000)
 
 ---
 
-## 12. Final Project Outputs
+## 13. Final Project Outputs
 
 The project maintains version-controlled artifacts, code, and reports across the following locations:
 
@@ -384,7 +411,7 @@ The project maintains version-controlled artifacts, code, and reports across the
 
 ---
 
-## 13. Repository Structure
+## 14. Repository Structure
 
 ```
 F1-Telemetry-Intelligence/
@@ -462,7 +489,7 @@ F1-Telemetry-Intelligence/
 
 ---
 
-## 14. Installation & Setup
+## 15. Installation & Setup
 
 ### Prerequisites
 - **Python:** 3.10, 3.11, or 3.12 (Recommended: Python 3.11).
@@ -520,7 +547,7 @@ Access the interactive OpenAPI Swagger documentation at: [http://127.0.0.1:8000/
 
 ---
 
-## 15. Testing & Verification
+## 16. Testing & Verification
 
 The repository contains modular test suites separating offline code contracts from live-service integration tests.
 
@@ -542,7 +569,7 @@ pytest tests/test_sqlite_fallback.py tests/test_ml.py tests/test_analysis.py tes
 
 ---
 
-## 16. Known Limitations
+## 17. Known Limitations
 
 In the interest of scientific and engineering rigor, the following limitations are explicitly documented:
 
@@ -557,7 +584,7 @@ In the interest of scientific and engineering rigor, the following limitations a
 
 ---
 
-## 17. Future Roadmap
+## 18. Future Roadmap
 
 - **Multi-Race & Multi-Season Expansion:** Ingest full-season telemetry across diverse circuit topologies (e.g., Monza high-speed, Monaco low-speed, Spa-Francorchamps elevation).
 - **Hierarchical Mixed-Effects Models:** Implement Bayesian hierarchical models or driver fixed-effect regressions to better capture intra-driver variance and resolve negative $R^2$.
@@ -567,11 +594,18 @@ In the interest of scientific and engineering rigor, the following limitations a
 
 ---
 
-## 18. License & Acknowledgements
+## 19. License & Acknowledgements
 
 ### License
 This project is open-sourced under the **MIT License**. See `LICENSE` for details.
 
 ### Acknowledgements & Attribution
-- **FastF1:** This project relies on the open-source [FastF1 Python library](https://github.com/theOehrly/Fast-F1) developed by Casper Oehrly for accessing Formula 1 timing and telemetry feeds.
-- **Formula 1 Data Notice:** Formula 1, F1, Grand Prix, and related marks are trademarks of Formula One Licensing B.V. Telemetry and timing data accessed via FastF1 are historical and non-commercial, subject to Formula 1's terms of service and acceptable use policies.
+"This project uses the FastF1 Python package to access historical Formula 1 timing and telemetry data. We acknowledge the FastF1 developers and contributors for providing the library and its documentation. Data availability, usage and redistribution remain subject to the applicable source and provider terms."
+
+### References & Links
+- [FastF1 Documentation](https://docs.fastf1.dev/)
+- [FastF1 Telemetry API Reference](https://docs.fastf1.dev/api_reference/telemetry.html)
+- [FastF1 GitHub Repository](https://github.com/theOehrly/Fast-F1)
+
+### Formula 1 Data Notice
+Formula 1, F1, Grand Prix, and related marks are trademarks of Formula One Licensing B.V. FastF1 acts as an interface to access publicly broadcast timing feeds; neither FastF1 nor this project owns the underlying Formula 1 telemetry data. Telemetry and timing data accessed via FastF1 are historical and non-commercial, subject to Formula 1's terms of service and acceptable use policies.

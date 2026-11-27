@@ -27,9 +27,10 @@ The modernization of `README.md`, repository-wide security audit, and controlled
 | README Section | Previous Outdated Claim | Modernized Verified Representation |
 |:---|:---|:---|
 | **Project Overview** | Described as an early ingestion experiment with all other capabilities "planned". | Documented as a completed end-to-end data engineering and ML pipeline on historical F1 telemetry. |
+| **Data Source & Attribution** | FastF1 was mentioned without formal attribution or API links. | Dedicated Section 2 explicitly citing FastF1, documentation links, telemetry channels, and data provider notice. |
 | **User Interface** | Previously referenced or implied a browser dashboard. | Explicitly states that the React dashboard was intentionally removed in favor of pure engineering/API interfaces. |
-| **Technology Stack** | Omitted active Big Data and ML tools or listed them as future roadmap. | Documents verified versions: Python 3.10+, FastAPI, Apache Spark 3.5.9, Apache Kafka, scikit-learn, PostgreSQL, and SQLite fallback. |
-| **System Architecture**| Single-step batch script flow. | Comprehensive Mermaid data lineage diagram spanning 6 stages from ingestion to FastAPI serving. |
+| **Technology Stack** | Omitted active Big Data and ML tools or listed them as future roadmap. | Documents verified versions: FastF1, Python 3.10+, FastAPI, Apache Spark 3.5.9, Apache Kafka, scikit-learn, PostgreSQL, and SQLite fallback. |
+| **System Architecture**| Single-step batch script flow. | Comprehensive Mermaid data lineage diagram explicitly displaying historical F1 source layer, FastF1 library, and 6 pipeline stages. |
 | **Data Scope** | Single ambiguous lap/row number. | Rigorously distinguishes 72,476 raw telemetry points, 490,624 resampled points, 96 total laps, and the **34 clean flying laps (18 drivers)** in the ML cohort. |
 | **EDA Coverage** | Generic summary of exploratory plots. | Detailed table cataloging all 12 production EDA notebooks (`notebooks/eda/01_*.ipynb` through `12_*.ipynb`) and modular Python validation scripts. |
 | **SQL & Database** | Stated only PostgreSQL was used. | Explains the dimensional Star Schema, 8 analytical views, and the offline SQLite analytics engine (`src/database/sqlite_analytics.py`). |
@@ -38,6 +39,7 @@ The modernization of `README.md`, repository-wide security audit, and controlled
 | **Machine Learning**| No concrete evaluation or fabricated accuracy claims. | Full comparative table of cross-validated Ridge regression, K-Means clustering, and Isolation Forest with mathematical explanation of negative $R^2$. |
 | **Testing & Setup** | Claimed the entire repository ran in legacy `tif1` env. | Documents multi-environment requirements, installation steps, and exact commands for running the 47-test offline verification suite. |
 | **Limitations** | Omitted or glossed over analytical caveats. | Candid, transparent limitations section covering single-race scope, small sample size ($N=34$), weak clustering separation, and local execution. |
+| **Acknowledgements**| Basic one-line mention. | Comprehensive acknowledgement and attribution to FastF1 contributors, official links, and data provider notices. |
 
 ---
 
